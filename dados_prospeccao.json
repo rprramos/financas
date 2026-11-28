@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T21:05:00.000Z",
+  "atualizadoEm": "2026-11-28T22:05:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -298,6 +298,29 @@
       "obs": "Mentoria recorrente de R$ 1.200/mês — vencimento fixo todo dia 04 de cada mês (próximo vencimento: 04/12/2026).",
       "criadoEm": "2026-11-28T21:05:00.000Z",
       "atualizadoEm": "2026-11-28T21:05:00.000Z"
+    },
+    {
+      "id": "cli_024",
+      "nome": "Maycon",
+      "empresa": "Pacote de 30 vídeos",
+      "segmento": "Outro",
+      "contato": "",
+      "origem": "Indicação",
+      "produto": "Pacote de Reels",
+      "etapa": "fechado",
+      "valor": 3900,
+      "valorFechado": null,
+      "valorRecebido": 0,
+      "previsaoFechamento": "2026-12-10",
+      "dataFechamento": "2026-12-10",
+      "recorrente": false,
+      "entregaCriada": true,
+      "ultimoContato": "2026-11-28",
+      "proximoContato": "2026-12-10",
+      "proximaAcao": "Receber pagamento de R$ 3.900 no cartão de crédito em 10/12",
+      "obs": "Pacote de 30 vídeos fechado por R$ 3.900.\n• Pagamento: dia 10/12/2026 no cartão de crédito.\n• Gravação: dia 12/12/2026.",
+      "criadoEm": "2026-11-28T22:05:00.000Z",
+      "atualizadoEm": "2026-11-28T22:05:00.000Z"
     }
   ],
   "entregas": [
@@ -925,6 +948,23 @@
       "obs": "Recorrente mensal — sempre no dia 04.",
       "criadoEm": "2026-11-28T21:05:00.000Z",
       "atualizadoEm": "2026-11-28T21:05:00.000Z"
+    },
+    {
+      "id": "ent_029",
+      "cliente": "Maycon",
+      "projeto": "Pacote de 30 vídeos (Pgto 10/12 · Gravação 12/12)",
+      "produto": "Pacote de Reels",
+      "status": "a_gravar",
+      "atrasada": false,
+      "dataGravacao": "2026-12-12",
+      "prazo": "2026-12-19",
+      "material": "Gravação agendada para sábado, 12/12/2026 (30 vídeos).",
+      "entregaveis": "Pacote de 30 vídeos.\n• Pagamento: R$ 3.900 no cartão de crédito no dia 10/12/2026.\n• Gravação: dia 12/12/2026 (início das entregas 7 dias após a gravação).",
+      "valor": 3900,
+      "pago": false,
+      "obs": "Pagamento no cartão de crédito em 10/12.",
+      "criadoEm": "2026-11-28T22:05:00.000Z",
+      "atualizadoEm": "2026-11-28T22:05:00.000Z"
     }
   ],
   "deleted": {

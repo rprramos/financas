@@ -620,6 +620,16 @@ const INITIAL_DATA = {
             "status": "A Receber (04/12)",
             "notaFiscal": "Não emitida",
             "observacao": "Receita recorrente mensal — vencimento fixo todo dia 04"
+        },
+        {
+            "mes": "Dezembro",
+            "data": "2026-12-10",
+            "descricao": "Maycon — Pacote de 30 vídeos (Cartão de Crédito)",
+            "valor": 3900,
+            "categoria": "Filmagem",
+            "status": "A Receber (10/12)",
+            "notaFiscal": "Não emitida",
+            "observacao": "Pagamento no cartão de crédito em 10/12 · Gravação agendada para 12/12"
         }
     ],
     "empresa": [
@@ -5355,6 +5365,22 @@ const INITIAL_DATA = {
             "status": "Em andamento",
             "notaFiscal": "Não emitida",
             "observacao": "Mentoria recorrente R$ 1.200/mês — vencimento sempre no dia 04 (próximo: 04/12/2026)."
+        },
+        {
+            "mesEntrada": "Novembro",
+            "cliente": "Maycon",
+            "canal": "Direto",
+            "temperatura": "Quente",
+            "entrouNoFunil": "2026-11-28",
+            "statusAtual": "Executar o Serviço",
+            "proximaEtapa": "Pgto 10/12 · Gravação 12/12",
+            "data": "",
+            "produto": "Pacote 30 Vídeos",
+            "valorTotal": 3900,
+            "valorPendente": 3900,
+            "status": "Não Entregue",
+            "notaFiscal": "Não emitida",
+            "observacao": "Pacote de 30 vídeos: pagamento de R$ 3.900 no cartão de crédito dia 10/12 e gravação dia 12/12."
         }
     ]
 };
