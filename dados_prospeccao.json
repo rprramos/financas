@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T16:30:00.000Z",
+  "atualizadoEm": "2026-11-28T16:40:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -21,14 +21,15 @@
       "nome": "Ana Paula Dantas Vox Criminal",
       "origem": "Indicação",
       "produto": "Vídeos de vendas + tráfego",
-      "etapa": "proposta",
+      "etapa": "perdido",
       "valor": 1750,
       "ultimoContato": "2026-07-13",
       "obs": "Temperatura: Frio\nProduto original: Meta Ads\nStatus na planilha: Proposta Enviada\nIndicação da Carol Adv. Evento grande no rj, ainda sem data. Mandei orçamento. para ads.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "2026-08-17",
-      "proximaAcao": "Follow Up 1"
+      "atualizadoEm": "2026-11-28T16:40:00.000Z",
+      "proximoContato": "",
+      "proximaAcao": "",
+      "motivoPerda": "Proposta encerrada / sem data definida"
     },
     {
       "id": "cli_003",
@@ -65,14 +66,16 @@
       "nome": "Rodrigo Soares",
       "origem": "Indicação",
       "produto": "Treinamento / curso",
-      "etapa": "negociacao",
-      "valor": null,
+      "etapa": "proposta",
+      "valor": 1800,
       "ultimoContato": "2026-08-01",
-      "obs": "Temperatura: Muito baixa\nProduto original: Curso 4h\nIndicação da Karen. Professor universitário da FGV e IBMEC, projeto de cursos. Em negociação, porém com temperatura muito baixa.",
+      "obs": "Temperatura: Fria (perspectiva de fechamento baixa)\nProposta de R$ 1.800 (Treinamento) em aberto, ainda sem definição.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T16:00:00.000Z",
+      "atualizadoEm": "2026-11-28T16:40:00.000Z",
       "proximoContato": "",
-      "proximaAcao": "Acompanhar retorno (temperatura muito baixa)"
+      "proximaAcao": "Aguardar definição (temperatura fria · perspectiva baixa)",
+      "empresa": "Professor FGV / IBMEC",
+      "segmento": "Educação / professor"
     },
     {
       "id": "cli_006",
@@ -196,62 +199,6 @@
       "motivoPerda": "Sem feedback"
     },
     {
-      "id": "cli_014",
-      "nome": "Oncoinfo",
-      "origem": "Prospecção ativa (Google)",
-      "produto": "",
-      "etapa": "contato",
-      "valor": null,
-      "ultimoContato": "2026-08-18",
-      "obs": "Status na planilha: Abordagem Inicial\nhttps://www.sympla.com.br/evento/simposio-8-00-12-30h/3511329?mp_rloc=Congressos+e+Palestras&mp_rtil=Congressos+e+palestras+em+destaque\nMensagem enviada no dia 17/8. Mandei no instagram e no whatsapp\n\nMandei msg para a Viviane, via linkedin,  no dia 18/8.",
-      "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "",
-      "proximaAcao": ""
-    },
-    {
-      "id": "cli_015",
-      "nome": "ABRH",
-      "origem": "Prospecção ativa (Google)",
-      "produto": "",
-      "etapa": "novo",
-      "valor": null,
-      "ultimoContato": "2026-08-18",
-      "obs": "https://www.sympla.com.br/evento/rh-summit-ia/3466182?mp_rloc=Congressos+e+Palestras&mp_rtil=Congressos+e+palestras+em+destaque\nensagem enviada no dia 17/8.\nMandei msg via linkedin para o João Pedro Honorio, no dia 18/8.\r\nVideomaker | Fotógrafo | Editor de vídeo.",
-      "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "",
-      "proximaAcao": ""
-    },
-    {
-      "id": "cli_016",
-      "nome": "Gustavo Coelho",
-      "origem": "",
-      "produto": "",
-      "etapa": "contato",
-      "valor": null,
-      "ultimoContato": "2026-08-18",
-      "obs": "Status na planilha: Abordagem Inicial\nhttps://www.sympla.com.br/evento/hr4leadership-2026-rj/3531507?mp_rloc=Congressos+e+Palestras&mp_rtil=Congressos+e+palestras+em+destaque\n\nEnviei msg para o Gustavo Coelho, responsável pelo mkt e eventos, no dia 18/8., via linkedin",
-      "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "",
-      "proximaAcao": ""
-    },
-    {
-      "id": "cli_017",
-      "nome": "Karla Fassini",
-      "origem": "",
-      "produto": "",
-      "etapa": "contato",
-      "valor": null,
-      "ultimoContato": "2026-08-18",
-      "obs": "Status na planilha: Abordagem Inicial\nhttps://www.sympla.com.br/evento/empreenda-mais-imulheres-celebration-9-anos/3512047?mp_rloc=Congressos+e+Palestras&mp_rtil=Congressos+e+palestras+em+destaque\n\nEnviei msg via linkedin, no dia 18/8, para a Karla Fassini\nPalestrante e Treinadora de Palestrantes | Mentora de Comunicação e Marketing Digital | Produtora de Vídeos | Estrategista de Marca Pessoal | Empreendedorismo Feminino",
-      "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "",
-      "proximaAcao": ""
-    },
-    {
       "id": "cli_018",
       "nome": "Fernanda Sampaio",
       "origem": "Indicação",
@@ -267,18 +214,25 @@
       "motivoPerda": "Proposta cancelada"
     },
     {
-      "id": "cli_019",
-      "nome": "Gustavo J",
-      "origem": "",
-      "produto": "",
-      "etapa": "negociacao",
-      "valor": 500,
-      "ultimoContato": "",
-      "obs": "Status na planilha: Assinatura do Contrato",
-      "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "proximoContato": "",
-      "proximaAcao": "Aguardando Pagamento"
+      "id": "cli_020",
+      "nome": "Juliana Isaías & Ricardo",
+      "empresa": "Casamento · 12/11/2027 (Guaratiba, RJ)",
+      "segmento": "Eventos",
+      "contato": "",
+      "origem": "Indicação",
+      "produto": "Cobertura de evento",
+      "etapa": "proposta",
+      "valor": 9000,
+      "valorFechado": null,
+      "valorRecebido": null,
+      "previsaoFechamento": "",
+      "recorrente": false,
+      "ultimoContato": "2026-09-01",
+      "proximoContato": "2026-12-02",
+      "proximaAcao": "Follow-up da proposta de casamento (escolha entre Pacote 1 ou Pacote 2)",
+      "obs": "Evento: Casamento Juliana Isaías & Ricardo — 12/11/2027 em Guaratiba, RJ.\nEquipe: Videomaker + Fotógrafo + Storymaker (tempo real) + Editor (after movie até 15 min 16:9).\n• Pacote 1 (Somente Festa · 18h às 2h · 8h): R$ 9.000 (À vista Pix 10% off: R$ 8.100 | Entrada 20% R$ 1.800 + 10x R$ 720 ou 40% R$ 3.600 + 10x R$ 540).\n• Pacote 2 (Festa + Dia da Noiva/Noivo · 15h às 2h · 11h): R$ 11.000 (À vista Pix 10% off: R$ 9.900 | Entrada 20% R$ 2.200 + 12x R$ 733,33 ou 40% R$ 4.400 + 12x R$ 550).\n• Adicional opcional Pre-wedding: 30 fotos (R$ 1.800) | 50 fotos (R$ 2.750) | 70 fotos (R$ 3.500).\nCondições: Entrada no aceite (reserva da data) e quitação total até 12/10/2027. Entregas: 1ª leva fotos em 2 dias úteis; 2ª leva + after movie em 5 dias úteis.",
+      "criadoEm": "2026-11-28T16:40:00.000Z",
+      "atualizadoEm": "2026-11-28T16:40:00.000Z"
     }
   ],
   "entregas": [
@@ -880,5 +834,12 @@
       "criadoEm": "2026-11-28T16:30:00.000Z",
       "atualizadoEm": "2026-11-28T16:30:00.000Z"
     }
-  ]
+  ],
+  "deleted": {
+    "cli_014": "2026-11-28T16:40:00.000Z",
+    "cli_015": "2026-11-28T16:40:00.000Z",
+    "cli_016": "2026-11-28T16:40:00.000Z",
+    "cli_017": "2026-11-28T16:40:00.000Z",
+    "cli_019": "2026-11-28T16:40:00.000Z"
+  }
 }
