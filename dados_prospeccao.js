@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-28T16:00:00.000Z",
+  "atualizadoEm": "2026-11-28T16:15:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -390,6 +390,90 @@ window.DADOS_PROSPECCAO = {
       "obs": "Tudo entregue.",
       "criadoEm": "2026-11-28T16:00:00.000Z",
       "atualizadoEm": "2026-11-28T16:00:00.000Z"
+    },
+    {
+      "id": "ent_020",
+      "cliente": "Júlio",
+      "projeto": "Vídeo Uben",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-28",
+      "entregaveis": "Entregar vídeo Uben do Júlio hoje (28/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_021",
+      "cliente": "ANB — Ação Social",
+      "projeto": "Folder Ação Social",
+      "produto": "Outro",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-28",
+      "entregaveis": "Entregar folder da Ação Social da ANB hoje (28/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_022",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Nadia",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-29",
+      "entregaveis": "Produção/edição iniciando hoje (28/11) para entrega até amanhã, domingo (29/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_023",
+      "cliente": "De Luna · Márcio",
+      "projeto": "Onboarding",
+      "produto": "Outro",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-30",
+      "entregaveis": "Concluir onboarding da De Luna (Márcio) até segunda-feira (30/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_024",
+      "cliente": "Lucian",
+      "projeto": "Vídeo Lucian",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-30",
+      "entregaveis": "Entregar vídeo do Lucian até segunda-feira (30/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_025",
+      "cliente": "Arena do Direito",
+      "projeto": "1 vídeo da Ana + 1 vídeo do Júnior",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-30",
+      "entregaveis": "1 vídeo da Ana\n1 vídeo do Júnior",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+    },
+    {
+      "id": "ent_026",
+      "cliente": "Tarefa / Produção",
+      "projeto": "Cotar folders",
+      "produto": "Outro",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-30",
+      "entregaveis": "Fazer cotação dos folders na segunda-feira (30/11).",
+      "criadoEm": "2026-11-28T16:15:00.000Z",
+      "atualizadoEm": "2026-11-28T16:15:00.000Z"
     }
   ]
 };
