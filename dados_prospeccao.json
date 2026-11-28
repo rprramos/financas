@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-11-28T20:00:00.000Z",
+  "atualizadoEm": "2026-11-28T21:05:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -275,6 +275,29 @@
       "obs": "Mais uma sessão no valor de R$ 1.000 — em negociação, aguardando agendamento.",
       "criadoEm": "2026-11-28T18:00:00.000Z",
       "atualizadoEm": "2026-11-28T18:00:00.000Z"
+    },
+    {
+      "id": "cli_023",
+      "nome": "Clei",
+      "empresa": "Mentoria Recorrente (Todo dia 04)",
+      "segmento": "Outro",
+      "contato": "",
+      "origem": "Cliente antigo",
+      "produto": "Mentoria",
+      "etapa": "fechado",
+      "valor": 1200,
+      "valorFechado": null,
+      "valorRecebido": 0,
+      "previsaoFechamento": "2026-12-04",
+      "dataFechamento": "2026-12-04",
+      "recorrente": true,
+      "entregaCriada": true,
+      "ultimoContato": "2026-11-28",
+      "proximoContato": "",
+      "proximaAcao": "Cobrança / acompanhamento mensal todo dia 04",
+      "obs": "Mentoria recorrente de R$ 1.200/mês — vencimento fixo todo dia 04 de cada mês (próximo vencimento: 04/12/2026).",
+      "criadoEm": "2026-11-28T21:05:00.000Z",
+      "atualizadoEm": "2026-11-28T21:05:00.000Z"
     }
   ],
   "entregas": [
@@ -887,6 +910,21 @@
       "entregaveis": "2 vídeos para rede social (Aníbal Bentes — Arena do Direito). Prazo máximo: amanhã, domingo (29/11).",
       "criadoEm": "2026-11-28T20:00:00.000Z",
       "atualizadoEm": "2026-11-28T20:00:00.000Z"
+    },
+    {
+      "id": "ent_028",
+      "cliente": "Clei",
+      "projeto": "Mentoria Recorrente · Vencimento dia 04/12",
+      "produto": "Mentoria",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-12-04",
+      "entregaveis": "Mentoria mensal recorrente (R$ 1.200/mês — vencimento fixo todo dia 04).",
+      "valor": 1200,
+      "pago": false,
+      "obs": "Recorrente mensal — sempre no dia 04.",
+      "criadoEm": "2026-11-28T21:05:00.000Z",
+      "atualizadoEm": "2026-11-28T21:05:00.000Z"
     }
   ],
   "deleted": {

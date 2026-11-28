@@ -610,6 +610,16 @@ const INITIAL_DATA = {
             "status": "Entregue",
             "notaFiscal": "Não emitida",
             "observacao": "Serviço Audiovisual"
+        },
+        {
+            "mes": "Dezembro",
+            "data": "2026-12-04",
+            "descricao": "Mentoria Clei (Recorrente dia 04)",
+            "valor": 1200,
+            "categoria": "Treinamento",
+            "status": "A Receber (04/12)",
+            "notaFiscal": "Não emitida",
+            "observacao": "Receita recorrente mensal — vencimento fixo todo dia 04"
         }
     ],
     "empresa": [
@@ -5329,6 +5339,22 @@ const INITIAL_DATA = {
             "status": "Não Entregue",
             "notaFiscal": "Não emitida",
             "observacao": "Mais uma sessão de R$ 1.000 para o Anderson da My Time — aguardando agendamento."
+        },
+        {
+            "mesEntrada": "Novembro",
+            "cliente": "Clei",
+            "canal": "Cliente Ativo",
+            "temperatura": "Quente",
+            "entrouNoFunil": "2026-11-28",
+            "statusAtual": "Ativo / Recorrente (Dia 04)",
+            "proximaEtapa": "Vencimento 04/12",
+            "data": "",
+            "produto": "Mentoria Mensal Recorrente",
+            "valorTotal": 1200,
+            "valorPendente": 1200,
+            "status": "Em andamento",
+            "notaFiscal": "Não emitida",
+            "observacao": "Mentoria recorrente R$ 1.200/mês — vencimento sempre no dia 04 (próximo: 04/12/2026)."
         }
     ]
 };
