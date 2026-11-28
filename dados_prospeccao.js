@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-28T18:00:00.000Z",
+  "atualizadoEm": "2026-11-28T20:00:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -878,6 +878,18 @@ window.DADOS_PROSPECCAO = {
       "pago": true,
       "criadoEm": "2026-11-28T16:30:00.000Z",
       "atualizadoEm": "2026-11-28T16:30:00.000Z"
+    },
+    {
+      "id": "ent_027",
+      "cliente": "Arena do Direito · Aníbal Bentes",
+      "projeto": "2 vídeos para rede social",
+      "produto": "Pacote de Reels",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-29",
+      "entregaveis": "2 vídeos para rede social (Aníbal Bentes — Arena do Direito). Prazo máximo: amanhã, domingo (29/11).",
+      "criadoEm": "2026-11-28T20:00:00.000Z",
+      "atualizadoEm": "2026-11-28T20:00:00.000Z"
     }
   ],
   "deleted": {
