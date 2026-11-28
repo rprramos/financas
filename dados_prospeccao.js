@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-28T17:00:00.000Z",
+  "atualizadoEm": "2026-11-28T18:00:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -257,6 +257,27 @@ window.DADOS_PROSPECCAO = {
       "obs": "Proposta enviada — aguardando aprovação e pagamento.\n• Escopo: Treinamento para a equipe da Nortear (em nome da Patrícia).\n• Valor: R$ 4.800 parcelado em 12x sem juros (gerar link de pagamento pelo Nubank).\n• Histórico: Link anterior chegou a ser gerado para a semana de 16/11, mas ela adiou porque não daria conta da agenda e reprogramou para dezembro, provavelmente na semana do dia 14/12/2026.",
       "criadoEm": "2026-11-28T17:00:00.000Z",
       "atualizadoEm": "2026-11-28T17:00:00.000Z"
+    },
+    {
+      "id": "cli_022",
+      "nome": "Anderson (My Time)",
+      "empresa": "My Time",
+      "segmento": "Relojoaria",
+      "contato": "",
+      "origem": "Cliente antigo",
+      "produto": "Gravação / vídeos de vendas",
+      "etapa": "negociacao",
+      "valor": 1000,
+      "valorFechado": null,
+      "valorRecebido": null,
+      "previsaoFechamento": "",
+      "recorrente": false,
+      "ultimoContato": "2026-11-28",
+      "proximoContato": "",
+      "proximaAcao": "Aguardando agendamento da nova sessão",
+      "obs": "Mais uma sessão no valor de R$ 1.000 — em negociação, aguardando agendamento.",
+      "criadoEm": "2026-11-28T18:00:00.000Z",
+      "atualizadoEm": "2026-11-28T18:00:00.000Z"
     }
   ],
   "entregas": [

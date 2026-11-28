@@ -5313,6 +5313,22 @@ const INITIAL_DATA = {
             "status": "Não Entregue",
             "notaFiscal": "Não emitida",
             "observacao": "Treinamento equipe Nortear: R$ 4.800 em 12x sem juros (link Nubank). Adiado da semana de 16/11 para dezembro, provavelmente na semana de 14/12. Aguardando aprovação."
+        },
+        {
+            "mesEntrada": "Novembro",
+            "cliente": "Anderson (My Time)",
+            "canal": "Cliente Antigo",
+            "temperatura": "Quente",
+            "entrouNoFunil": "2026-11-28",
+            "statusAtual": "Negociação",
+            "proximaEtapa": "Aguardando agendamento",
+            "data": "",
+            "produto": "Sessão de Gravação",
+            "valorTotal": 1000,
+            "valorPendente": 1000,
+            "status": "Não Entregue",
+            "notaFiscal": "Não emitida",
+            "observacao": "Mais uma sessão de R$ 1.000 para o Anderson da My Time — aguardando agendamento."
         }
     ]
 };
