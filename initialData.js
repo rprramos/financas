@@ -5297,6 +5297,22 @@ const INITIAL_DATA = {
             "status": "Não Entregue",
             "notaFiscal": "Não emitida",
             "observacao": "Casamento 12/11/2027 (Guaratiba). Pacote 1 (Festa 8h): R$ 9.000 | Pacote 2 (Festa + Dia da Noiva 11h): R$ 11.000 | Opcional Pre-wedding: R$ 1.800 a R$ 3.500."
+        },
+        {
+            "mesEntrada": "Novembro",
+            "cliente": "Patrícia (Nortear)",
+            "canal": "Cliente Ativo",
+            "temperatura": "Quente",
+            "entrouNoFunil": "2026-11-16",
+            "statusAtual": "Proposta Enviada",
+            "proximaEtapa": "Gerar link Nubank 12x s/ juros (semana 14/12)",
+            "data": "",
+            "produto": "Treinamento de Equipe",
+            "valorTotal": 4800,
+            "valorPendente": 4800,
+            "status": "Não Entregue",
+            "notaFiscal": "Não emitida",
+            "observacao": "Treinamento equipe Nortear: R$ 4.800 em 12x sem juros (link Nubank). Adiado da semana de 16/11 para dezembro, provavelmente na semana de 14/12. Aguardando aprovação."
         }
     ]
 };

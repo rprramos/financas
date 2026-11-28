@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-28T16:40:00.000Z",
+  "atualizadoEm": "2026-11-28T17:00:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -236,6 +236,27 @@ window.DADOS_PROSPECCAO = {
       "obs": "Evento: Casamento Juliana Isaías & Ricardo — 12/11/2027 em Guaratiba, RJ.\nEquipe: Videomaker + Fotógrafo + Storymaker (tempo real) + Editor (after movie até 15 min 16:9).\n• Pacote 1 (Somente Festa · 18h às 2h · 8h): R$ 9.000 (À vista Pix 10% off: R$ 8.100 | Entrada 20% R$ 1.800 + 10x R$ 720 ou 40% R$ 3.600 + 10x R$ 540).\n• Pacote 2 (Festa + Dia da Noiva/Noivo · 15h às 2h · 11h): R$ 11.000 (À vista Pix 10% off: R$ 9.900 | Entrada 20% R$ 2.200 + 12x R$ 733,33 ou 40% R$ 4.400 + 12x R$ 550).\n• Adicional opcional Pre-wedding: 30 fotos (R$ 1.800) | 50 fotos (R$ 2.750) | 70 fotos (R$ 3.500).\nCondições: Entrada no aceite (reserva da data) e quitação total até 12/10/2027. Entregas: 1ª leva fotos em 2 dias úteis; 2ª leva + after movie em 5 dias úteis.",
       "criadoEm": "2026-11-28T16:40:00.000Z",
       "atualizadoEm": "2026-11-28T16:40:00.000Z"
+    },
+    {
+      "id": "cli_021",
+      "nome": "Patrícia (Nortear)",
+      "empresa": "Nortear · Treinamento de Equipe",
+      "segmento": "Outro",
+      "contato": "",
+      "origem": "Cliente antigo",
+      "produto": "Treinamento / curso",
+      "etapa": "proposta",
+      "valor": 4800,
+      "valorFechado": null,
+      "valorRecebido": null,
+      "previsaoFechamento": "2026-12-14",
+      "recorrente": false,
+      "ultimoContato": "2026-11-16",
+      "proximoContato": "2026-12-07",
+      "proximaAcao": "Confirmar treinamento na semana de 14/12 e enviar novo link Nubank (12x sem juros)",
+      "obs": "Proposta enviada — aguardando aprovação e pagamento.\n• Escopo: Treinamento para a equipe da Nortear (em nome da Patrícia).\n• Valor: R$ 4.800 parcelado em 12x sem juros (gerar link de pagamento pelo Nubank).\n• Histórico: Link anterior chegou a ser gerado para a semana de 16/11, mas ela adiou porque não daria conta da agenda e reprogramou para dezembro, provavelmente na semana do dia 14/12/2026.",
+      "criadoEm": "2026-11-28T17:00:00.000Z",
+      "atualizadoEm": "2026-11-28T17:00:00.000Z"
     }
   ],
   "entregas": [
