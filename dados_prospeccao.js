@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-29T03:00:00.000Z",
+  "atualizadoEm": "2026-11-29T03:40:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -1040,6 +1040,42 @@ window.DADOS_PROSPECCAO = {
       "entregaveis": "Entrega dos vídeos da Nadia — Semana 7 de 7 (Quinta-feira, 24/12).",
       "criadoEm": "2026-11-29T03:00:00.000Z",
       "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "mari_01",
+      "cliente": "Mari · Hipnoterapeuta",
+      "projeto": "Vídeo Semanal 1/3 (Quarta-feira)",
+      "produto": "Pacote de Reels",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-02",
+      "entregaveis": "Entregar pelo menos 1 vídeo da Mari (Hipnoterapeuta) — Quarta-feira, 02/12 (1 de ~3 vídeos restantes).",
+      "criadoEm": "2026-11-29T03:40:00.000Z",
+      "atualizadoEm": "2026-11-29T03:40:00.000Z"
+    },
+    {
+      "id": "mari_02",
+      "cliente": "Mari · Hipnoterapeuta",
+      "projeto": "Vídeo Semanal 2/3 (Quarta-feira)",
+      "produto": "Pacote de Reels",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-09",
+      "entregaveis": "Entregar pelo menos 1 vídeo da Mari (Hipnoterapeuta) — Quarta-feira, 09/12 (2 de ~3 vídeos restantes).",
+      "criadoEm": "2026-11-29T03:40:00.000Z",
+      "atualizadoEm": "2026-11-29T03:40:00.000Z"
+    },
+    {
+      "id": "mari_03",
+      "cliente": "Mari · Hipnoterapeuta",
+      "projeto": "Vídeo Semanal 3/3 (Quarta-feira)",
+      "produto": "Pacote de Reels",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-16",
+      "entregaveis": "Entregar pelo menos 1 vídeo da Mari (Hipnoterapeuta) — Quarta-feira, 16/12 (3 de ~3 vídeos restantes).",
+      "criadoEm": "2026-11-29T03:40:00.000Z",
+      "atualizadoEm": "2026-11-29T03:40:00.000Z"
     }
   ],
   "deleted": {
