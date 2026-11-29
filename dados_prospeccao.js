@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-28T22:05:00.000Z",
+  "atualizadoEm": "2026-11-29T03:00:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -437,18 +437,6 @@ window.DADOS_PROSPECCAO = {
       "atrasada": false,
       "prazo": "2026-11-28",
       "entregaveis": "Entregar folder da Ação Social da ANB hoje (28/11).",
-      "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
-    },
-    {
-      "id": "ent_022",
-      "cliente": "Nadia",
-      "projeto": "Vídeos Nadia",
-      "produto": "Gravação / vídeos de vendas",
-      "status": "edicao",
-      "atrasada": false,
-      "prazo": "2026-11-29",
-      "entregaveis": "Produção/edição iniciando hoje (28/11) para entrega até amanhã, domingo (29/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
       "atualizadoEm": "2026-11-28T16:15:00.000Z"
     },
@@ -968,6 +956,90 @@ window.DADOS_PROSPECCAO = {
       "obs": "Pagamento no cartão de crédito em 10/12.",
       "criadoEm": "2026-11-28T22:05:00.000Z",
       "atualizadoEm": "2026-11-28T22:05:00.000Z"
+    },
+    {
+      "id": "ent_022",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 1/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "edicao",
+      "atrasada": false,
+      "prazo": "2026-11-29",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 1 de 7 (Domingo, 29/11).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_02",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 2/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-03",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 2 de 7 (Quinta-feira, 03/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_03",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 3/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-08",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 3 de 7 (Terça-feira, 08/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_04",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 4/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-12",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 4 de 7 (Sábado, 12/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_05",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 5/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-16",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 5 de 7 (Quarta-feira, 16/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_06",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 6/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-20",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 6 de 7 (Domingo, 20/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+    },
+    {
+      "id": "nad_07",
+      "cliente": "Nadia",
+      "projeto": "Vídeos Semana 7/7",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "prazo": "2026-12-24",
+      "entregaveis": "Entrega dos vídeos da Nadia — Semana 7 de 7 (Quinta-feira, 24/12).",
+      "criadoEm": "2026-11-29T03:00:00.000Z",
+      "atualizadoEm": "2026-11-29T03:00:00.000Z"
     }
   ],
   "deleted": {
