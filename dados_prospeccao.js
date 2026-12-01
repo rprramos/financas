@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-01T19:45:18.161Z",
+  "atualizadoEm": "2026-12-01T20:09:53.341Z",
   "leads": [
     {
       "id": "cli_001",
@@ -355,12 +355,14 @@ window.DADOS_PROSPECCAO = {
       "recorrente": false,
       "ultimoContato": "2026-12-01",
       "proximoContato": "",
-      "proximaAcao": "Agendar data do ensaio (10 fotos)",
-      "obs": "1ª cliente da Campanha promocional — FECHADO em 01/12/2026.\n• Serviço contratado: 10 fotos por R$ 400 (pago via link de pagamento).",
+      "proximaAcao": "Sessão agendada para 02/12/2026 às 15h",
+      "obs": "1ª cliente da Campanha promocional — FECHADO em 01/12/2026.\n• Serviço contratado: 10 fotos por R$ 400 (pago via link de pagamento).\n• Sessão agendada: quarta-feira, 02/12/2026, às 15h.",
       "criadoEm": "2026-12-01T17:26:00.000Z",
-      "atualizadoEm": "2026-12-01T18:28:20.572Z",
+      "atualizadoEm": "2026-12-01T20:09:53.341Z",
       "arquivado": false,
-      "dataFechamento": "2026-12-01"
+      "dataFechamento": "2026-12-01",
+      "entregaCriada": true,
+      "seedRev": 1
     },
     {
       "id": "cli_003_hist",
@@ -1321,6 +1323,25 @@ window.DADOS_PROSPECCAO = {
       "pago": true,
       "criadoEm": "2026-12-01T15:40:00.000Z",
       "atualizadoEm": "2026-12-01T15:40:00.000Z"
+    },
+    {
+      "id": "ent_030",
+      "cliente": "Bruna Porcaro",
+      "projeto": "Ensaio · 10 fotos (Campanha — 02/12 às 15h)",
+      "produto": "Ensaio / foto",
+      "status": "a_gravar",
+      "atrasada": false,
+      "dataGravacao": "2026-12-02",
+      "prazo": "2026-12-07",
+      "material": "Sessão agendada para quarta-feira, 02/12/2026, às 15h.",
+      "entregaveis": "Pacote promocional de 10 fotos editadas.",
+      "valor": 400,
+      "pago": true,
+      "agendadoPara": "2026-12-02",
+      "obs": "Campanha promocional (R$ 400 pago via link). Agendado na Google Agenda em 02/12 às 15h.",
+      "seedRev": 1,
+      "criadoEm": "2026-12-01T20:09:53.341Z",
+      "atualizadoEm": "2026-12-01T20:09:53.341Z"
     }
   ],
   "deleted": {
