@@ -228,7 +228,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="dados_prospeccao.js?v=20261201e"></script>
+<script src="dados_prospeccao.js?v=20261201f"></script>
 <script>
 const STAGES=[
   {id:'campanha',label:'Campanha',p:15},
@@ -596,26 +596,42 @@ function leadToEntrega(lid){const l=S.leads.find(x=>x.id===lid);if(!l)return;ope
 const LS_KEY='prospeccao_entregas_v1';
 const COLLS=['entregas','leads'];
 function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function sanitizeStore(st){
+  let ch=false;
+  COLLS.forEach(c=>Object.values(st[c]||{}).forEach(doc=>{
+    if(!doc||typeof doc!=='object')return;
+    Object.keys(doc).forEach(k=>{
+      if(typeof doc[k]==='string'&&/nortear/i.test(doc[k])){
+        doc[k]=doc[k].replace(/Nortear/g,'Nortia').replace(/nortear/gi,'Nortia');
+        ch=true;
+      }
+    });
+  }));
+  return ch;
+}
 function applySeed(st,seed){
   if(!seed||typeof seed!=='object')return false;
   let ch=false;
   COLLS.forEach(c=>(seed[c]||[]).forEach(doc=>{
     if(!doc||!doc.id)return;const {id,...data}=doc;
-    const del=st.deleted[id];if(del&&del>=(data.atualizadoEm||''))return;
+    const del=st.deleted[id];if(del&&del>=(data.atualizadoEm||'')&&!(data.seedRev>(curRev(st,c,id))))return;
     const cur=st[c][id];
-    if(!cur||(cur.atualizadoEm||'')<(data.atualizadoEm||'')){st[c][id]=data;delete st.deleted[id];ch=true}
+    if(!cur||(data.seedRev||0)>(cur.seedRev||0)||(cur.atualizadoEm||'')<(data.atualizadoEm||'')){st[c][id]=data;delete st.deleted[id];ch=true}
   }));
   Object.entries(seed.deleted||{}).forEach(([id,ts])=>{
     COLLS.forEach(c=>{const cur=st[c][id];if(cur&&(cur.atualizadoEm||'')<=ts){delete st[c][id];ch=true}});
     if(!st.deleted[id]||st.deleted[id]<ts){st.deleted[id]=ts;ch=true}
   });
+  if(sanitizeStore(st))ch=true;
   return ch;
 }
+function curRev(st,c,id){return (st[c]&&st[c][id]&&st[c][id].seedRev)||0}
 function loadStore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){}
   if(!st||typeof st!=='object')st={};
   COLLS.forEach(c=>{st[c]=st[c]||{}});st.deleted=st.deleted||{};
   applySeed(st,window.DADOS_PROSPECCAO||{});
+  sanitizeStore(st);
   return st;
 }
 const STORE=loadStore();
@@ -662,10 +678,9 @@ try{
   COLLS.forEach(c=>localDB.collection(c).onSnapshot(snap=>{S[c]=snap.docs.map(d=>({id:d.id,...d.data()}));S.loaded[c]=true;render()}));
   persist();
   if(location.protocol.startsWith('http')){
-    const urls=['dados_prospeccao.json?t='+Date.now(),'https://raw.githubusercontent.com/rprramos/financas/main/dados_prospeccao.json?t='+Date.now()];
-    urls.forEach(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
-      if(j&&applySeed(STORE,j)){persist();COLLS.forEach(emit)}
-    }).catch(()=>{}));
+    const applyRemote=j=>{if(j&&applySeed(STORE,j)){persist();COLLS.forEach(emit)}};
+    fetch('https://api.github.com/repos/rprramos/financas/contents/dados_prospeccao.json?ref=main',{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(applyRemote).catch(()=>{});
+    ['dados_prospeccao.json?t='+Date.now(),'https://raw.githubusercontent.com/rprramos/financas/main/dados_prospeccao.json?t='+Date.now()].forEach(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(applyRemote).catch(()=>{}));
   }
 }catch(e){showBanner('Este navegador não permite salvar dados locais (modo anônimo?). As alterações não serão guardadas.')}
 function showBanner(msg){const b=$('#banner');b.hidden=false;b.textContent=msg}

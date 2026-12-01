@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-01T18:54:34.024Z",
+  "atualizadoEm": "2026-12-01T19:45:18.161Z",
   "leads": [
     {
       "id": "cli_001",
@@ -238,12 +238,13 @@ window.DADOS_PROSPECCAO = {
       "valorRecebido": null,
       "previsaoFechamento": "",
       "recorrente": false,
-      "ultimoContato": "2026-09-01",
-      "proximoContato": "2026-12-02",
-      "proximaAcao": "Follow-up da proposta de casamento (escolha entre Pacote 1 ou Pacote 2)",
-      "obs": "Evento: Casamento Juliana Isaías & Ricardo — 12/11/2027 em Guaratiba, RJ.\nEquipe: Videomaker + Fotógrafo + Storymaker (tempo real) + Editor (after movie até 15 min 16:9).\n• Pacote 1 (Somente Festa · 18h às 2h · 8h): R$ 9.000 (À vista Pix 10% off: R$ 8.100 | Entrada 20% R$ 1.800 + 10x R$ 720 ou 40% R$ 3.600 + 10x R$ 540).\n• Pacote 2 (Festa + Dia da Noiva/Noivo · 15h às 2h · 11h): R$ 11.000 (À vista Pix 10% off: R$ 9.900 | Entrada 20% R$ 2.200 + 12x R$ 733,33 ou 40% R$ 4.400 + 12x R$ 550).\n• Adicional opcional Pre-wedding: 30 fotos (R$ 1.800) | 50 fotos (R$ 2.750) | 70 fotos (R$ 3.500).\nCondições: Entrada no aceite (reserva da data) e quitação total até 12/10/2027. Entregas: 1ª leva fotos em 2 dias úteis; 2ª leva + after movie em 5 dias úteis.",
+      "ultimoContato": "2026-12-01",
+      "proximoContato": "2026-12-08",
+      "proximaAcao": "Fazer check no WhatsApp (mensagem enviada em 01/12)",
+      "obs": "Evento: Casamento Juliana Isaías & Ricardo — 12/11/2027 em Guaratiba, RJ.\nEquipe: Videomaker + Fotógrafo + Storymaker (tempo real) + Editor (after movie até 15 min 16:9).\n• Pacote 1 (Somente Festa · 18h às 2h · 8h): R$ 9.000 (À vista Pix 10% off: R$ 8.100 | Entrada 20% R$ 1.800 + 10x R$ 720 ou 40% R$ 3.600 + 10x R$ 540).\n• Pacote 2 (Festa + Dia da Noiva/Noivo · 15h às 2h · 11h): R$ 11.000 (À vista Pix 10% off: R$ 9.900 | Entrada 20% R$ 2.200 + 12x R$ 733,33 ou 40% R$ 4.400 + 12x R$ 550).\n• Adicional opcional Pre-wedding: 30 fotos (R$ 1.800) | 50 fotos (R$ 2.750) | 70 fotos (R$ 3.500).\nCondições: Entrada no aceite (reserva da data) e quitação total até 12/10/2027. Entregas: 1ª leva fotos em 2 dias úteis; 2ª leva + after movie em 5 dias úteis.\n• 01/12/2026: Mensagem enviada no WhatsApp para saber se está tudo certo; próxima verificação agendada para 08/12/2026.",
       "criadoEm": "2026-11-28T16:40:00.000Z",
-      "atualizadoEm": "2026-12-01T13:02:00.000Z"
+      "atualizadoEm": "2026-12-01T19:45:18.161Z",
+      "seedRev": 3
     },
     {
       "id": "cli_021",
@@ -264,7 +265,8 @@ window.DADOS_PROSPECCAO = {
       "proximaAcao": "Confirmar treinamento na semana de 14/12 e enviar novo link Nubank (12x sem juros)",
       "obs": "Proposta enviada — aguardando aprovação e pagamento.\n• Escopo: Treinamento para a equipe da Nortia (em nome da Patrícia).\n• Valor: R$ 4.800 parcelado em 12x sem juros (gerar link de pagamento pelo Nubank).\n• Histórico: Link anterior chegou a ser gerado para a semana de 16/11, mas ela adiou porque não daria conta da agenda e reprogramou para dezembro, provavelmente na semana do dia 14/12/2026.",
       "criadoEm": "2026-11-28T17:00:00.000Z",
-      "atualizadoEm": "2026-12-01T18:54:34.024Z"
+      "atualizadoEm": "2026-12-01T19:45:18.161Z",
+      "seedRev": 3
     },
     {
       "id": "cli_022",
@@ -280,12 +282,13 @@ window.DADOS_PROSPECCAO = {
       "valorRecebido": null,
       "previsaoFechamento": "",
       "recorrente": false,
-      "ultimoContato": "2026-11-28",
-      "proximoContato": "",
-      "proximaAcao": "Aguardando agendamento da nova sessão",
-      "obs": "Mais uma sessão no valor de R$ 1.000 — em negociação, aguardando agendamento.",
+      "ultimoContato": "2026-12-01",
+      "proximoContato": "2026-12-07",
+      "proximaAcao": "Aguardar retorno da mensagem enviada no WhatsApp em 01/12 (até seg, 07/12)",
+      "obs": "Mais uma sessão no valor de R$ 1.000 — em negociação, aguardando agendamento.\n• 01/12/2026: Mensagem enviada no WhatsApp hoje; aguardar retorno até segunda-feira, 07/12/2026.",
       "criadoEm": "2026-11-28T18:00:00.000Z",
-      "atualizadoEm": "2026-11-28T18:00:00.000Z"
+      "atualizadoEm": "2026-12-01T19:45:18.161Z",
+      "seedRev": 3
     },
     {
       "id": "cli_023",
