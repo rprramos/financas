@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-01T15:40:00.000Z",
+  "atualizadoEm": "2026-12-01T17:26:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -324,6 +324,28 @@ window.DADOS_PROSPECCAO = {
       "obs": "Pacote de 30 vídeos fechado por R$ 3.900.\n• Pagamento: dia 10/12/2026 no cartão de crédito.\n• Gravação: dia 12/12/2026.",
       "criadoEm": "2026-11-28T22:05:00.000Z",
       "atualizadoEm": "2026-11-28T22:05:00.000Z"
+    },
+    {
+      "id": "cli_025",
+      "nome": "Bruna Porcaro",
+      "empresa": "10 fotos · Link de pagamento",
+      "segmento": "",
+      "contato": "",
+      "origem": "Campanha promocional",
+      "produto": "Ensaio / foto",
+      "etapa": "negociacao",
+      "campanha": true,
+      "valor": 400,
+      "valorFechado": null,
+      "valorRecebido": null,
+      "previsaoFechamento": "2026-12-02",
+      "recorrente": false,
+      "ultimoContato": "2026-12-01",
+      "proximoContato": "2026-12-02",
+      "proximaAcao": "Aguardar confirmação do pagamento via link (R$ 400)",
+      "obs": "1ª cliente da Campanha promocional.\n• Serviço contratado: 10 fotos por R$ 400.\n• Pagamento: Link de pagamento enviado — aguardando confirmação.",
+      "criadoEm": "2026-12-01T17:26:00.000Z",
+      "atualizadoEm": "2026-12-01T17:26:00.000Z"
     }
   ],
   "entregas": [
