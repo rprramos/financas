@@ -5320,7 +5320,7 @@ const INITIAL_DATA = {
         },
         {
             "mesEntrada": "Novembro",
-            "cliente": "Patrícia (Nortear)",
+            "cliente": "Patrícia (Nortia)",
             "canal": "Cliente Ativo",
             "temperatura": "Quente",
             "entrouNoFunil": "2026-11-16",
@@ -5332,7 +5332,7 @@ const INITIAL_DATA = {
             "valorPendente": 4800,
             "status": "Não Entregue",
             "notaFiscal": "Não emitida",
-            "observacao": "Treinamento equipe Nortear: R$ 4.800 em 12x sem juros (link Nubank). Adiado da semana de 16/11 para dezembro, provavelmente na semana de 14/12. Aguardando aprovação."
+            "observacao": "Treinamento equipe Nortia: R$ 4.800 em 12x sem juros (link Nubank). Adiado da semana de 16/11 para dezembro, provavelmente na semana de 14/12. Aguardando aprovação."
         },
         {
             "mesEntrada": "Novembro",
