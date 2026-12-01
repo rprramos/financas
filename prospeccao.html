@@ -206,7 +206,7 @@ table.fc tr.wk.late td{color:var(--accent)}
     <button class="stat" type="button" data-go="semana" id="stSemana"><span class="label">Entregas em 7 dias</span><b>–</b><small>prazos até a próxima semana</small></button>
     <button class="stat" type="button" data-go="semana" id="stFollow"><span class="label">Contatos pendentes</span><b>–</b><small>follow-ups de hoje ou atrasados</small></button>
     <button class="stat" type="button" data-go="previsao" id="stAberto"><span class="label">Em aberto no funil</span><b>–</b><small>–</small></button>
-    <button class="stat" type="button" data-go="previsao" id="stFechado"><span class="label">Já fechado</span><b>–</b><small>leads fechados e vendas parciais</small></button>
+    <button class="stat" type="button" data-go="previsao" id="stFechado"><span class="label">Fechado neste mês</span><b>–</b><small>fechados e a receber do mês</small></button>
   </section>
 
   <nav class="tabs" role="tablist">
@@ -214,6 +214,7 @@ table.fc tr.wk.late td{color:var(--accent)}
     <button class="tab" role="tab" id="tab-entregas" data-tab="entregas" aria-selected="false">Entregas<span class="count" id="cEntregas">0</span></button>
     <button class="tab" role="tab" id="tab-leads" data-tab="leads" aria-selected="false">Funil de leads<span class="count" id="cLeads">0</span></button>
     <button class="tab" role="tab" id="tab-previsao" data-tab="previsao" aria-selected="false">Previsão de vendas</button>
+    <button class="tab" role="tab" id="tab-historico" data-tab="historico" aria-selected="false">Histórico de fechados<span class="count" id="cHistorico">0</span></button>
   </nav>
 
   <main id="view"></main>
@@ -227,7 +228,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="dados_prospeccao.js?v=20261201c"></script>
+<script src="dados_prospeccao.js?v=20261201d"></script>
 <script>
 const STAGES=[
   {id:'campanha',label:'Campanha',p:15},
@@ -236,7 +237,7 @@ const STAGES=[
   {id:'reuniao',label:'Reunião marcada',p:40},
   {id:'proposta',label:'Proposta enviada',p:60},
   {id:'negociacao',label:'Negociação',p:80},
-  {id:'fechado',label:'Fechado',p:100},
+  {id:'fechado',label:'Fechado (mês)',p:100},
   {id:'perdido',label:'Perdido',p:0}];
 const STATUS=[
   {id:'a_gravar',label:'A gravar',c:'blue'},
@@ -270,6 +271,7 @@ const LEAD_FIELDS=[
   {row:[{k:'valor',l:'Valor em aberto (R$)',t:'number'},{k:'valorFechado',l:'Já fechado (R$)',t:'number'}]},
   {row:[{k:'valorRecebido',l:'Já recebido (R$)',t:'number'},{k:'previsaoFechamento',l:'Previsão de fechamento',t:'date'}]},
   {k:'recorrente',l:'Valor mensal recorrente (o valor acima é por mês)',t:'checkbox'},
+  {k:'arquivado',l:'Arquivar no Histórico de fechados (ocultar do painel deste mês)',t:'checkbox'},
   {row:[{k:'ultimoContato',l:'Último contato',t:'date'},{k:'proximoContato',l:'Próximo contato',t:'date'}]},
   {k:'proximaAcao',l:'Próxima ação',t:'text',ph:'ex.: mandar case da advogada e pedir reunião de 20 min'},
   {k:'motivoPerda',l:'Motivo da perda',t:'text',onlyIf:'perdido'},
@@ -293,10 +295,19 @@ const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 {const t=new Date();$('#hoje').textContent=WD[t.getDay()]+' · '+t.getDate()+' '+MES[t.getMonth()]+' '+t.getFullYear();}
 
 /* ---------- regras ---------- */
+const THIS_MONTH=TODAY.slice(0,7);
 const stage=id=>STAGES.find(s=>s.id===id)||STAGES.find(s=>s.id==='novo')||STAGES[0];
 const isCampanha=l=>l.etapa==='campanha'||!!l.campanha;
 const status=id=>STATUS.find(s=>s.id===id)||STATUS[1];
-const isOpenLead=l=>l.etapa!=='fechado'&&l.etapa!=='perdido';
+const isOpenLead=l=>!l.arquivado&&l.etapa!=='fechado'&&l.etapa!=='perdido';
+function isHistoricalClosed(l){
+  if(l.arquivado)return true;
+  if(l.etapa!=='fechado')return false;
+  const pend=((l.etapa==='fechado'?(Number(l.valor)||0):0)+(Number(l.valorFechado)||0))-(Number(l.valorRecebido)||0);
+  if(pend>0)return false;
+  const m=(l.dataFechamento||l.previsaoFechamento||'').slice(0,7);
+  return !!m&&m<THIS_MONTH;
+}
 const entLate=e=>e.status!=='entregue'&&((!!e.prazo&&e.prazo<TODAY)||!!e.atrasada);
 const followDue=l=>isOpenLead(l)&&l.proximoContato&&l.proximoContato<=TODAY;
 function prazoPill(e){
@@ -319,7 +330,7 @@ function followPill(l){
 
 /* ---------- render ---------- */
 function render(){
-  const E=S.entregas,L=S.leads;
+  const E=S.entregas,Lall=S.leads,L=Lall.filter(l=>!isHistoricalClosed(l)),Lhist=Lall.filter(isHistoricalClosed);
   const atras=E.filter(entLate).length;
   const sem=E.filter(e=>e.status!=='entregue'&&e.prazo&&e.prazo>=TODAY&&e.prazo<=addDays(TODAY,7)).length;
   const fol=L.filter(followDue).length;
@@ -331,15 +342,17 @@ function render(){
   $('#stAberto b').textContent=brl(aberto);$('#stAberto small').textContent='ponderado: '+brl(pipe);
   const receb=L.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0);
   $('#stFechado b').textContent=brl(fechado);$('#stFechado').classList.toggle('money-stat',fechado>0);
-  $('#stFechado small').textContent=fechado?'recebido '+brl(receb)+' · a receber '+brl(Math.max(0,fechado-receb)):'leads fechados e vendas parciais';
+  $('#stFechado small').textContent=fechado?'recebido '+brl(receb)+' · a receber '+brl(Math.max(0,fechado-receb)):'fechados e a receber deste mês';
   $('#cEntregas').textContent=E.filter(e=>e.status!=='entregue').length;
   $('#cLeads').textContent=L.filter(isOpenLead).length;
+  $('#cHistorico').textContent=Lhist.length;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===S.tab));
   const v=$('#view');
   if(!S.db){v.innerHTML=emptyBox('Carregando seus dados…','Lendo os dados salvos neste navegador.');return}
   if(S.tab==='semana')v.innerHTML=renderSemana();
   else if(S.tab==='entregas')v.innerHTML=renderEntregas();
   else if(S.tab==='previsao')v.innerHTML=renderPrevisao();
+  else if(S.tab==='historico')v.innerHTML=renderHistorico();
   else v.innerHTML=renderLeads();
 }
 function fechadoVal(l){return (l.etapa==='fechado'?(Number(l.valor)||0):0)+(Number(l.valorFechado)||0)}
@@ -352,19 +365,19 @@ function prevPill(l){
   return `<span class="pill blue">Previsão ${shortD(l.previsaoFechamento)}</span>`;
 }
 function renderPrevisao(){
-  const L=S.leads,open=L.filter(isOpenLead);
+  const L=S.leads.filter(l=>!isHistoricalClosed(l)),Lhist=S.leads.filter(isHistoricalClosed),open=L.filter(isOpenLead);
   const aberto=open.reduce((a,l)=>a+(Number(l.valor)||0),0);
   const pond=open.reduce((a,l)=>a+(Number(l.valor)||0)*stage(l.etapa).p/100,0);
   const fech=L.reduce((a,l)=>a+fechadoVal(l),0);
   let html=`<div class="sumrow">
-    <div class="sum"><span class="label">Já fechado</span><b style="color:var(--ok)">${brl(fech)}</b><small>recebido ${brl(L.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0))} · a receber ${brl(Math.max(0,fech-L.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0)))}</small></div>
+    <div class="sum"><span class="label">Fechado neste mês</span><b style="color:var(--ok)">${brl(fech)}</b><small>recebido ${brl(L.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0))} · a receber ${brl(Math.max(0,fech-L.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0)))}</small></div>
     <div class="sum"><span class="label">Em aberto</span><b>${brl(aberto)}</b><small>soma das propostas abertas</small></div>
     <div class="sum"><span class="label">Ponderado</span><b>${brl(pond)}</b><small>em aberto × chance da etapa</small></div>
-    <div class="sum"><span class="label">Potencial total</span><b>${brl(fech+aberto)}</b><small>fechado + em aberto</small></div></div>`;
-  if(!open.length&&!fech)return html+emptyBox('Sem valores no funil','Coloque o valor e a previsão de fechamento em cada lead para ver aqui quanto deve entrar em cada semana.');
+    <div class="sum"><span class="label">Potencial do mês</span><b>${brl(fech+aberto)}</b><small>fechado no mês + em aberto</small></div></div>`;
+  if(!open.length&&!fech)return html+emptyBox('Sem valores neste mês','Coloque o valor e a previsão de fechamento em cada lead para ver aqui quanto deve entrar em cada semana.');
   const thisWk=weekStart(TODAY);const groups={};const sem=[];
   open.forEach(l=>{if(!l.previsaoFechamento)return sem.push(l);const w=weekStart(l.previsaoFechamento);(groups[w]=groups[w]||[]).push(l)});
-  const row=l=>{const v=Number(l.valor)||0,p=stage(l.etapa).p;return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button><div class="muted" style="font-size:12px">${esc(l.produto||'')}${l.valorFechado?' · já fechado '+brl(l.valorFechado):''}</div></td><td>${esc(stage(l.etapa).label)}</td><td>${l.previsaoFechamento?esc(fmtD(l.previsaoFechamento)):'—'}</td><td class="n">${brl(v)}</td><td class="n">${p}%</td><td class="n">${brl(v*p/100)}</td></tr>`};
+  const row=l=>{const v=Number(l.valor)||0,p=stage(l.etapa).p;return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Campanha</span>':''}<div class="muted" style="font-size:12px">${esc(l.produto||'')}${l.valorFechado?' · já fechado '+brl(l.valorFechado):''}</div></td><td>${esc(stage(l.etapa).label)}</td><td>${l.previsaoFechamento?esc(fmtD(l.previsaoFechamento)):'—'}</td><td class="n">${brl(v)}</td><td class="n">${p}%</td><td class="n">${brl(v*p/100)}</td></tr>`};
   const head='<tr><th>Lead</th><th>Etapa</th><th>Previsão</th><th class="n">Em aberto</th><th class="n">Chance</th><th class="n">Ponderado</th></tr>';
   const wkRow=(label,list,late)=>{const t=list.reduce((a,l)=>a+(Number(l.valor)||0),0),tp=list.reduce((a,l)=>a+(Number(l.valor)||0)*stage(l.etapa).p/100,0);return `<tr class="wk ${late?'late':''}"><td colspan="3">${label}</td><td class="n">${brl(t)}</td><td></td><td class="n">${brl(tp)}</td></tr>`+list.sort((a,b)=>a.previsaoFechamento.localeCompare(b.previsaoFechamento)).map(row).join('')};
   let body='';
@@ -375,8 +388,28 @@ function renderPrevisao(){
   if(sem.length)body+=`<tr class="wk"><td colspan="3">Sem previsão de fechamento</td><td class="n">${brl(sem.reduce((a,l)=>a+(Number(l.valor)||0),0))}</td><td></td><td class="n">—</td></tr>`+sem.map(row).join('');
   html+=`<div class="group" style="margin-top:16px"><span class="label">Entrada prevista por semana</span><div class="tablewrap"><table class="fc"><thead>${head}</thead><tbody>${body||'<tr><td colspan="6" class="muted">Nenhum lead em aberto.</td></tr>'}</tbody></table></div></div>`;
   const closed=L.filter(l=>fechadoVal(l)>0);
-  if(closed.length)html+=`<div class="group" style="margin-top:16px"><span class="label">Já fechado</span><div class="tablewrap"><table class="fc"><thead><tr><th>Lead</th><th>Produto</th><th>Fechamento</th><th class="n">Valor fechado</th><th class="n">Recebido</th><th class="n">A receber</th></tr></thead><tbody>${closed.map(l=>{const f=fechadoVal(l),r=Number(l.valorRecebido)||0,ar=Math.max(0,f-r);return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button></td><td>${esc(l.produto||'')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):(l.etapa==='fechado'?'—':'venda parcial')}</td><td class="n">${brl(f)}</td><td class="n" style="color:var(--ok)">${brl(r)}</td><td class="n" ${ar?'style="color:var(--warn)"':''}>${brl(ar)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  if(closed.length)html+=`<div class="group" style="margin-top:16px"><div class="row"><span class="label">Fechados / a receber neste mês</span>${Lhist.length?`<button class="btn small ghost" type="button" data-go="historico">Ver histórico anterior (${Lhist.length}) →</button>`:''}</div><div class="tablewrap"><table class="fc"><thead><tr><th>Lead</th><th>Produto</th><th>Fechamento</th><th class="n">Valor</th><th class="n">Recebido</th><th class="n">A receber</th></tr></thead><tbody>${closed.map(l=>{const f=fechadoVal(l),r=Number(l.valorRecebido)||0,ar=Math.max(0,f-r);return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Campanha</span>':''}</td><td>${esc(l.produto||'')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):(l.etapa==='fechado'?'—':'venda parcial')}</td><td class="n">${brl(f)}</td><td class="n" style="color:var(--ok)">${brl(r)}</td><td class="n" ${ar?'style="color:var(--warn)"':''}>${brl(ar)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  else if(Lhist.length)html+=`<div style="margin-top:14px"><button class="btn small" type="button" data-go="historico">Ver histórico de fechados anteriores (${Lhist.length}) →</button></div>`;
   return html;
+}
+function renderHistorico(){
+  const q=S.q.toLowerCase();
+  let H=S.leads.filter(isHistoricalClosed);
+  if(q)H=H.filter(l=>[l.nome,l.empresa,l.segmento,l.produto,l.obs].join(' ').toLowerCase().includes(q));
+  H.sort((a,b)=>(b.dataFechamento||b.ultimoContato||'').localeCompare(a.dataFechamento||a.ultimoContato||''));
+  const tot=H.reduce((a,l)=>a+fechadoVal(l),0);
+  const rec=H.reduce((a,l)=>a+(Number(l.valorRecebido)||0),0);
+  const bar=`<div class="toolbar"><p class="hint">Clientes já fechados de meses anteriores ou contratos antigos/recorrentes arquivados (não somam no painel do mês atual).</p><input class="search" id="q" type="search" placeholder="Buscar no histórico" value="${esc(S.q)}"></div>`;
+  const sums=`<div class="sumrow" style="margin-top:12px">
+    <div class="sum"><span class="label">Clientes no histórico</span><b>${H.length}</b><small>vendas concluídas anteriores</small></div>
+    <div class="sum"><span class="label">Total contratado</span><b>${brl(tot)}</b><small>soma dos contratos listados</small></div>
+    <div class="sum"><span class="label">Total recebido</span><b style="color:var(--ok)">${brl(rec)}</b><small>pagamentos registrados</small></div>
+    <div class="sum"><span class="label">Painel do mês</span><b><button class="linkbtn" type="button" data-go="leads" style="font-size:16px">Ir ao Funil →</button></b><small>ver apenas fechamentos deste mês</small></div></div>`;
+  if(!H.length)return bar+sums+'<div style="margin-top:12px">'+emptyBox('Nenhum fechado no histórico','Os clientes fechados em meses anteriores aparecem organizados aqui.')+'</div>';
+  return bar+sums+`<div class="group" style="margin-top:16px"><span class="label">Vendas fechadas anteriores</span><div class="tablewrap"><table class="fc"><thead><tr><th>Cliente</th><th>Produto</th><th>Fechamento</th><th class="n">Valor</th><th class="n">Recebido</th><th>Ações</th></tr></thead><tbody>${H.map(l=>{
+    const f=fechadoVal(l),r=Number(l.valorRecebido)||0;
+    return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${l.recorrente?' <span class="pill blue">Recorrente</span>':''}${isCampanha(l)?' <span class="pill camp">Campanha</span>':''}${l.empresa?`<div class="muted" style="font-size:12px">${esc(l.empresa)}</div>`:''}</td><td>${esc(l.produto||'—')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):'—'}</td><td class="n">${f?brl(f)+(l.recorrente?'/mês':''):'—'}</td><td class="n" style="color:var(--ok)">${r?brl(r):'—'}</td><td><div class="cardbtns"><button class="btn small" type="button" data-unarch="${l.id}">Voltar p/ mês</button><button class="btn small" type="button" data-edit="leads:${l.id}">Abrir</button></div></td></tr>`;
+  }).join('')}</tbody></table></div></div>`;
 }
 function emptyBox(t,p,btn){return `<div class="empty"><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn||''}</div>`}
 
@@ -434,8 +467,8 @@ function renderEntregas(){
 
 function renderLeads(){
   const q=S.q.toLowerCase();
-  let L=S.leads;if(q)L=L.filter(l=>[l.nome,l.empresa,l.segmento,l.produto,l.obs].join(' ').toLowerCase().includes(q));
-  const bar=`<div class="toolbar"><p class="hint">Mude a etapa pelo seletor do cartão. Leads sem próximo contato aparecem em amarelo: todo lead aberto deve ter uma próxima ação com data.</p><input class="search" id="q" type="search" placeholder="Buscar lead" value="${esc(S.q)}"></div>`;
+  let L=S.leads.filter(l=>!isHistoricalClosed(l));if(q)L=L.filter(l=>[l.nome,l.empresa,l.segmento,l.produto,l.obs].join(' ').toLowerCase().includes(q));
+  const bar=`<div class="toolbar"><p class="hint">Mostrando apenas leads em aberto e fechamentos deste mês (anteriores ficam na aba <b>Histórico de fechados</b>).</p><input class="search" id="q" type="search" placeholder="Buscar lead" value="${esc(S.q)}"></div>`;
   if(!S.leads.length)return bar+emptyBox('Funil vazio','Cadastre cada pessoa que você prospectou, com o produto de interesse e a data do próximo contato.','<button class="btn primary" data-new="leads">+ Primeiro lead</button>');
   return bar+'<div class="board" style="margin-top:12px">'+STAGES.map(s=>{
     const items=L.filter(l=>(l.etapa||'novo')===s.id).sort((a,b)=>(a.proximoContato||'9999').localeCompare(b.proximoContato||'9999'));
@@ -450,7 +483,7 @@ function renderLeads(){
       ${l.proximaAcao&&isOpenLead(l)?`<div class="desc">→ ${esc(l.proximaAcao)}</div>`:''}
       ${l.etapa==='perdido'&&l.motivoPerda?`<div class="desc muted">${esc(l.motivoPerda)}</div>`:''}
       <div>${followPill(l)}</div>
-      <div class="row"><select class="inline-select" data-stage="${l.id}" aria-label="Etapa de ${esc(l.nome)}">${STAGES.map(x=>`<option value="${x.id}" ${x.id===l.etapa?'selected':''}>${x.label}</option>`).join('')}</select><div class="cardbtns">${calBtn('lead',l)}${l.etapa==='fechado'&&!l.entregaCriada?`<button class="btn small" data-toent="${l.id}">Criar entrega</button>`:''}<button class="btn small" data-edit="leads:${l.id}">Abrir</button></div></div>
+      <div class="row"><select class="inline-select" data-stage="${l.id}" aria-label="Etapa de ${esc(l.nome)}">${STAGES.map(x=>`<option value="${x.id}" ${x.id===l.etapa?'selected':''}>${x.label}</option>`).join('')}</select><div class="cardbtns">${calBtn('lead',l)}${l.etapa==='fechado'&&!l.entregaCriada?`<button class="btn small" data-toent="${l.id}">Criar entrega</button>`:''}${l.etapa==='fechado'?`<button class="btn small" data-arch="${l.id}" title="Enviar para Histórico de fechados">Arquivar</button>`:''}<button class="btn small" data-edit="leads:${l.id}">Abrir</button></div></div>
     </div>`).join(''):'<div class="empty-col">Nenhum lead aqui.</div>'}</section>`}).join('')+'</div>';
 }
 
@@ -528,6 +561,8 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.edit){const [c,id]=b.dataset.edit.split(':');openForm(c,id);return}
   if(b.dataset.cal){const [k,id]=b.dataset.cal.split(':');agendar(k,id,b);return}
   if(b.dataset.toent){leadToEntrega(b.dataset.toent);return}
+  if(b.dataset.arch){const l=S.leads.find(x=>x.id===b.dataset.arch);if(l)try{await saveDoc('leads',l.id,{...l,arquivado:true});toast(l.nome+' movido para Histórico de fechados.')}catch(e){toast(errMsg(e))}return}
+  if(b.dataset.unarch){const l=S.leads.find(x=>x.id===b.dataset.unarch);if(l)try{await saveDoc('leads',l.id,{...l,arquivado:false,dataFechamento:TODAY});toast(l.nome+' voltou para o painel deste mês.')}catch(e){toast(errMsg(e))}return}
   if(b.id==='fechar'||b.id==='cancel'){closeForm();return}
   if(b.id==='del'){$('#confirmSlot').innerHTML='<div class="confirmbar">Excluir de vez? <button class="btn small danger" type="button" id="delYes">Sim, excluir</button><button class="btn small" type="button" id="delNo">Manter</button></div>';return}
   if(b.id==='delNo'){$('#confirmSlot').innerHTML='';return}

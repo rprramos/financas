@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-01T17:26:00.000Z",
+  "atualizadoEm": "2026-12-01T18:28:20.572Z",
   "leads": [
     {
       "id": "cli_001",
@@ -40,14 +40,16 @@ window.DADOS_PROSPECCAO = {
       "origem": "Instagram",
       "produto": "Vídeos de vendas + tráfego",
       "etapa": "fechado",
-      "valor": 1250,
+      "valor": 675,
       "ultimoContato": "2026-07-21",
-      "obs": "Temperatura: Morno\nProduto original: Meta Ads\nStatus na planilha: Executar o Serviço\nEntrou em contato pelo curso de vídeo maker, mas acabamos falando e focando nos vídeos para a loja. Já reescrevemos até o contrato por conta dele.",
+      "obs": "Já pagou metade anteriormente (R$ 675). Falta receber R$ 675 neste mês.\nEntrou em contato pelo curso de vídeo maker, mas acabamos falando e focando nos vídeos para a loja.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
-      "valorRecebido": 1250,
-      "dataFechamento": "2026-08-13",
-      "entregaCriada": true
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
+      "valorRecebido": 0,
+      "dataFechamento": "2026-12-01",
+      "entregaCriada": true,
+      "arquivado": false,
+      "previsaoFechamento": "2026-12-05"
     },
     {
       "id": "cli_004",
@@ -59,10 +61,11 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-07-23",
       "obs": "Temperatura: Quente\nProduto original: Cobertura Vídeo\nStatus na planilha: Executar o Serviço\nCobertura Vídeo e Foto, Marcelo está no time.\nDeseja gravar cursos e aulas. Aulas de horas e um curso de 64 horas. Mencionou que só terá tmepo no final de setembro.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "valorRecebido": 2800,
       "dataFechamento": "2026-08-14",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_005",
@@ -90,10 +93,11 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-11-27",
       "obs": "Sessão gravada em 27/11/2026. Cronograma oficial de postagem enviado por ela (17 vídeos de 03/12/2026 a 15/04/2027).",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-12-01T15:40:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "valorRecebido": 2200,
       "dataFechamento": "2026-08-14",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_007",
@@ -105,10 +109,11 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-08-10",
       "obs": "Temperatura: Quente\nProduto original: Cobertura Vídeo\nStatus na planilha: Executar o Serviço\nCliente que fará o aniversário na Velocity. Mandei msg no dia 13/8.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "valorRecebido": 225,
       "dataFechamento": "2026-08-17",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_008",
@@ -120,11 +125,12 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-08-10",
       "obs": "Produto original: Vertical 20\nTudo finalizado e entregue.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T16:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "proximoContato": "",
       "proximaAcao": "",
       "dataFechamento": "2026-08-17",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_009",
@@ -136,10 +142,11 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-08-12",
       "obs": "Temperatura: Quente\nProduto original: Cobertura Vídeo\nStatus na planilha: Entregar o Material\nA conheci no Fórum da ANB, a Marcia Braga me apresentou-a. \nMandei msg no dia 13/8 perguntando se Me dê a boa notícia que o valor ficou bom e vamos trabalhar juntos.\nMandei msg no dia 17/8 pucxando o fechamento.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "valorRecebido": 500,
       "dataFechamento": "2026-08-17",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_010",
@@ -151,10 +158,11 @@ window.DADOS_PROSPECCAO = {
       "ultimoContato": "2026-08-17",
       "obs": "Temperatura: Quente\nProduto original: 20 Fotos\nStatus na planilha: Executar o Serviço\nIndicação do Lucian, mentorada dele. Fechou um pacote de 20 fotos. Grumari, por do sol.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T00:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "valorRecebido": 550,
       "dataFechamento": "2026-09-17",
-      "entregaCriada": true
+      "entregaCriada": true,
+      "arquivado": true
     },
     {
       "id": "cli_011",
@@ -292,7 +300,7 @@ window.DADOS_PROSPECCAO = {
       "valorFechado": null,
       "valorRecebido": 0,
       "previsaoFechamento": "2026-12-04",
-      "dataFechamento": "2026-12-04",
+      "dataFechamento": "2026-11-04",
       "recorrente": true,
       "entregaCriada": true,
       "ultimoContato": "2026-11-28",
@@ -300,7 +308,8 @@ window.DADOS_PROSPECCAO = {
       "proximaAcao": "Cobrança / acompanhamento mensal todo dia 04",
       "obs": "Mentoria recorrente de R$ 1.200/mês — vencimento fixo todo dia 04 de cada mês (próximo vencimento: 04/12/2026).",
       "criadoEm": "2026-11-28T21:05:00.000Z",
-      "atualizadoEm": "2026-11-28T21:05:00.000Z"
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
+      "arquivado": true
     },
     {
       "id": "cli_024",
@@ -310,20 +319,21 @@ window.DADOS_PROSPECCAO = {
       "contato": "",
       "origem": "Indicação",
       "produto": "Pacote de Reels",
-      "etapa": "fechado",
+      "etapa": "negociacao",
       "valor": 3900,
       "valorFechado": null,
       "valorRecebido": 0,
       "previsaoFechamento": "2026-12-10",
-      "dataFechamento": "2026-12-10",
+      "dataFechamento": "",
       "recorrente": false,
       "entregaCriada": true,
       "ultimoContato": "2026-11-28",
       "proximoContato": "2026-12-10",
-      "proximaAcao": "Receber pagamento de R$ 3.900 no cartão de crédito em 10/12",
-      "obs": "Pacote de 30 vídeos fechado por R$ 3.900.\n• Pagamento: dia 10/12/2026 no cartão de crédito.\n• Gravação: dia 12/12/2026.",
+      "proximaAcao": "Confirmar fechamento e pagamento de R$ 3.900 no cartão em 10/12",
+      "obs": "Em negociação — previsão de fechamento em 10/12/2026 (R$ 3.900 no cartão de crédito).\n• Pacote de 30 vídeos (gravação prevista para 12/12/2026).",
       "criadoEm": "2026-11-28T22:05:00.000Z",
-      "atualizadoEm": "2026-11-28T22:05:00.000Z"
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
+      "arquivado": false
     },
     {
       "id": "cli_025",
@@ -333,19 +343,37 @@ window.DADOS_PROSPECCAO = {
       "contato": "",
       "origem": "Campanha promocional",
       "produto": "Ensaio / foto",
-      "etapa": "negociacao",
+      "etapa": "fechado",
       "campanha": true,
       "valor": 400,
       "valorFechado": null,
-      "valorRecebido": null,
-      "previsaoFechamento": "2026-12-02",
+      "valorRecebido": 400,
+      "previsaoFechamento": "2026-12-01",
       "recorrente": false,
       "ultimoContato": "2026-12-01",
-      "proximoContato": "2026-12-02",
-      "proximaAcao": "Aguardar confirmação do pagamento via link (R$ 400)",
-      "obs": "1ª cliente da Campanha promocional.\n• Serviço contratado: 10 fotos por R$ 400.\n• Pagamento: Link de pagamento enviado — aguardando confirmação.",
+      "proximoContato": "",
+      "proximaAcao": "Agendar data do ensaio (10 fotos)",
+      "obs": "1ª cliente da Campanha promocional — FECHADO em 01/12/2026.\n• Serviço contratado: 10 fotos por R$ 400 (pago via link de pagamento).",
       "criadoEm": "2026-12-01T17:26:00.000Z",
-      "atualizadoEm": "2026-12-01T17:26:00.000Z"
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
+      "arquivado": false,
+      "dataFechamento": "2026-12-01"
+    },
+    {
+      "id": "cli_003_hist",
+      "nome": "Edson Faria Açai Gourmet (1ª metade paga)",
+      "origem": "Instagram",
+      "produto": "Vídeos de vendas + tráfego",
+      "etapa": "fechado",
+      "arquivado": true,
+      "valor": 675,
+      "valorRecebido": 675,
+      "dataFechamento": "2026-08-13",
+      "ultimoContato": "2026-08-13",
+      "entregaCriada": true,
+      "obs": "Primeira metade paga em agosto/2026 (R$ 675 de R$ 1.350). Os outros R$ 675 ficaram para recebimento na entrega.",
+      "criadoEm": "2026-11-28T00:00:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z"
     }
   ],
   "entregas": [
@@ -356,11 +384,11 @@ window.DADOS_PROSPECCAO = {
       "projeto": "Meta Ads — Refação",
       "status": "ajustes",
       "prazo": "2026-11-30",
-      "valor": 1250,
-      "pago": true,
+      "valor": 675,
+      "pago": false,
       "obs": "Entrou em contato pelo curso de vídeo maker, mas acabamos falando e focando nos vídeos para a loja. Já reescrevemos até o contrato por conta dele.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-12-01T13:02:00.000Z",
+      "atualizadoEm": "2026-12-01T18:28:20.572Z",
       "atrasada": false,
       "entregaveis": "Refação do material já entregue"
     },
