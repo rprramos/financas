@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-11-29T03:40:00.000Z",
+  "atualizadoEm": "2026-12-01T12:40:00.000Z",
   "leads": [
     {
       "id": "cli_001",
@@ -235,7 +235,8 @@ window.DADOS_PROSPECCAO = {
       "proximaAcao": "Follow-up da proposta de casamento (escolha entre Pacote 1 ou Pacote 2)",
       "obs": "Evento: Casamento Juliana Isaías & Ricardo — 12/11/2027 em Guaratiba, RJ.\nEquipe: Videomaker + Fotógrafo + Storymaker (tempo real) + Editor (after movie até 15 min 16:9).\n• Pacote 1 (Somente Festa · 18h às 2h · 8h): R$ 9.000 (À vista Pix 10% off: R$ 8.100 | Entrada 20% R$ 1.800 + 10x R$ 720 ou 40% R$ 3.600 + 10x R$ 540).\n• Pacote 2 (Festa + Dia da Noiva/Noivo · 15h às 2h · 11h): R$ 11.000 (À vista Pix 10% off: R$ 9.900 | Entrada 20% R$ 2.200 + 12x R$ 733,33 ou 40% R$ 4.400 + 12x R$ 550).\n• Adicional opcional Pre-wedding: 30 fotos (R$ 1.800) | 50 fotos (R$ 2.750) | 70 fotos (R$ 3.500).\nCondições: Entrada no aceite (reserva da data) e quitação total até 12/10/2027. Entregas: 1ª leva fotos em 2 dias úteis; 2ª leva + after movie em 5 dias úteis.",
       "criadoEm": "2026-11-28T16:40:00.000Z",
-      "atualizadoEm": "2026-11-28T16:40:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-02"
     },
     {
       "id": "cli_021",
@@ -256,7 +257,8 @@ window.DADOS_PROSPECCAO = {
       "proximaAcao": "Confirmar treinamento na semana de 14/12 e enviar novo link Nubank (12x sem juros)",
       "obs": "Proposta enviada — aguardando aprovação e pagamento.\n• Escopo: Treinamento para a equipe da Nortear (em nome da Patrícia).\n• Valor: R$ 4.800 parcelado em 12x sem juros (gerar link de pagamento pelo Nubank).\n• Histórico: Link anterior chegou a ser gerado para a semana de 16/11, mas ela adiou porque não daria conta da agenda e reprogramou para dezembro, provavelmente na semana do dia 14/12/2026.",
       "criadoEm": "2026-11-28T17:00:00.000Z",
-      "atualizadoEm": "2026-11-28T17:00:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-07"
     },
     {
       "id": "cli_022",
@@ -338,9 +340,10 @@ window.DADOS_PROSPECCAO = {
       "pago": true,
       "obs": "Entrou em contato pelo curso de vídeo maker, mas acabamos falando e focando nos vídeos para a loja. Já reescrevemos até o contrato por conta dele.",
       "criadoEm": "2026-11-28T00:00:00.000Z",
-      "atualizadoEm": "2026-11-28T16:00:00.000Z",
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
       "atrasada": false,
-      "entregaveis": "Refação do material já entregue"
+      "entregaveis": "Refação do material já entregue",
+      "agendadoPara": "2026-11-30"
     },
     {
       "id": "ent_004",
@@ -426,7 +429,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-28",
       "entregaveis": "Entregar vídeo Uben do Júlio hoje (28/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-28"
     },
     {
       "id": "ent_021",
@@ -438,7 +442,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-28",
       "entregaveis": "Entregar folder da Ação Social da ANB hoje (28/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-28"
     },
     {
       "id": "ent_023",
@@ -450,7 +455,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-30",
       "entregaveis": "Concluir onboarding da De Luna (Márcio) até segunda-feira (30/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-30"
     },
     {
       "id": "ent_024",
@@ -462,7 +468,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-30",
       "entregaveis": "Entregar vídeo do Lucian até segunda-feira (30/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-30"
     },
     {
       "id": "ent_025",
@@ -474,7 +481,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-30",
       "entregaveis": "1 vídeo da Ana\n1 vídeo do Júnior",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-30"
     },
     {
       "id": "ent_026",
@@ -486,7 +494,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-30",
       "entregaveis": "Fazer cotação dos folders na segunda-feira (30/11).",
       "criadoEm": "2026-11-28T16:15:00.000Z",
-      "atualizadoEm": "2026-11-28T16:15:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-30"
     },
     {
       "id": "pat_01",
@@ -569,7 +578,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 8 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (17/11): A roupa da reunião saiu mais cara do que parece",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-17"
     },
     {
       "id": "pat_07",
@@ -610,7 +620,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 11 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (24/11): Você é a pessoa que todo mundo procura quando falta dinheiro",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-24"
     },
     {
       "id": "pat_10",
@@ -623,7 +634,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 5 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (26/11): Antonieta de Barros: a mulher por trás do Dia dos Professores",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-26"
     },
     {
       "id": "pat_11",
@@ -636,7 +648,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 12 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (28/11): Maria Firmina dos Reis: quem é dona da história?",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-28"
     },
     {
       "id": "pat_12",
@@ -649,7 +662,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 13 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (01/12): A frase “eu mereço” está protegendo ou sabotando você?",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-01"
     },
     {
       "id": "pat_13",
@@ -662,7 +676,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 14 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (03/12): Livro: Organizar o dinheiro não é proibir a alegria",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-03"
     },
     {
       "id": "pat_14",
@@ -675,7 +690,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 15 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (05/12): Sua renda cresceu. Por que a tranquilidade não veio?",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-05"
     },
     {
       "id": "pat_15",
@@ -688,7 +704,8 @@ window.DADOS_PROSPECCAO = {
       "material": "Vídeo original nº 16 · Calendário de Reels Nov/Dez 2026",
       "entregaveis": "Reel (08/12): Elza Soares: quando o trabalho começa como...",
       "criadoEm": "2026-11-28T16:25:00.000Z",
-      "atualizadoEm": "2026-11-28T16:25:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-08"
     },
     {
       "id": "pat_16",
@@ -847,7 +864,8 @@ window.DADOS_PROSPECCAO = {
       "valor": 2200,
       "pago": true,
       "criadoEm": "2026-11-28T16:30:00.000Z",
-      "atualizadoEm": "2026-11-28T16:30:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-04"
     },
     {
       "id": "tat_02",
@@ -923,7 +941,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-29",
       "entregaveis": "2 vídeos para rede social (Aníbal Bentes — Arena do Direito). Prazo máximo: amanhã, domingo (29/11).",
       "criadoEm": "2026-11-28T20:00:00.000Z",
-      "atualizadoEm": "2026-11-28T20:00:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-29"
     },
     {
       "id": "ent_028",
@@ -938,7 +957,8 @@ window.DADOS_PROSPECCAO = {
       "pago": false,
       "obs": "Recorrente mensal — sempre no dia 04.",
       "criadoEm": "2026-11-28T21:05:00.000Z",
-      "atualizadoEm": "2026-11-28T21:05:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-04"
     },
     {
       "id": "ent_029",
@@ -967,7 +987,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-11-29",
       "entregaveis": "Entrega dos vídeos da Nadia — Semana 1 de 7 (Domingo, 29/11).",
       "criadoEm": "2026-11-29T03:00:00.000Z",
-      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-11-29"
     },
     {
       "id": "nad_02",
@@ -979,7 +1000,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-12-03",
       "entregaveis": "Entrega dos vídeos da Nadia — Semana 2 de 7 (Quinta-feira, 03/12).",
       "criadoEm": "2026-11-29T03:00:00.000Z",
-      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-03"
     },
     {
       "id": "nad_03",
@@ -991,7 +1013,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-12-08",
       "entregaveis": "Entrega dos vídeos da Nadia — Semana 3 de 7 (Terça-feira, 08/12).",
       "criadoEm": "2026-11-29T03:00:00.000Z",
-      "atualizadoEm": "2026-11-29T03:00:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-08"
     },
     {
       "id": "nad_04",
@@ -1051,7 +1074,8 @@ window.DADOS_PROSPECCAO = {
       "prazo": "2026-12-02",
       "entregaveis": "Entregar pelo menos 1 vídeo da Mari (Hipnoterapeuta) — Quarta-feira, 02/12 (1 de ~3 vídeos restantes).",
       "criadoEm": "2026-11-29T03:40:00.000Z",
-      "atualizadoEm": "2026-11-29T03:40:00.000Z"
+      "atualizadoEm": "2026-12-01T12:40:00.000Z",
+      "agendadoPara": "2026-12-02"
     },
     {
       "id": "mari_02",
