@@ -122,8 +122,9 @@ table.fc tr.wk.late td{color:var(--accent)}
 @media (max-width:520px){.day{grid-template-columns:1fr;gap:6px}}
 
 /* kanban */
-.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}
-.col{background:var(--sunk);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start;min-height:120px}
+.board{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;align-items:stretch}
+.col{flex:0 0 255px;min-width:0;background:var(--sunk);border-radius:var(--r);padding:10px;display:grid;gap:8px;align-content:start;min-height:120px}
+.col.is-empty:not(.campanha){flex:0 0 144px;opacity:.78}
 .colhead{display:grid;gap:2px;padding:2px 2px 6px;border-bottom:1px solid var(--line)}
 .colhead .row{flex-wrap:nowrap}
 .colhead small{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
@@ -134,8 +135,9 @@ table.fc tr.wk.late td{color:var(--accent)}
 .col.campanha .colhead{border-bottom-color:#2C313E}
 .col.campanha .colhead h3,.col.campanha .colhead .mono{color:#FFFFFF}
 .col.campanha .colhead small,.col.campanha .empty-col{color:#B8C0CF}
-.col.campanha .card,.card.campanha-card{background:#06070A;color:#FFFFFF;border:1px solid #3A4152}
-.col.campanha .card.late,.card.campanha-card.late{border-left:3px solid #FF5E52}
+.col.campanha .card,.col .card.campanha-card,.card.campanha-card{background:#06070A!important;color:#FFFFFF!important;border:1px solid #3A4152!important}
+.col.campanha .card.late,.col .card.campanha-card.late,.card.campanha-card.late{border-left:3px solid #FF5E52!important}
+.camp-sublabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#9AA6BA;font-weight:600;padding:4px 2px 0;border-top:1px dashed #2C313E;margin-top:2px}
 .col.campanha .card h3,.card.campanha-card h3,.col.campanha .card .money,.card.campanha-card .money,.col.campanha .card .desc,.card.campanha-card .desc,.col.campanha .card .meta span b,.card.campanha-card .meta span b{color:#FFFFFF}
 .col.campanha .card .muted,.card.campanha-card .muted,.col.campanha .card .meta,.card.campanha-card .meta,.col.campanha .card .kind,.card.campanha-card .kind{color:#D0D6E2}
 .col.campanha .card .pill.grey,.card.campanha-card .pill.grey{background:#1E232E;color:#E2E7F0}
@@ -226,7 +228,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="dados_prospeccao.js"></script>
+<script src="dados_prospeccao.js?v=20261201c"></script>
 <script>
 const STAGES=[
   {id:'campanha',label:'Campanha',p:15},
@@ -274,7 +276,8 @@ const LEAD_FIELDS=[
   {k:'motivoPerda',l:'Motivo da perda',t:'text',onlyIf:'perdido'},
   {k:'obs',l:'Notas',t:'textarea'}];
 
-const S={entregas:[],leads:[],tab:'semana',fEnt:'aberto',q:'',db:null,mcp:null,loaded:{entregas:false,leads:false},editing:null};
+let initTab='semana';try{initTab=sessionStorage.getItem('prosp_tab')||'semana'}catch(e){}
+const S={entregas:[],leads:[],tab:initTab,fEnt:'aberto',q:'',db:null,mcp:null,loaded:{entregas:false,leads:false},editing:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -435,10 +438,17 @@ function renderLeads(){
   let L=S.leads;if(q)L=L.filter(l=>[l.nome,l.empresa,l.segmento,l.produto,l.obs].join(' ').toLowerCase().includes(q));
   const bar=`<div class="toolbar"><p class="hint">Mude a etapa pelo seletor do cartão. Leads sem próximo contato aparecem em amarelo: todo lead aberto deve ter uma próxima ação com data.</p><input class="search" id="q" type="search" placeholder="Buscar lead" value="${esc(S.q)}"></div>`;
   if(!S.leads.length)return bar+emptyBox('Funil vazio','Cadastre cada pessoa que você prospectou, com o produto de interesse e a data do próximo contato.','<button class="btn primary" data-new="leads">+ Primeiro lead</button>');
+  const campAdv=L.filter(l=>isCampanha(l)&&(l.etapa||'novo')!=='campanha');
   return bar+'<div class="board" style="margin-top:12px">'+STAGES.map(s=>{
     const items=L.filter(l=>(l.etapa||'novo')===s.id).sort((a,b)=>(a.proximoContato||'9999').localeCompare(b.proximoContato||'9999'));
     const tot=items.reduce((a,l)=>a+(Number(l.valor)||0),0);
-    return `<section class="col ${s.id}"><div class="colhead"><div class="row"><h3>${s.label}</h3><div class="cardbtns" style="align-items:center">${s.id==='campanha'?'<button class="btn small campanha-btn" data-new="campanha" type="button" style="padding:2px 8px;min-height:24px">+ Adicionar</button>':''}<span class="mono muted">${items.length}</span></div></div><small>${brl(tot)}${s.id!=='fechado'&&s.id!=='perdido'?' · '+s.p+'% de chance':''}</small></div>
+    const campTot=s.id==='campanha'?items.concat(campAdv).reduce((a,l)=>a+(Number(l.valor)||0),0):tot;
+    const advHtml=s.id==='campanha'&&campAdv.length?`<div class="camp-sublabel">Avançaram no funil (${campAdv.length})</div>`+campAdv.map(l=>`<div class="card campanha-card">
+      <div style="min-width:0"><div class="row" style="gap:6px"><h3>${esc(l.nome)}</h3><span class="pill camp">${esc(stage(l.etapa).label)}</span></div><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.produto?`<span><b>${esc(l.produto)}</b></span>`:''}</div></div>
+      <div class="row"><span class="money">${l.valor?brl(l.valor):'<span class="muted" style="font-size:13px;font-weight:500">Sem valor</span>'}</span><button class="btn small" data-edit="leads:${l.id}">Abrir</button></div>
+      ${l.proximaAcao&&isOpenLead(l)?`<div class="desc">→ ${esc(l.proximaAcao)}</div>`:''}
+    </div>`).join(''):'';
+    return `<section class="col ${s.id} ${!items.length&&!(s.id==='campanha'&&campAdv.length)?'is-empty':''}"><div class="colhead"><div class="row"><h3>${s.label}</h3><div class="cardbtns" style="align-items:center">${s.id==='campanha'?'<button class="btn small campanha-btn" data-new="campanha" type="button" style="padding:2px 8px;min-height:24px">+ Adicionar</button>':''}<span class="mono muted">${s.id==='campanha'?items.length+campAdv.length:items.length}</span></div></div><small>${brl(campTot)}${s.id!=='fechado'&&s.id!=='perdido'?' · '+s.p+'% de chance':''}</small></div>
     ${items.length?items.map(l=>`<div class="card ${followDue(l)&&l.proximoContato<TODAY?'late':''} ${isCampanha(l)?'campanha-card':''}">
       <div style="min-width:0"><div class="row" style="gap:6px"><h3>${esc(l.nome)}</h3>${isCampanha(l)&&l.etapa!=='campanha'?'<span class="pill camp">Campanha</span>':''}</div><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.segmento?`<span>${esc(l.segmento)}</span>`:''}</div></div>
       <div class="meta">${l.produto?`<span><b>${esc(l.produto)}</b></span>`:''}</div>
@@ -449,7 +459,7 @@ function renderLeads(){
       ${l.etapa==='perdido'&&l.motivoPerda?`<div class="desc muted">${esc(l.motivoPerda)}</div>`:''}
       <div>${followPill(l)}</div>
       <div class="row"><select class="inline-select" data-stage="${l.id}" aria-label="Etapa de ${esc(l.nome)}">${STAGES.map(x=>`<option value="${x.id}" ${x.id===l.etapa?'selected':''}>${x.label}</option>`).join('')}</select><div class="cardbtns">${calBtn('lead',l)}${l.etapa==='fechado'&&!l.entregaCriada?`<button class="btn small" data-toent="${l.id}">Criar entrega</button>`:''}<button class="btn small" data-edit="leads:${l.id}">Abrir</button></div></div>
-    </div>`).join(''):'<div class="empty-col">Nenhum lead aqui.</div>'}</section>`}).join('')+'</div>';
+    </div>`).join(''):(s.id==='campanha'&&campAdv.length?'':'<div class="empty-col">Nenhum lead aqui.</div>')}${advHtml}</section>`}).join('')+'</div>';
 }
 
 /* ---------- formulário ---------- */
@@ -517,8 +527,8 @@ let tT;function toast(msg,action){const t=$('#toast');t.innerHTML='<span>'+esc(m
 /* ---------- eventos ---------- */
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button,[data-go]');if(!b)return;
-  if(b.dataset.tab){S.tab=b.dataset.tab;S.q='';render();return}
-  if(b.dataset.go){S.tab=b.dataset.go;if(b.id==='stAtras')S.fEnt='aberto';render();return}
+  if(b.dataset.tab){S.tab=b.dataset.tab;try{sessionStorage.setItem('prosp_tab',S.tab)}catch(e){}S.q='';render();return}
+  if(b.dataset.go){S.tab=b.dataset.go;try{sessionStorage.setItem('prosp_tab',S.tab)}catch(e){}if(b.id==='stAtras')S.fEnt='aberto';render();return}
   if(b.dataset.fent){S.fEnt=b.dataset.fent;render();return}
   if(b.id==='novaEntrega'||b.dataset.new==='entregas'){openForm('entregas');return}
   if(b.dataset.new==='campanha'){openForm('leads',null,{etapa:'campanha',campanha:true,origem:'Campanha promocional'});return}
@@ -625,9 +635,10 @@ try{
   COLLS.forEach(c=>localDB.collection(c).onSnapshot(snap=>{S[c]=snap.docs.map(d=>({id:d.id,...d.data()}));S.loaded[c]=true;render()}));
   persist();
   if(location.protocol.startsWith('http')){
-    fetch('dados_prospeccao.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    const urls=['dados_prospeccao.json?t='+Date.now(),'https://raw.githubusercontent.com/rprramos/financas/main/dados_prospeccao.json?t='+Date.now()];
+    urls.forEach(u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
       if(j&&applySeed(STORE,j)){persist();COLLS.forEach(emit)}
-    }).catch(()=>{});
+    }).catch(()=>{}));
   }
 }catch(e){showBanner('Este navegador não permite salvar dados locais (modo anônimo?). As alterações não serão guardadas.')}
 function showBanner(msg){const b=$('#banner');b.hidden=false;b.textContent=msg}
