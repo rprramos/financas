@@ -130,6 +130,24 @@ table.fc tr.wk.late td{color:var(--accent)}
 .col .card{box-shadow:var(--shadow);border-color:transparent}
 .col.fechado .colhead h3{color:var(--ok)}
 .col.perdido{opacity:.85}
+.col.campanha{background:#14171F;border:1px solid #2C313E}
+.col.campanha .colhead{border-bottom-color:#2C313E}
+.col.campanha .colhead h3,.col.campanha .colhead .mono{color:#FFFFFF}
+.col.campanha .colhead small,.col.campanha .empty-col{color:#B8C0CF}
+.col.campanha .card,.card.campanha-card{background:#06070A;color:#FFFFFF;border:1px solid #3A4152}
+.col.campanha .card.late,.card.campanha-card.late{border-left:3px solid #FF5E52}
+.col.campanha .card h3,.card.campanha-card h3,.col.campanha .card .money,.card.campanha-card .money,.col.campanha .card .desc,.card.campanha-card .desc,.col.campanha .card .meta span b,.card.campanha-card .meta span b{color:#FFFFFF}
+.col.campanha .card .muted,.card.campanha-card .muted,.col.campanha .card .meta,.card.campanha-card .meta,.col.campanha .card .kind,.card.campanha-card .kind{color:#D0D6E2}
+.col.campanha .card .pill.grey,.card.campanha-card .pill.grey{background:#1E232E;color:#E2E7F0}
+.col.campanha .card .pill.amber,.card.campanha-card .pill.amber{background:#3B2A10;color:#FFBE5C}
+.col.campanha .card .pill.red,.card.campanha-card .pill.red{background:#3D1917;color:#FF7A70}
+.col.campanha .card .pill.green,.card.campanha-card .pill.green{background:#143525;color:#6BE0A0}
+.col.campanha .card .pill.blue,.card.campanha-card .pill.blue{background:#182847;color:#8FB4FF}
+.pill.camp{background:#FFFFFF;color:#06070A;font-weight:700}
+.col.campanha .card .inline-select,.card.campanha-card .inline-select,.col.campanha .card .btn,.card.campanha-card .btn{background:#181C25;color:#FFFFFF;border-color:#434B5E}
+.col.campanha .card .inline-select option,.card.campanha-card .inline-select option{background:#181C25;color:#FFFFFF}
+.btn.campanha-btn{background:#06070A;color:#FFFFFF;border-color:#3A4152}
+.btn.campanha-btn:hover{opacity:.92;border-color:#687287}
 .empty-col{font-size:12.5px;color:var(--muted);padding:8px 2px}
 
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px 20px;text-align:center;display:grid;gap:8px;justify-items:center}
@@ -175,6 +193,7 @@ table.fc tr.wk.late td{color:var(--accent)}
       <button class="btn ghost" id="importar" type="button" title="Restaurar de um backup JSON">⬆ Importar</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn" id="novaEntrega" type="button">+ Entrega</button>
+      <button class="btn campanha-btn" data-new="campanha" type="button">+ Campanha</button>
       <button class="btn primary" id="novoLead" type="button">+ Lead</button>
     </div>
   </header>
@@ -210,6 +229,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 <script src="dados_prospeccao.js"></script>
 <script>
 const STAGES=[
+  {id:'campanha',label:'Campanha',p:15},
   {id:'novo',label:'Novo lead',p:10},
   {id:'contato',label:'Contato feito',p:20},
   {id:'reuniao',label:'Reunião marcada',p:40},
@@ -226,7 +246,7 @@ const STATUS=[
   {id:'entregue',label:'Entregue',c:'green'}];
 const PRODUTOS=['Gravação / vídeos de vendas','Vídeos de vendas + tráfego','Treinamento / curso','Gravação de curso','Mentoria','Cobertura de evento','Pacote de Reels','Ensaio / foto','Roteiros','Outro'];
 const SEGMENTOS=['Estética facial e dermatológica','Estética corporal','Arquitetura','Odontologia','Nutrição','Advocacia','Corretor de imóvel de luxo','Educação / professor','Beleza / varejo','Eventos','Relojoaria','Outro'];
-const ORIGENS=['Prospecção ativa (Google)','Indicação','Instagram','WhatsApp','Evento','Cliente antigo','Outro'];
+const ORIGENS=['Campanha promocional','Prospecção ativa (Google)','Indicação','Instagram','WhatsApp','Evento','Cliente antigo','Outro'];
 
 const ENTREGA_FIELDS=[
   {k:'cliente',l:'Cliente',t:'text',req:1},
@@ -245,6 +265,7 @@ const LEAD_FIELDS=[
   {row:[{k:'empresa',l:'Empresa / perfil',t:'text'},{k:'segmento',l:'Segmento',t:'select',o:SEGMENTOS}]},
   {row:[{k:'contato',l:'WhatsApp / e-mail',t:'text'},{k:'origem',l:'Origem',t:'select',o:ORIGENS}]},
   {row:[{k:'produto',l:'Produto de interesse',t:'select',o:PRODUTOS},{k:'etapa',l:'Etapa do funil',t:'select',o:STAGES.map(s=>[s.id,s.label])}]},
+  {k:'campanha',l:'Campanha promocional (fundo preto com letras brancas)',t:'checkbox'},
   {row:[{k:'valor',l:'Valor em aberto (R$)',t:'number'},{k:'valorFechado',l:'Já fechado (R$)',t:'number'}]},
   {row:[{k:'valorRecebido',l:'Já recebido (R$)',t:'number'},{k:'previsaoFechamento',l:'Previsão de fechamento',t:'date'}]},
   {k:'recorrente',l:'Valor mensal recorrente (o valor acima é por mês)',t:'checkbox'},
@@ -270,7 +291,8 @@ const brl=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 {const t=new Date();$('#hoje').textContent=WD[t.getDay()]+' · '+t.getDate()+' '+MES[t.getMonth()]+' '+t.getFullYear();}
 
 /* ---------- regras ---------- */
-const stage=id=>STAGES.find(s=>s.id===id)||STAGES[0];
+const stage=id=>STAGES.find(s=>s.id===id)||STAGES.find(s=>s.id==='novo')||STAGES[0];
+const isCampanha=l=>l.etapa==='campanha'||!!l.campanha;
 const status=id=>STATUS.find(s=>s.id===id)||STATUS[1];
 const isOpenLead=l=>l.etapa!=='fechado'&&l.etapa!=='perdido';
 const entLate=e=>e.status!=='entregue'&&((!!e.prazo&&e.prazo<TODAY)||!!e.atrasada);
@@ -378,7 +400,7 @@ function renderSemana(){
 function weekItem(i){
   const x=i.x;
   if(i.kind==='lead'){
-    return `<div class="card ${i.late?'late':''}"><div class="row"><div><span class="kind">Contato · ${esc(stage(x.etapa).label)}</span><h3>${esc(x.nome)}${x.empresa?` <span class="muted" style="font-weight:400">· ${esc(x.empresa)}</span>`:''}</h3></div>${followPill(x)}</div>${x.proximaAcao?`<div class="desc">${esc(x.proximaAcao)}</div>`:''}<div class="row"><div class="meta">${x.contato?`<span>${esc(x.contato)}</span>`:''}${x.valor?`<span><b>${brl(x.valor)}</b></span>`:''}</div><div class="cardbtns">${calBtn('lead',x)}<button class="btn small" data-edit="leads:${x.id}">Abrir</button></div></div></div>`;
+    return `<div class="card ${i.late?'late':''} ${isCampanha(x)?'campanha-card':''}"><div class="row"><div><span class="kind">Contato · ${esc(stage(x.etapa).label)}${isCampanha(x)&&x.etapa!=='campanha'?' · Campanha':''}</span><h3>${esc(x.nome)}${x.empresa?` <span class="muted" style="font-weight:400">· ${esc(x.empresa)}</span>`:''}</h3></div>${followPill(x)}</div>${x.proximaAcao?`<div class="desc">${esc(x.proximaAcao)}</div>`:''}<div class="row"><div class="meta">${x.contato?`<span>${esc(x.contato)}</span>`:''}${x.valor?`<span><b>${brl(x.valor)}</b></span>`:''}</div><div class="cardbtns">${calBtn('lead',x)}<button class="btn small" data-edit="leads:${x.id}">Abrir</button></div></div></div>`;
   }
   const grav=i.kind==='gravacao';
   return `<div class="card ${i.late?'late':''}"><div class="row"><div><span class="kind">${grav?'Gravação':'Entrega'} · ${esc(status(x.status).label)}</span><h3>${esc(x.cliente)}${x.projeto?` <span class="muted" style="font-weight:400">· ${esc(x.projeto)}</span>`:''}</h3></div>${grav?'<span class="pill blue">Gravar '+rel(x.dataGravacao)+'</span>':prazoPill(x)}</div>${x.entregaveis?`<div class="desc">${esc(x.entregaveis)}</div>`:''}<div class="row"><div class="meta">${x.dataGravacao?`<span>Gravado em <b>${esc(fmtD(x.dataGravacao))}</b></span>`:''}</div><div class="cardbtns">${calBtn('entrega',x)}<button class="btn small" data-edit="entregas:${x.id}">Abrir</button></div></div></div>`;
@@ -416,9 +438,9 @@ function renderLeads(){
   return bar+'<div class="board" style="margin-top:12px">'+STAGES.map(s=>{
     const items=L.filter(l=>(l.etapa||'novo')===s.id).sort((a,b)=>(a.proximoContato||'9999').localeCompare(b.proximoContato||'9999'));
     const tot=items.reduce((a,l)=>a+(Number(l.valor)||0),0);
-    return `<section class="col ${s.id}"><div class="colhead"><div class="row"><h3>${s.label}</h3><span class="mono muted">${items.length}</span></div><small>${brl(tot)}${s.id!=='fechado'&&s.id!=='perdido'?' · '+s.p+'% de chance':''}</small></div>
-    ${items.length?items.map(l=>`<div class="card ${followDue(l)&&l.proximoContato<TODAY?'late':''}">
-      <div style="min-width:0"><h3>${esc(l.nome)}</h3><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.segmento?`<span>${esc(l.segmento)}</span>`:''}</div></div>
+    return `<section class="col ${s.id}"><div class="colhead"><div class="row"><h3>${s.label}</h3><div class="cardbtns" style="align-items:center">${s.id==='campanha'?'<button class="btn small campanha-btn" data-new="campanha" type="button" style="padding:2px 8px;min-height:24px">+ Adicionar</button>':''}<span class="mono muted">${items.length}</span></div></div><small>${brl(tot)}${s.id!=='fechado'&&s.id!=='perdido'?' · '+s.p+'% de chance':''}</small></div>
+    ${items.length?items.map(l=>`<div class="card ${followDue(l)&&l.proximoContato<TODAY?'late':''} ${isCampanha(l)?'campanha-card':''}">
+      <div style="min-width:0"><div class="row" style="gap:6px"><h3>${esc(l.nome)}</h3>${isCampanha(l)&&l.etapa!=='campanha'?'<span class="pill camp">Campanha</span>':''}</div><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.segmento?`<span>${esc(l.segmento)}</span>`:''}</div></div>
       <div class="meta">${l.produto?`<span><b>${esc(l.produto)}</b></span>`:''}</div>
       <div class="row"><span class="money">${l.valor?brl(l.valor):'<span class="muted" style="font-size:13px;font-weight:500">Sem valor</span>'}${l.valor&&l.recorrente?'<small class="muted" style="font-size:12px;font-weight:500"> /mês</small>':''}</span>${l.valorFechado?`<span class="pill green">+ ${brl(l.valorFechado)} fechado</span>`:''}</div>
       ${fechadoVal(l)-(Number(l.valorRecebido)||0)>0&&(l.valorRecebido||l.etapa==='fechado'||l.valorFechado)?`<div><span class="pill amber">A receber ${brl(fechadoVal(l)-(Number(l.valorRecebido)||0))}</span></div>`:''}
@@ -499,6 +521,7 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.go){S.tab=b.dataset.go;if(b.id==='stAtras')S.fEnt='aberto';render();return}
   if(b.dataset.fent){S.fEnt=b.dataset.fent;render();return}
   if(b.id==='novaEntrega'||b.dataset.new==='entregas'){openForm('entregas');return}
+  if(b.dataset.new==='campanha'){openForm('leads',null,{etapa:'campanha',campanha:true,origem:'Campanha promocional'});return}
   if(b.id==='novoLead'||b.dataset.new==='leads'){openForm('leads');return}
   if(b.dataset.edit){const [c,id]=b.dataset.edit.split(':');openForm(c,id);return}
   if(b.dataset.cal){const [k,id]=b.dataset.cal.split(':');agendar(k,id,b);return}
@@ -513,9 +536,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay').hidd
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(pos,pos)}}});
 document.addEventListener('change',async e=>{
   const t=e.target;
-  if(t.id==='f_etapa'){toggleOnlyIf();return}
+  if(t.id==='f_etapa'){if(t.value==='campanha'){const fc=$('#f_campanha');if(fc)fc.checked=true}toggleOnlyIf();return}
   if(t.dataset.status){const x=S.entregas.find(i=>i.id===t.dataset.status);try{await saveDoc('entregas',x.id,{...x,status:t.value,...(t.value==='entregue'?{entregueEm:TODAY}:{})});toast(t.value==='entregue'?`${x.cliente}: marcado como entregue.`:'Status atualizado.')}catch(err){toast(errMsg(err));render()}}
-  if(t.dataset.stage){const x=S.leads.find(i=>i.id===t.dataset.stage);const extra=t.value==='fechado'?{dataFechamento:TODAY}:{};try{await saveDoc('leads',x.id,{...x,etapa:t.value,ultimoContato:x.ultimoContato,...extra});if(t.value==='fechado')toast(`${x.nome} fechou! Registrar a entrega?`,{label:'Criar entrega',fn:()=>leadToEntrega(x.id)});else if(t.value==='perdido')openForm('leads',x.id);else toast('Movido para '+stage(t.value).label+'.')}catch(err){toast(errMsg(err));render()}}
+  if(t.dataset.stage){const x=S.leads.find(i=>i.id===t.dataset.stage);const extra={...(t.value==='fechado'?{dataFechamento:TODAY}:{}),...(t.value==='campanha'?{campanha:true}:{})};try{await saveDoc('leads',x.id,{...x,etapa:t.value,ultimoContato:x.ultimoContato,...extra});if(t.value==='fechado')toast(`${x.nome} fechou! Registrar a entrega?`,{label:'Criar entrega',fn:()=>leadToEntrega(x.id)});else if(t.value==='perdido')openForm('leads',x.id);else toast('Movido para '+stage(t.value).label+'.')}catch(err){toast(errMsg(err));render()}}
 });
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -524,6 +547,7 @@ $('#form').addEventListener('submit',async e=>{
   for(const f of fields){const el=$('#f_'+f.k);if(!el)continue;data[f.k]=f.t==='checkbox'?el.checked:f.t==='number'?(el.value===''?null:Number(el.value)):el.value.trim()}
   const req=fields.find(f=>f.req&&!data[f.k]);const err=$('#formErr');
   if(req){err.hidden=false;err.textContent='Preencha o campo “'+req.l+'”.';$('#f_'+req.k).focus();return}
+  if(coll==='leads'&&data.etapa==='campanha')data.campanha=true;
   if(coll==='leads'&&data.etapa==='fechado'&&!cur.dataFechamento)data.dataFechamento=TODAY;
   try{await saveDoc(coll,id,data);
     if(preset&&preset._fromLead){const l=S.leads.find(x=>x.id===preset._fromLead);if(l)await saveDoc('leads',l.id,{...l,entregaCriada:true})}
