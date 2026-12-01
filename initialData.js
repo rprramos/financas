@@ -5164,15 +5164,15 @@ const INITIAL_DATA = {
             "canal": "Indicação de Cliente",
             "temperatura": "Quente",
             "entrouNoFunil": "2026-08-10",
-            "statusAtual": "Em Edição (Gravado 27/11)",
-            "proximaEtapa": "Entregar 4 vídeos",
+            "statusAtual": "Em Edição (Cronograma 17 vídeos)",
+            "proximaEtapa": "03/12: 16. Função do Claude",
             "data": "",
             "produto": "Vertical 10",
             "valorTotal": 2200,
             "valorPendente": 0,
             "status": "Em Edição",
             "notaFiscal": "Não emitida",
-            "observacao": ""
+            "observacao": "Cronograma oficial de postagem atualizado (03/12/2026 a 15/04/2027 — 17 vídeos)."
         },
         {
             "mesEntrada": "Agosto",
