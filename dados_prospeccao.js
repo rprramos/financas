@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-01T20:09:53.341Z",
+  "atualizadoEm": "2026-12-02T13:44:12.603Z",
   "leads": [
     {
       "id": "cli_001",
@@ -1342,6 +1342,24 @@ window.DADOS_PROSPECCAO = {
       "seedRev": 1,
       "criadoEm": "2026-12-01T20:09:53.341Z",
       "atualizadoEm": "2026-12-01T20:09:53.341Z"
+    },
+    {
+      "id": "ent_031",
+      "cliente": "Vestida de Verdade · Thiago Santa Marta",
+      "projeto": "Pequenas alterações no vídeo original",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "ajustes",
+      "atrasada": false,
+      "dataGravacao": "",
+      "prazo": "2026-12-02",
+      "material": "Vídeo original já produzido.",
+      "entregaveis": "Fazer pequenas alterações no vídeo original para o Thiago Santa Marta.",
+      "valor": null,
+      "pago": false,
+      "obs": "Demanda incluída para entrega hoje (02/12/2026).",
+      "seedRev": 1,
+      "criadoEm": "2026-12-02T13:44:12.603Z",
+      "atualizadoEm": "2026-12-02T13:44:12.603Z"
     }
   ],
   "deleted": {
