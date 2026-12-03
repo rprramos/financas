@@ -2,7 +2,7 @@
 // O navegador guarda suas alterações localmente e mescla com este arquivo
 // (vale sempre a versão com "atualizadoEm" mais recente).
 window.DADOS_PROSPECCAO = {
-  "atualizadoEm": "2026-12-02T13:44:12.603Z",
+  "atualizadoEm": "2026-12-03T01:01:17.105Z",
   "leads": [
     {
       "id": "cli_001",
@@ -1360,6 +1360,24 @@ window.DADOS_PROSPECCAO = {
       "seedRev": 1,
       "criadoEm": "2026-12-02T13:44:12.603Z",
       "atualizadoEm": "2026-12-02T13:44:12.603Z"
+    },
+    {
+      "id": "ent_032",
+      "cliente": "Schmidt",
+      "projeto": "Ajustes dos vídeos (CTA já gravado)",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "ajustes",
+      "atrasada": false,
+      "dataGravacao": "",
+      "prazo": "2026-12-03",
+      "material": "Gravação do CTA já realizada pelo Schmidt.",
+      "entregaveis": "Fazer os ajustes dos vídeos do Schmidt com a gravação do CTA.",
+      "valor": null,
+      "pago": false,
+      "obs": "Tarefa incluída para quinta-feira (03/12/2026).",
+      "seedRev": 1,
+      "criadoEm": "2026-12-03T01:01:17.105Z",
+      "atualizadoEm": "2026-12-03T01:01:17.105Z"
     }
   ],
   "deleted": {
