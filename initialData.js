@@ -256,17 +256,6 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Novembro",
-            "vencimento": "2026-11-04",
-            "data": "2026-11-04",
-            "descricao": "Despesa Operacional (M4 Produtos e Serviços)",
-            "natureza": "⚡ Eventual",
-            "categoria": "Operacional",
-            "valor": 30,
-            "status": "✅ Pago",
-            "observacao": "Insumos / Operacional PJ"
-        },
-        {
-            "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
             "descricao": "Estacionamento (Multiplan Estacionamento)",
@@ -396,17 +385,6 @@ const INITIAL_DATA = {
             "valor": 103,
             "status": "✅ Pago",
             "observacao": "Anúncios Meta Ads via Pix EBANX"
-        },
-        {
-            "mes": "Dezembro",
-            "vencimento": "2026-12-02",
-            "data": "2026-12-02",
-            "descricao": "Despesa Operacional (M4 Produtos e Serviços)",
-            "natureza": "⚡ Eventual",
-            "categoria": "Operacional",
-            "valor": 30,
-            "status": "✅ Pago",
-            "observacao": "Insumos / Operacional PJ"
         }
     ],
     "pessoal": [
@@ -524,6 +502,17 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-04",
             "data": "2026-11-04",
+            "descricao": "Recarga Celular / Internet (M4 Produtos)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Serviços",
+            "valor": 30,
+            "status": "✅ Pago",
+            "observacao": "Recarga celular/internet via Pix PJ (04/11)"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-04",
+            "data": "2026-11-04",
             "descricao": "Big Sucos + MP *MDCarioca + CB Citta",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
@@ -590,12 +579,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-06",
             "data": "2026-11-06",
-            "descricao": "PIX Marketplace (Mercado Pago)",
+            "descricao": "⚠️ PIX Marketplace (Mercado Pago — VERIFICAR)",
             "natureza": "⚡ Eventual",
-            "categoria": "Aquisições Pessoais",
+            "categoria": "⚠️ A Identificar",
             "valor": 21.07,
-            "status": "✅ Pago",
-            "observacao": "Compra líquida (2ª tentativa estornada)"
+            "status": "⚠️ Verificar",
+            "observacao": "Compra líquida em 06/11 (não lembrado — destacado em amarelo)"
         },
         {
             "mes": "Novembro",
@@ -634,12 +623,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-07",
             "data": "2026-11-07",
-            "descricao": "Gift Cards (NuPay)",
+            "descricao": "⚠️ Gift Cards — Assinaturas (VERIFICAR quais assinaturas)",
             "natureza": "⚡ Eventual",
             "categoria": "Lazer & Assinaturas",
             "valor": 147.84,
-            "status": "✅ Pago",
-            "observacao": "Gift Cards via NuPay PF"
+            "status": "⚠️ Verificar",
+            "observacao": "Gift Cards via NuPay PF para assinaturas — verificar quais foram pagas"
         },
         {
             "mes": "Novembro",
@@ -711,12 +700,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-08",
             "data": "2026-11-08",
-            "descricao": "Rogério Severino (Consumo)",
+            "descricao": "⚠️ RogerioSeverinoDo (VERIFICAR — Não lembrado)",
             "natureza": "⚡ Eventual",
-            "categoria": "Alimentação",
+            "categoria": "⚠️ A Identificar",
             "valor": 31.79,
-            "status": "✅ Pago",
-            "observacao": "Alimentação"
+            "status": "⚠️ Verificar",
+            "observacao": "Débito PJ em 08/11 — destacado em amarelo"
         },
         {
             "mes": "Novembro",
@@ -799,12 +788,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
-            "descricao": "011.S. Barra - RJ",
+            "descricao": "Bagaggio — Mochila (011.S. Barra - 1/2)",
             "natureza": "⚡ Eventual",
-            "categoria": "Lazer & Assinaturas",
+            "categoria": "Aquisições Pessoais",
             "valor": 379.85,
             "status": "✅ Pago",
-            "observacao": "Consumo 011 Barra em 10/11"
+            "observacao": "Compra mochila Bagaggio em 10/11"
         },
         {
             "mes": "Novembro",
@@ -843,12 +832,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-11",
             "data": "2026-11-11",
-            "descricao": "MP *Miscelania",
+            "descricao": "⚠️ MP *Miscelania (VERIFICAR — Não lembrado)",
             "natureza": "⚡ Eventual",
-            "categoria": "Aquisições Pessoais",
+            "categoria": "⚠️ A Identificar",
             "valor": 21.9,
-            "status": "✅ Pago",
-            "observacao": "Compras avulsas"
+            "status": "⚠️ Verificar",
+            "observacao": "Débito PJ em 11/11 — destacado em amarelo"
         },
         {
             "mes": "Novembro",
@@ -898,12 +887,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-13",
             "data": "2026-11-13",
-            "descricao": "Árabe da Praia + Good Food + MiniMarketGig + WanneDa",
+            "descricao": "Combustível (63966411WanneDa)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Carro",
+            "valor": 50,
+            "status": "✅ Pago",
+            "observacao": "Abastecimento em 13/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-13",
+            "data": "2026-11-13",
+            "descricao": "Árabe da Praia + Good Food + MiniMarketGig",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
-            "valor": 154.55,
+            "valor": 104.55,
             "status": "✅ Pago",
-            "observacao": "53,65 + 33,50 + 17,40 + 50,00"
+            "observacao": "53,65 + 33,50 + 17,40"
         },
         {
             "mes": "Novembro",
@@ -964,12 +964,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-15",
             "data": "2026-11-15",
-            "descricao": "011.S. Barra - RJ",
+            "descricao": "Bagaggio — Mochila (011.S. Barra - 2/2)",
             "natureza": "⚡ Eventual",
-            "categoria": "Lazer & Assinaturas",
+            "categoria": "Aquisições Pessoais",
             "valor": 200,
             "status": "✅ Pago",
-            "observacao": "Consumo 011 Barra em 15/11"
+            "observacao": "Compra mochila Bagaggio em 15/11"
         },
         {
             "mes": "Novembro",
@@ -1019,12 +1019,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-16",
             "data": "2026-11-16",
-            "descricao": "RecargaPay *Nathalia Li",
+            "descricao": "Lanche (RecargaPay *Nathalia Li)",
             "natureza": "⚡ Eventual",
-            "categoria": "Serviços",
+            "categoria": "Alimentação",
             "valor": 20.15,
             "status": "✅ Pago",
-            "observacao": "Recarga / serviço"
+            "observacao": "Lanche pago via RecargaPay em 16/11"
         },
         {
             "mes": "Novembro",
@@ -1129,12 +1129,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-20",
             "data": "2026-11-20",
-            "descricao": "Assaí + Rogério Severino + Casa do Biscoito",
+            "descricao": "⚠️ RogerioSeverinoDo (VERIFICAR — Não lembrado)",
+            "natureza": "⚡ Eventual",
+            "categoria": "⚠️ A Identificar",
+            "valor": 47.08,
+            "status": "⚠️ Verificar",
+            "observacao": "Débito PJ em 20/11 — destacado em amarelo"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-20",
+            "data": "2026-11-20",
+            "descricao": "Assaí Atacadista + Casa do Biscoito",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
-            "valor": 145.09,
+            "valor": 98.01,
             "status": "✅ Pago",
-            "observacao": "93,02 + 47,08 + 4,99"
+            "observacao": "93,02 + 4,99"
         },
         {
             "mes": "Novembro",
@@ -1377,6 +1388,17 @@ const INITIAL_DATA = {
             "valor": 15.98,
             "status": "✅ Pago",
             "observacao": "Alimentação"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-02",
+            "data": "2026-12-02",
+            "descricao": "Recarga Celular / Internet (M4 Produtos)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Serviços",
+            "valor": 30,
+            "status": "✅ Pago",
+            "observacao": "Recarga celular/internet via Pix PJ (02/12)"
         },
         {
             "mes": "Dezembro",
