@@ -392,12 +392,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-01",
             "data": "2026-11-01",
-            "descricao": "Travessia Barco (Damião Batista)",
+            "descricao": "Barco Ilha da Gigóia (Damião + Romário)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
-            "valor": 6,
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
             "status": "✅ Pago",
-            "observacao": "Pix via PF"
+            "observacao": "6,00 (PF) + 6,00 (PJ)"
         },
         {
             "mes": "Novembro",
@@ -412,22 +412,11 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Novembro",
-            "vencimento": "2026-11-01",
-            "data": "2026-11-01",
-            "descricao": "Travessia Barco (Romário Alves)",
-            "natureza": "⚡ Eventual",
-            "categoria": "Carro",
-            "valor": 6,
-            "status": "✅ Pago",
-            "observacao": "Pix via PJ"
-        },
-        {
-            "mes": "Novembro",
             "vencimento": "2026-11-02",
             "data": "2026-11-02",
-            "descricao": "Travessia Barco (Wellington + Romeu)",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Romeu)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00 (Pix PJ)"
@@ -436,9 +425,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-03",
             "data": "2026-11-03",
-            "descricao": "Travessia Barco (Luiz Eduardo + Romeu)",
+            "descricao": "Barco Ilha da Gigóia (Luiz Eduardo + Romeu)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00 (Pix PJ)"
@@ -480,12 +469,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-04",
             "data": "2026-11-04",
-            "descricao": "Travessia Barco (Wellington + Romário) + Metrô RJ",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Romário)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-04",
+            "data": "2026-11-04",
+            "descricao": "Metrô RJ",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 19.9,
+            "valor": 7.9,
             "status": "✅ Pago",
-            "observacao": "6,00 + 6,00 + 7,90"
+            "observacao": "Transporte público (Metrô)"
         },
         {
             "mes": "Novembro",
@@ -524,9 +524,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-05",
             "data": "2026-11-05",
-            "descricao": "Travessia Barco (Caroline + Romário)",
+            "descricao": "Barco Ilha da Gigóia (Caroline + Romário)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -557,9 +557,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-06",
             "data": "2026-11-06",
-            "descricao": "Travessia Barco (Gabriel + Romeu)",
+            "descricao": "Barco Ilha da Gigóia (Gabriel + Romeu)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -656,9 +656,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-07",
             "data": "2026-11-07",
-            "descricao": "Travessia Barco (Caroline + Damião)",
+            "descricao": "Barco Ilha da Gigóia (Caroline + Damião)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 (PF) + 6,00 (PJ)"
@@ -689,9 +689,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-08",
             "data": "2026-11-08",
-            "descricao": "Travessia Barco (Damião + Julio Cesar)",
+            "descricao": "Barco Ilha da Gigóia (Damião + Julio Cesar)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -711,12 +711,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-09",
             "data": "2026-11-09",
-            "descricao": "Travessia Barco + Metrô RJ (2 passagens)",
+            "descricao": "Barco Ilha da Gigóia (Gabriel + Julio Cesar)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-09",
+            "data": "2026-11-09",
+            "descricao": "Metrô RJ (2 passagens)",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 27.8,
+            "valor": 15.8,
             "status": "✅ Pago",
-            "observacao": "6,00 + 6,00 + 7,90 + 7,90"
+            "observacao": "7,90 + 7,90"
         },
         {
             "mes": "Novembro",
@@ -766,12 +777,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
-            "descricao": "Combustível (Mega Verão + Senna) + Barco",
+            "descricao": "Combustível (Posto Mega Verão + Auto Posto Senna)",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 112,
+            "valor": 100,
             "status": "✅ Pago",
-            "observacao": "50,00 + 50,00 + 6,00 + 6,00"
+            "observacao": "50,00 + 50,00"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-10",
+            "data": "2026-11-10",
+            "descricao": "Barco Ilha da Gigóia (David + Claudio)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
         },
         {
             "mes": "Novembro",
@@ -810,12 +832,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-11",
             "data": "2026-11-11",
-            "descricao": "Travessia Barco + Metrô RJ + Jaé Transporte",
+            "descricao": "Barco Ilha da Gigóia (Wallaf + Romário)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-11",
+            "data": "2026-11-11",
+            "descricao": "Metrô RJ (2x) + Jaé Transporte",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 37.8,
+            "valor": 25.8,
             "status": "✅ Pago",
-            "observacao": "12,00 barco + 15,80 metrô + 10,00 Jaé"
+            "observacao": "15,80 metrô + 10,00 Jaé"
         },
         {
             "mes": "Novembro",
@@ -865,9 +898,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-12",
             "data": "2026-11-12",
-            "descricao": "Travessia Barco (Kaio + Claudio)",
+            "descricao": "Barco Ilha da Gigóia (Kaio + Claudio)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -876,12 +909,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-13",
             "data": "2026-11-13",
-            "descricao": "Combustível (Posto Mega Verão) + Barco/Transp.",
+            "descricao": "Combustível (Posto Mega Verão)",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 72,
+            "valor": 50,
             "status": "✅ Pago",
-            "observacao": "50,00 posto + 22,00 transporte"
+            "observacao": "Abastecimento em 13/11"
         },
         {
             "mes": "Novembro",
@@ -893,6 +926,28 @@ const INITIAL_DATA = {
             "valor": 50,
             "status": "✅ Pago",
             "observacao": "Abastecimento em 13/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-13",
+            "data": "2026-11-13",
+            "descricao": "Estacionamento — Carlos Firmino dos Santos",
+            "natureza": "⚡ Eventual",
+            "categoria": "Carro",
+            "valor": 10,
+            "status": "✅ Pago",
+            "observacao": "Estacionamento PF em 13/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-13",
+            "data": "2026-11-13",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Romeu)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
         },
         {
             "mes": "Novembro",
@@ -920,12 +975,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-14",
             "data": "2026-11-14",
-            "descricao": "Travessia / Transporte (Wellington + Gabriel + Carlos)",
+            "descricao": "Estacionamento — Carlos Firmino dos Santos",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 22,
+            "valor": 10,
             "status": "✅ Pago",
-            "observacao": "6,00 + 6,00 + 10,00"
+            "observacao": "Estacionamento PF em 14/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-14",
+            "data": "2026-11-14",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Gabriel)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 12,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 6,00"
         },
         {
             "mes": "Novembro",
@@ -986,9 +1052,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-15",
             "data": "2026-11-15",
-            "descricao": "Travessia Barco (Caio + Julio Cesar)",
+            "descricao": "Barco Ilha da Gigóia (Caio + Julio Cesar)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 8,
             "status": "✅ Pago",
             "observacao": "2,00 + 6,00"
@@ -1008,12 +1074,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-16",
             "data": "2026-11-16",
-            "descricao": "Gigóia Frutti + Simone Baptista",
+            "descricao": "Gigóia Frutti + Mercadinho (Simone Baptista)",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
             "valor": 38,
             "status": "✅ Pago",
-            "observacao": "18,00 + 20,00"
+            "observacao": "18,00 Gigóia Frutti + 20,00 mercadinho Simone Baptista"
         },
         {
             "mes": "Novembro",
@@ -1030,12 +1096,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-16",
             "data": "2026-11-16",
-            "descricao": "Combustível (Auto Posto Senna) + Barco",
+            "descricao": "Combustível (Auto Posto Senna)",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 60,
+            "valor": 50,
             "status": "✅ Pago",
-            "observacao": "50,00 + 10,00"
+            "observacao": "Abastecimento em 16/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-16",
+            "data": "2026-11-16",
+            "descricao": "Barco Ilha da Gigóia (Gabriel + Julio Cesar)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 10,
+            "status": "✅ Pago",
+            "observacao": "6,00 + 4,00"
         },
         {
             "mes": "Novembro",
@@ -1052,12 +1129,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-17",
             "data": "2026-11-17",
-            "descricao": "Combustível (Posto Mega Verão) + Uber + Barco",
+            "descricao": "Combustível (Posto Mega Verão) + Uber",
             "natureza": "⚡ Eventual",
             "categoria": "Carro",
-            "valor": 38.58,
+            "valor": 32.58,
             "status": "✅ Pago",
-            "observacao": "19,99 + 12,59 + 6,00"
+            "observacao": "19,99 posto + 12,59 Uber"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-17",
+            "data": "2026-11-17",
+            "descricao": "Barco Ilha da Gigóia (Gabriel Nogueira)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Barco Ilha da Gigóia",
+            "valor": 6,
+            "status": "✅ Pago",
+            "observacao": "Pix via PJ"
         },
         {
             "mes": "Novembro",
@@ -1085,9 +1173,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-18",
             "data": "2026-11-18",
-            "descricao": "Travessia Barco (Julio + Tatiana + Anderson)",
+            "descricao": "Barco Ilha da Gigóia (Julio + Tatiana + Anderson)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 15,
             "status": "✅ Pago",
             "observacao": "6,00 (PF) + 3,00 + 6,00"
@@ -1118,9 +1206,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-19",
             "data": "2026-11-19",
-            "descricao": "Travessia Barco (Wellington + Julio Cesar)",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Julio Cesar)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 (PF) + 6,00 (PJ)"
@@ -1151,9 +1239,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-20",
             "data": "2026-11-20",
-            "descricao": "Travessia Barco (Wellington + Marcelo)",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Marcelo)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -1162,20 +1250,20 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-21",
             "data": "2026-11-21",
-            "descricao": "Assaí + Casa do Biscoito + Gigóia Frutti + João Bastos",
+            "descricao": "Assaí + Casa do Biscoito + Gigóia Frutti + Mercadinho (João Bastos)",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
             "valor": 90.51,
             "status": "✅ Pago",
-            "observacao": "51,62 + 15,99 + 13,00 + 9,90"
+            "observacao": "51,62 + 15,99 + 13,00 + 9,90 mercadinho João Bastos"
         },
         {
             "mes": "Novembro",
             "vencimento": "2026-11-21",
             "data": "2026-11-21",
-            "descricao": "Travessia Barco (Wellington + Thiago Venancio)",
+            "descricao": "Barco Ilha da Gigóia (Wellington + Thiago Venancio)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -1206,9 +1294,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-22",
             "data": "2026-11-22",
-            "descricao": "Travessia Barco (Kainã + Julio Cesar)",
+            "descricao": "Barco Ilha da Gigóia (Kainã + Julio Cesar)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -1228,9 +1316,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-23",
             "data": "2026-11-23",
-            "descricao": "Travessia Barco (Kaua + Romeu)",
+            "descricao": "Barco Ilha da Gigóia (Kaua + Romeu)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 + 6,00"
@@ -1261,9 +1349,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-24",
             "data": "2026-11-24",
-            "descricao": "Travessia Barco (Ícaro + Claudio)",
+            "descricao": "Barco Ilha da Gigóia (Ícaro + Claudio)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 (PF) + 6,00 (PJ)"
@@ -1283,9 +1371,9 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-30",
             "data": "2026-11-30",
-            "descricao": "Travessia Barco (Guilherme + Laerte)",
+            "descricao": "Barco Ilha da Gigóia (Guilherme + Laerte)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 4,
             "status": "✅ Pago",
             "observacao": "2,00 + 2,00"
@@ -1360,9 +1448,9 @@ const INITIAL_DATA = {
             "mes": "Dezembro",
             "vencimento": "2026-12-01",
             "data": "2026-12-01",
-            "descricao": "Travessia Barco (Marcelo + José Francisco)",
+            "descricao": "Barco Ilha da Gigóia (Marcelo + José Francisco)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 5,
             "status": "✅ Pago",
             "observacao": "2,50 + 2,50"
@@ -1404,9 +1492,9 @@ const INITIAL_DATA = {
             "mes": "Dezembro",
             "vencimento": "2026-12-02",
             "data": "2026-12-02",
-            "descricao": "Travessia Barco (Raniere Pereira)",
+            "descricao": "Barco Ilha da Gigóia (Raniere Pereira)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 2.5,
             "status": "✅ Pago",
             "observacao": "Pix via PJ"
@@ -1415,9 +1503,9 @@ const INITIAL_DATA = {
             "mes": "Dezembro",
             "vencimento": "2026-12-03",
             "data": "2026-12-03",
-            "descricao": "Travessia Barco (Tatiana Bezerra)",
+            "descricao": "Barco Ilha da Gigóia (Tatiana Bezerra)",
             "natureza": "⚡ Eventual",
-            "categoria": "Carro",
+            "categoria": "Barco Ilha da Gigóia",
             "valor": 3.5,
             "status": "✅ Pago",
             "observacao": "Pix via PJ"
