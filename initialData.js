@@ -388,17 +388,6 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Dezembro",
-            "vencimento": "2026-12-07",
-            "data": "2026-12-07",
-            "descricao": "Adobe Creative Cloud",
-            "natureza": "📌 Fixa",
-            "categoria": "Softwares",
-            "valor": 99,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal fixa da PJ"
-        },
-        {
-            "mes": "Dezembro",
             "vencimento": "2026-12-01",
             "data": "2026-12-01",
             "descricao": "Meta Ads (Facebook Serviços Online)",
@@ -1479,25 +1468,113 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Dezembro",
-            "vencimento": "2026-12-10",
-            "data": "2026-12-10",
-            "descricao": "Aluguel Moradia — Ilha da Gigóia",
+            "vencimento": "2026-12-02",
+            "data": "2026-12-02",
+            "descricao": "Google One",
             "natureza": "📌 Fixa",
-            "categoria": "Moradia",
-            "valor": 2500,
+            "categoria": "Serviços",
+            "valor": 96.22,
             "status": "⏳ Pendente",
-            "observacao": "Aluguel mensal Ilha da Gigóia (sem água e sem gás; luz inicia só em Jan/2027)"
+            "observacao": "Assinatura mensal fixa PF (vencimento dia 02)"
         },
         {
             "mes": "Dezembro",
             "vencimento": "2026-12-10",
             "data": "2026-12-10",
+            "descricao": "Gás",
+            "natureza": "📌 Fixa",
+            "categoria": "Moradia",
+            "valor": 0,
+            "status": "Não se aplica",
+            "observacao": "Sem gasto de gás na Ilha da Gigóia"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-10",
+            "data": "2026-12-10",
+            "descricao": "Luz",
+            "natureza": "📌 Fixa",
+            "categoria": "Moradia",
+            "valor": 76,
+            "status": "⏳ Pendente",
+            "observacao": "Conta de energia elétrica (vencimento dia 10)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-10",
+            "data": "2026-12-10",
+            "descricao": "Vivo (Telefonia & Internet)",
+            "natureza": "📌 Fixa",
+            "categoria": "Serviços",
+            "valor": 276,
+            "status": "⏳ Pendente",
+            "observacao": "Plano Vivo mensal PF (vencimento dia 10)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-14",
+            "data": "2026-12-14",
+            "descricao": "YouTube Premium",
+            "natureza": "📌 Fixa",
+            "categoria": "Lazer & Assinaturas",
+            "valor": 26.9,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal YouTube (vencimento dia 14)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-22",
+            "data": "2026-12-22",
+            "descricao": "Adobe Creative Cloud",
+            "natureza": "📌 Fixa",
+            "categoria": "Serviços",
+            "valor": 99,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal Adobe (vencimento dia 22 — cadastrada na PF)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-25",
+            "data": "2026-12-25",
+            "descricao": "Aluguel Moradia — Ilha da Gigóia",
+            "natureza": "📌 Fixa",
+            "categoria": "Moradia",
+            "valor": 2500,
+            "status": "⏳ Pendente",
+            "observacao": "Aluguel mensal Ilha da Gigóia (vencimento dia 25 · soma R$ 3.500 com o caução)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-25",
+            "data": "2026-12-25",
             "descricao": "Caução Moradia — Ilha da Gigóia (Parcela 2/3)",
             "natureza": "⚡ Eventual",
             "categoria": "Moradia",
             "valor": 1000,
             "status": "⏳ Pendente",
-            "observacao": "2ª parcela do caução (Novembro, Dezembro e Janeiro)"
+            "observacao": "2ª parcela do caução (Nov/Dez/Jan) — vence dia 25 junto com o aluguel (Total R$ 3.500)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-27",
+            "data": "2026-12-27",
+            "descricao": "CapCut",
+            "natureza": "📌 Fixa",
+            "categoria": "Serviços",
+            "valor": 32.9,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal CapCut (vencimento dia 27)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-28",
+            "data": "2026-12-28",
+            "descricao": "Canva",
+            "natureza": "📌 Fixa",
+            "categoria": "Serviços",
+            "valor": 35,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal Canva (vencimento dia 28)"
         },
         {
             "mes": "Dezembro",
