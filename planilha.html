@@ -18,6 +18,7 @@
       --accent: #38bdf8;
       --danger: #ef4444;
       --warning: #f59e0b;
+      --purple: #a78bfa;
       --row-even: #0f172a;
       --row-odd: #141f36;
       --row-hover: #1e2e4f;
@@ -33,7 +34,6 @@
       overflow: hidden;
     }
 
-    /* Top Header */
     header {
       background: #111827;
       border-bottom: 1px solid var(--card-border);
@@ -42,323 +42,147 @@
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .header-brand { display: flex; align-items: center; gap: 14px; }
     .logo-badge {
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       background: linear-gradient(135deg, #10b981 0%, #0284c7 100%);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
     }
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 1.15rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
     .brand-badge {
-      font-size: 0.7rem;
-      background: #10b98122;
-      color: #34d399;
-      border: 1px solid #10b98155;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
+      font-size: 0.7rem; background: #10b98122; color: #34d399;
+      border: 1px solid #10b98155; padding: 2px 6px; border-radius: 4px; font-weight: 600;
     }
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .search-box {
-      position: relative;
-    }
+    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .search-box { position: relative; }
     .search-box input {
-      background: #1f293d;
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 7px 12px 7px 34px;
-      font-size: 0.85rem;
-      color: #fff;
-      outline: none;
-      width: 260px;
-      transition: all 0.2s;
+      background: #1f293d; border: 1px solid var(--card-border); border-radius: 8px;
+      padding: 7px 12px 7px 34px; font-size: 0.85rem; color: #fff; outline: none; width: 250px;
     }
-    .search-box input:focus {
-      border-color: var(--accent);
-      background: #243049;
-    }
+    .search-box input:focus { border-color: var(--accent); background: #243049; }
     .search-box svg {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 15px;
-      height: 15px;
-      fill: var(--text-muted);
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      width: 15px; height: 15px; fill: var(--text-muted);
     }
     .btn-download {
-      background: #10b981;
-      color: #fff;
-      padding: 7px 16px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
+      background: #10b981; color: #fff; padding: 7px 16px; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 600; text-decoration: none;
+      display: flex; align-items: center; gap: 6px; transition: background 0.2s;
     }
     .btn-download:hover { background: #059669; }
 
-    /* Main Tabs Bar */
     .main-tabs-bar {
-      background: #111827;
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      gap: 6px;
-      padding: 6px 20px 0;
-      overflow-x: auto;
-      flex-shrink: 0;
+      background: #111827; border-bottom: 1px solid var(--card-border);
+      display: flex; gap: 6px; padding: 6px 20px 0; overflow-x: auto; flex-shrink: 0;
     }
     .main-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      border-bottom: none;
-      border-radius: 8px 8px 0 0;
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      transition: all 0.2s;
+      background: transparent; border: 1px solid transparent; border-bottom: none;
+      border-radius: 8px 8px 0 0; padding: 10px 18px; font-size: 0.9rem; font-weight: 500;
+      color: var(--text-muted); cursor: pointer; white-space: nowrap; transition: all 0.2s;
     }
-    .main-tab:hover {
-      color: #fff;
-      background: #1e293b66;
-    }
+    .main-tab:hover { color: #fff; background: #1e293b66; }
     .main-tab.active {
-      background: #151d30;
-      color: var(--accent);
-      border-color: var(--card-border);
-      font-weight: 600;
-      border-bottom: 2px solid var(--accent);
+      background: #151d30; color: var(--accent); border-color: var(--card-border);
+      font-weight: 600; border-bottom: 2px solid var(--accent);
     }
 
-    /* Month Sub-Tabs Bar */
     .month-subtabs-bar {
-      background: #151d30;
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 20px;
-      overflow-x: auto;
-      flex-shrink: 0;
+      background: #151d30; border-bottom: 1px solid var(--card-border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 8px 20px; overflow-x: auto; flex-shrink: 0; flex-wrap: wrap;
     }
+    .filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .subtab-label {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-right: 6px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+      text-transform: uppercase; margin-right: 4px; display: flex; align-items: center; gap: 4px;
     }
-    .month-tab {
-      background: #0f172a;
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 5px 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
+    .month-tab, .nat-tab {
+      background: #0f172a; border: 1px solid var(--card-border); border-radius: 6px;
+      padding: 5px 12px; font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
     }
-    .month-tab:hover {
-      background: #1e293b;
-      color: #fff;
-    }
+    .month-tab:hover, .nat-tab:hover { background: #1e293b; color: #fff; }
     .month-tab.active {
-      background: var(--accent);
-      color: #0b0f19;
-      border-color: var(--accent);
-      font-weight: 700;
+      background: var(--accent); color: #0b0f19; border-color: var(--accent); font-weight: 700;
     }
-    .month-tab.has-data {
-      border-left: 3px solid #10b981;
+    .month-tab.has-data { border-left: 3px solid #10b981; }
+    .nat-tab.active {
+      background: #8b5cf6; color: #fff; border-color: #a78bfa; font-weight: 700;
     }
-
-    /* Content Area */
-    .content-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      background: var(--bg);
+    .nat-tab[data-nat="Eventual"].active {
+      background: #0284c7; color: #fff; border-color: #38bdf8;
     }
 
-    /* KPI Summary Cards */
+    .content-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
     .kpi-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      padding: 16px 20px 0;
-      flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; padding: 16px 20px 0; flex-shrink: 0;
     }
     .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px;
     }
-    .kpi-title {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
-    .kpi-value {
-      font-size: 1.25rem;
-      font-weight: 700;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .kpi-sub {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
+    .kpi-title { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.25rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .kpi-sub { font-size: 0.75rem; color: var(--text-muted); }
     .val-green { color: #34d399; }
     .val-blue { color: #38bdf8; }
     .val-amber { color: #fbbf24; }
     .val-red { color: #f87171; }
+    .val-purple { color: #c4b5fd; }
 
-    /* Spreadsheet Table */
     .spreadsheet-wrapper {
-      flex: 1;
-      overflow: auto;
-      margin: 14px 20px 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      position: relative;
+      flex: 1; overflow: auto; margin: 14px 20px 16px;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 10px; position: relative;
     }
-    table.sheet-table {
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      width: max-content;
-      min-width: 100%;
-    }
+    table.sheet-table { border-collapse: collapse; font-size: 0.82rem; width: max-content; min-width: 100%; }
     table.sheet-table th, table.sheet-table td {
-      border: 1px solid var(--card-border);
-      padding: 8px 12px;
-      text-align: left;
-      white-space: nowrap;
+      border: 1px solid var(--card-border); padding: 8px 12px; text-align: left; white-space: nowrap;
     }
     table.sheet-table th.row-idx-hdr {
-      width: 40px;
-      background: #090d16;
-      color: #64748b;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      position: sticky;
-      left: 0;
-      z-index: 10;
+      width: 40px; background: #090d16; color: #64748b; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; position: sticky; left: 0; z-index: 10;
     }
     table.sheet-table td.row-idx {
-      background: #090d16;
-      color: #64748b;
-      text-align: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      position: sticky;
-      left: 0;
-      z-index: 5;
+      background: #090d16; color: #64748b; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; position: sticky; left: 0; z-index: 5;
     }
     table.sheet-table tr.header-row th {
-      background: #111827;
-      color: var(--accent);
-      font-weight: 600;
-      position: sticky;
-      top: 0;
-      z-index: 8;
-      border-bottom: 2px solid var(--accent);
+      background: #111827; color: var(--accent); font-weight: 600;
+      position: sticky; top: 0; z-index: 8; border-bottom: 2px solid var(--accent);
     }
     table.sheet-table tr.data-row:nth-child(even) { background: var(--row-even); }
     table.sheet-table tr.data-row:nth-child(odd) { background: var(--row-odd); }
     table.sheet-table tr.data-row:hover { background: var(--row-hover); }
+    table.sheet-table tr.total-row td { background: #1e293b; font-weight: 700; color: #fff; }
 
-    .empty-state {
-      padding: 48px 24px;
-      text-align: center;
-      color: var(--text-muted);
-    }
-    .empty-state-icon {
-      font-size: 40px;
-      margin-bottom: 12px;
-    }
-    .empty-state-text {
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
+    .empty-state { padding: 48px 24px; text-align: center; color: var(--text-muted); }
+    .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+    .empty-state-text { font-size: 0.95rem; font-weight: 500; }
 
-    .badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 5px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 5px; font-size: 0.75rem; font-weight: 600; }
     .badge-pago { background: #065f46; color: #34d399; }
     .badge-pendente { background: #854d0e; color: #fde047; }
     .badge-atrasado { background: #991b1b; color: #fca5a5; }
     .badge-entregue { background: #075985; color: #7dd3fc; }
     .badge-nao-entregue { background: #334155; color: #cbd5e1; }
-    
-    .num-val {
-      font-family: 'JetBrains Mono', monospace;
-      text-align: right;
-    }
+    .badge-fixa { background: #4c1d95; color: #ddd6fe; border: 1px solid #7c3aed; }
+    .badge-eventual { background: #0c4a6e; color: #bae6fd; border: 1px solid #0284c7; }
+
+    .num-val { font-family: 'JetBrains Mono', monospace; text-align: right; }
     .currency { color: #34d399; font-weight: 600; }
     .currency-neg { color: #f87171; font-weight: 600; }
 
-    /* Footer */
     footer {
-      background: #111827;
-      border-top: 1px solid var(--card-border);
-      padding: 8px 24px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-shrink: 0;
+      background: #111827; border-top: 1px solid var(--card-border);
+      padding: 8px 24px; font-size: 0.8rem; color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; flex-wrap: wrap; gap: 8px;
     }
   </style>
 </head>
@@ -369,47 +193,47 @@
       <div>
         <div class="brand-title">
           Controle Financeiro 2026
-          <span class="brand-badge">Auditado</span>
+          <span class="brand-badge">Novembro &amp; Dezembro</span>
         </div>
-        <div class="brand-sub">Empresa (PJ) & Finanças Pessoais (PF) · Visão Mês a Mês</div>
+        <div class="brand-sub">Empresa (PJ) &amp; Finanças Pessoais (PF) · Separação entre Despesas Fixas e Eventuais</div>
       </div>
     </div>
     <div class="header-actions">
       <div class="search-box">
         <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        <input type="text" id="searchInput" placeholder="Filtrar por cliente, descrição..." oninput="filterTable()">
+        <input type="text" id="searchInput" placeholder="Filtrar por descrição, categoria..." oninput="filterTable()">
       </div>
       <a href="prospeccao.html" class="btn-download" style="background:#D13A2F">🎯 Prospecção &amp; Entregas</a>
-      <a href="Controle_Financeiro_2026.xlsx" download class="btn-download">
-        📥 Baixar Planilha XLSX
-      </a>
+      <a href="Controle_Financeiro_2026.xlsx" download class="btn-download">📥 Baixar Planilha XLSX</a>
     </div>
   </header>
 
-  <!-- Main Tabs -->
   <div class="main-tabs-bar" id="mainTabsBar">
-    <button class="main-tab active" onclick="switchMainTab('Entradas')">📥 Entradas (Receitas)</button>
-    <button class="main-tab" onclick="switchMainTab('🏢 Empresa')">🏢 Despesas da Empresa</button>
     <button class="main-tab" onclick="switchMainTab('👤 Pessoal')">👤 Despesas Pessoais</button>
-    <button class="main-tab" onclick="switchMainTab('📊 Dashboard')">📊 Dashboard Consolidado</button>
-    <button class="main-tab" onclick="switchMainTab('Clientes')">👥 Clientes (Funil/CRM)</button>
+    <button class="main-tab" onclick="switchMainTab('🏢 Empresa')">🏢 Despesas da Empresa</button>
+    <button class="main-tab" onclick="switchMainTab('Entradas')">📥 Entradas (Receitas)</button>
+    <button class="main-tab active" onclick="switchMainTab('📊 Dashboard')">📊 Dashboard Consolidado</button>
     <button class="main-tab" onclick="switchMainTab('📅 Resumo Mensal')">📅 Resumo Mensal</button>
+    <button class="main-tab" onclick="switchMainTab('Clientes')">👥 Clientes (Funil/CRM)</button>
   </div>
 
-  <!-- Month Sub-tabs -->
   <div class="month-subtabs-bar" id="monthSubtabsBar">
-    <span class="subtab-label">📅 Filtrar Mês:</span>
-    <button class="month-tab" onclick="switchMonth('Todos')">Todos (Nov + Dez)</button>
-    <button class="month-tab has-data active" onclick="switchMonth('Novembro')">Novembro</button>
-    <button class="month-tab has-data" onclick="switchMonth('Dezembro')">Dezembro (Início)</button>
+    <div class="filter-group">
+      <span class="subtab-label">📅 Mês:</span>
+      <button class="month-tab" onclick="switchMonth('Todos')">Todos (Nov + Dez)</button>
+      <button class="month-tab has-data active" onclick="switchMonth('Novembro')">Novembro</button>
+      <button class="month-tab has-data" onclick="switchMonth('Dezembro')">Dezembro</button>
+    </div>
+    <div class="filter-group">
+      <span class="subtab-label">🔍 Tipo de Despesa (Natureza):</span>
+      <button class="nat-tab active" data-nat="Todas" onclick="switchNatureza('Todas')">Todas</button>
+      <button class="nat-tab" data-nat="Fixa" onclick="switchNatureza('Fixa')">📌 Só Fixas (PF + PJ)</button>
+      <button class="nat-tab" data-nat="Eventual" onclick="switchNatureza('Eventual')">⚡ Só Eventuais</button>
+    </div>
   </div>
 
-  <!-- Content Area -->
   <div class="content-area">
-    <!-- Dynamic KPI Cards -->
     <div class="kpi-cards-grid" id="kpiCardsGrid"></div>
-
-    <!-- Table Container -->
     <div class="spreadsheet-wrapper">
       <table class="sheet-table" id="sheetTable">
         <tbody id="sheetBody"></tbody>
@@ -418,45 +242,47 @@
   </div>
 
   <footer>
-    <div id="footerStatus">Aba: <strong>Entradas</strong> | Mês: <strong>Novembro</strong> | Lançamentos exibidos: <strong>0</strong></div>
+    <div id="footerStatus">Aba: <strong>👤 Pessoal</strong> | Mês: <strong>Novembro</strong> | Natureza: <strong>Todas</strong></div>
     <div>Arquivo: <strong>Controle_Financeiro_2026.xlsx</strong> · Atualizado em tempo real</div>
   </footer>
 
   <script>
-    const SHEETS_DATA = {"📊 Dashboard":[["💼  CONTROLE FINANCEIRO — NOVEMBRO E DEZEMBRO / 2026","","",""],["Empresa (PJ) + Finanças Pessoais (PF) · Extratos Auditados","","",""],["","","",""],["Categoria","Novembro","Dezembro (01–03/12)","TOTAL (Nov + Dez)"],["🏛️ Custos Fixos (PJ)",1504.8,0,1504.8],["🔄 Custos Variáveis (PJ)",1919.5,133,2052.5],["📋 Impostos & Taxas (PJ)",0,0,0],["📌 TOTAL EMPRESA (PJ)",3424.3,133,3557.3],["","","",""],["🏠 Moradia",2498.5,22,2520.5],["🛒 Alimentação",1770.8,155.39,1926.19],["🧑‍🔧 Serviços",150.15,0,150.15],["🚙 Transporte / Carro / Barco",655.08,11,666.08],["❤️ Saúde / Farmácia",109.11,0,109.11],["👨‍👩‍👧 Família (Tia via Douglas)",350,0,350],["🛍️ Aquisições Pessoais",42.97,0,42.97],["🎉 Lazer & Assinaturas",753.59,0,753.59],["💳 Financiamentos & Dívidas",0,0,0],["📌 TOTAL PESSOAL (PF)",6330.2,188.39,6518.59],["","","",""],["🔢 TOTAL SAÍDAS (PJ + PF)",9754.5,321.39,10075.89],["","","",""],["🎬 Filmagem / Audiovisual",7200,0,7200],["📸 Fotografia",0,400,400],["🎓 Treinamento / Mentoria",1200,0,1200],["🏢 Quinto Andar (Locação PF)",1472.09,0,1472.09],["➕ Outros (PF)",60,0,60],["📌 TOTAL ENTRADAS",9932.09,400,10332.09],["","","",""],["💰 SALDO LÍQUIDO DO PERÍODO",177.59,78.61,256.2]],"Entradas":[["🏢  CONTROLE DE ENTRADAS DA EMPRESA — NOVEMBRO E DEZEMBRO / 2026","","","","","","",""],["Prestação de Serviços  ·  Receitas conciliadas dos extratos PF e PJ","","","","","","",""],["","","","","","","",""],["Mês","Dt. Pagamento","Descrição","Valor (R$)","Categoria","Status","Nota Fiscal","Observação"],["Novembro",46329,"Cleidiane Severiano do Carmo (Mentoria Clei 1/2)",300,"Treinamento","Entregue","Não emitida","Mentoria recorrente Clei — Parte 1/2 (Pix PJ)"],["Novembro",46331,"Recebimento via iFood Pago",350,"Filmagem","Entregue","Não emitida","Pix recebido via iFood Pago IP (PJ)"],["Novembro",46332,"Cleidiane Severiano do Carmo (Mentoria Clei 2/2)",900,"Treinamento","Entregue","Não emitida","Mentoria recorrente Clei — Parte 2/2 (Pix PJ)"],["Novembro",46332,"Fabiano Luis Manfron Moro (1/2)",600,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 1/2"],["Novembro",46332,"Paulo Sergio Flammia Scotellaro (1/2)",250,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 1/2"],["Novembro",46335,"Talles Teixeira Santos",200,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46336,"Quinto Andar (GRPQA LTDA)",1472.09,"Quinto Andar","Entregue","Não se aplica","Renda de aluguel recebida na PF"],["Novembro",46336,"Paulo Sergio Flammia Scotellaro (2/2)",250,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 2/2"],["Novembro",46336,"FML Serviços e Consultoria LTDA",1000,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46337,"Bianca Dihegma Cardoso dos Santos Aguiar",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Fabiano Luis Manfron Moro (2/2)",600,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 2/2"],["Novembro",46338,"Marcelo Barbosa Vianna Shad",500,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Karyne de Lira Belo",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Gabriela Maria Oliveira",500,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Bruno de Paula Coelho Sociedade Individual de Advocacia",400,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Aníbal Picanço Bentes (Arena do Direito)",50,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Rodrigo L S I Advocacia",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Keliny Aparecida Polesca de Freitas",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ (Asaas)"],["Novembro",46339,"Keliny Aparecida Polesca de Freitas (Adicional)",50,"Filmagem","Entregue","Não emitida","Pix recebido via PJ (Asaas)"],["Novembro",46339,"Raquel Fernandes Silva",700,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46340,"Kananda Borges Gonçalves",175,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46340,"Josely Alves de Paula Greco",175,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46356,"Letras e Cia Assessoria (Amigo)",60,"Outros","Entregue","Não se aplica","Entrada Pessoal (transferência de amigo via PF)"],["Dezembro",46357,"Bruna Porcaro Amaral Ajuz (Campanha · 10 fotos)",400,"Fotografia","Não Entregue","Não emitida","1ª cliente da Campanha — Pacote 10 fotos (Pix PJ)"]],"🏢 Empresa":[["🏢  CONTROLE DE CUSTOS DA EMPRESA — NOVEMBRO E DEZEMBRO / 2026","","","","","","","",""],["Prestação de Serviços  ·  Despesas PJ conciliadas linha por linha","","","","","","","",""],["","","","","","","","",""],["Mês","Vencimento","Dt. Pagamento","Descrição","Tipo","Categoria","Valor (R$)","Status","Observação"],["Novembro",46327,46327,"Canva Pro","Custos Fixos","Softwares",47,"✅ Pago","Assinatura Canva (pago via NuPay PF)"],["Novembro",46330,46330,"Despesa Operacional (M4 Produtos e Serviços)","Custos Variáveis","Operacional",30,"✅ Pago","Insumos / Operacional PJ"],["Novembro",46336,46336,"Estacionamento (Multiplan Estacionamento)","Custos Variáveis","Transporte / Produção",19.5,"✅ Pago","Estacionamento Multiplan"],["Novembro",46337,46337,"Equipe / Produção - Marcelo Moraes dos Santos","Custos Variáveis","Equipe / Terceiros",240,"✅ Pago","Freelancer / Produção em 11/11"],["Novembro",46337,46337,"Amazon Digital","Custos Fixos","Serviços Digitais",24.9,"✅ Pago","Amazon.com.br Digital"],["Novembro",46338,46338,"Equipe / Apoio - Tatiana Gonçalves da Silva Sales","Custos Variáveis","Equipe / Apoio",100,"✅ Pago","Apoio Produção (Tatiana Gonçalves)"],["Novembro",46338,46338,"Equipe / Apoio - José Paulo da Silva Cruz","Custos Variáveis","Equipe / Terceiros",100,"✅ Pago","Serviço / Apoio em 12/11"],["Novembro",46339,46339,"Equipe / Produção - Amanda Abou Dehn","Custos Variáveis","Equipe / Terceiros",500,"✅ Pago","Freelancer / Cobertura em 13/11"],["Novembro",46339,46339,"Contador / Honorários - Isabel Almeida","Custos Fixos","Contabilidade",400,"✅ Pago","Honorários Contábeis PJ (Isabel Almeida)"],["Novembro",46340,46340,"Equipe / Produção - Maria Eduarda Soares Araújo","Custos Variáveis","Equipe / Terceiros",500,"✅ Pago","Freelancer / Cobertura em 14/11"],["Novembro",46341,46341,"Aluguel do Estúdio (Julio Cesar Paz)","Custos Fixos","Estrutura",1000,"✅ Pago","Locação Estúdio / Espaço PJ em 15/11"],["Novembro",46341,46341,"Estacionamento Barra Shopping","Custos Variáveis","Transporte / Produção",30,"✅ Pago","Estacionamento Barra Shopping"],["Novembro",46343,46343,"Apoio Operacional - Andrea Fernandes","Custos Variáveis","Equipe / Apoio",400,"✅ Pago","Apoio Operacional PJ em 17/11"],["Novembro",46346,46346,"Tarifas Bancárias (Débito em Conta PJ)","Custos Fixos","Taxas Bancárias",32.9,"✅ Pago","Tarifa mensal débito em conta PJ"],["Dezembro",46357,46357,"Meta Ads (Facebook Serviços Online)","Custos Variáveis","Marketing / Ads",103,"✅ Pago","Anúncios Meta Ads via Pix EBANX"],["Dezembro",46358,46358,"Despesa Operacional (M4 Produtos e Serviços)","Custos Variáveis","Operacional",30,"✅ Pago","Insumos / Operacional PJ"]],"👤 Pessoal":[["👤  CONTROLE DE DESPESAS PESSOAIS — NOVEMBRO E DEZEMBRO / 2026","","","","","","",""],["Despesas pessoais conciliadas dos extratos PF e PJ","","","","","","",""],["","","","","","","",""],["Mês","Vencimento","Dt. Pagamento","Descrição","Categoria","Valor (R$)","Status","Observação"],["Novembro",46327,46327,"Travessia Barco (Damião Batista)","Carro",6,"✅ Pago","Pix via PF"],["Novembro",46327,46327,"Casa do Biscoito Downtown","Alimentação",12.99,"✅ Pago","Débito PF"],["Novembro",46327,46327,"Travessia Barco (Romário Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46328,46328,"Travessia Barco (Wellington Bastos)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46328,46328,"Travessia Barco (Romeu Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46329,46329,"Travessia Barco (Luiz Eduardo Marinho)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46329,46329,"CB Citta","Alimentação",8.48,"✅ Pago","Débito PJ"],["Novembro",46329,46329,"Assaí Atacadista","Alimentação",141.9,"✅ Pago","Compras supermercado"],["Novembro",46329,46329,"Travessia Barco (Romeu Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46329,46329,"Lavanderia E-Wash","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46330,46330,"Travessia Barco (Wellington Bastos)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46330,46330,"Donna Farma","Saúde",5,"✅ Pago","Farmácia"],["Novembro",46330,46330,"Metrô RJ","Carro",7.9,"✅ Pago","Passagem Metrô"],["Novembro",46330,46330,"MP *MDCarioca","Alimentação",8.5,"✅ Pago","Lanche"],["Novembro",46330,46330,"CB Citta","Alimentação",4.99,"✅ Pago","Lanche"],["Novembro",46330,46330,"Big Sucos","Alimentação",18,"✅ Pago","Alimentação"],["Novembro",46330,46330,"Travessia Barco (Romário Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46331,46331,"Travessia Barco (Caroline Rodrigues)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46331,46331,"Combustível (Auto Posto de Abastecimento)","Carro",20,"✅ Pago","Abastecimento"],["Novembro",46331,46331,"Citta Comércio de Doce","Alimentação",26.98,"✅ Pago","Alimentação"],["Novembro",46331,46331,"Travessia Barco (Romário Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46332,46332,"Travessia Barco (Gabriel Nogueira)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46332,46332,"Combustível (Posto Mega Verão)","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46332,46332,"PIX Marketplace (Mercado Pago)","Aquisições Pessoais",21.07,"✅ Pago","Compra líquida (2ª tentativa foi estornada)"],["Novembro",46332,46332,"Ajuda Familiar (Tia via Douglas Paulo)","Família",100,"✅ Pago","Enviado via Douglas em 06/11"],["Novembro",46332,46332,"Assaí Atacadista","Alimentação",121.35,"✅ Pago","Compras supermercado"],["Novembro",46332,46332,"Travessia Barco (Romeu Alves)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46332,46332,"MP *MiniMarketGig","Alimentação",17.4,"✅ Pago","Mercado Ilha da Gigóia"],["Novembro",46332,46332,"Adalberto Luiz Fiel da Silva (Pix)","Serviços",130,"✅ Pago","Pix enviado em 06/11 (Caixa)"],["Novembro",46333,46333,"Gift Cards (NuPay)","Lazer & Assinaturas",147.84,"✅ Pago","Gift Cards via NuPay PF"],["Novembro",46333,46333,"Travessia Barco (Caroline Rodrigues)","Carro",6,"✅ Pago","Pix via PF"],["Novembro",46333,46333,"Gás Residencial (Alto Gás RJ)","Moradia",150,"✅ Pago","Alto Gás RJ em 07/11"],["Novembro",46333,46333,"Diarista / Limpeza - Maria Auxiliadora","Moradia",220,"✅ Pago","Diária limpeza em 07/11"],["Novembro",46333,46333,"Travessia Barco (Damião Batista)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46333,46333,"Casa do Biscoito Downtown","Alimentação",9.98,"✅ Pago","Alimentação"],["Novembro",46333,46333,"Casa Nasi Materiais Elétricos","Moradia",40.5,"✅ Pago","Materiais elétricos casa"],["Novembro",46333,46333,"Assaí Atacadista","Alimentação",51.35,"✅ Pago","Compras supermercado"],["Novembro",46334,46334,"Travessia Barco (Damião Batista)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46334,46334,"Travessia Barco (Julio Cesar R. Freitas)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46334,46334,"Rogério Severino (Consumo)","Alimentação",31.79,"✅ Pago","Alimentação"],["Novembro",46335,46335,"Travessia Barco (Gabriel Nogueira)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46335,46335,"Metrô RJ (2 passagens)","Carro",15.8,"✅ Pago","7,90 + 7,90"],["Novembro",46335,46335,"MP *MarineideMari","Alimentação",3,"✅ Pago","Lanche"],["Novembro",46335,46335,"MP *PagueMenos","Alimentação",14,"✅ Pago","Consumo"],["Novembro",46335,46335,"Giraffas","Alimentação",41.9,"✅ Pago","Refeição"],["Novembro",46335,46335,"Drogaria Venâncio","Saúde",6.99,"✅ Pago","Farmácia"],["Novembro",46335,46335,"Travessia Barco (Julio Cesar R. Freitas)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46335,46335,"Gigóia Frutti","Alimentação",20.17,"✅ Pago","Hortifruti"],["Novembro",46336,46336,"Aluguel Moradia e afins - Lucian Balin (1/2)","Moradia",1450,"✅ Pago","Aluguel residencial pago via PF em 10/11"],["Novembro",46336,46336,"Aluguel Moradia e afins - Lucian Balin (2/2)","Moradia",550,"✅ Pago","Complemento aluguel residencial via PJ em 10/11 (Total R$ 2.000)"],["Novembro",46336,46336,"Travessia Barco (David Melo)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46336,46336,"Combustível (Posto Mega Verão)","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46336,46336,"Restaurante","Alimentação",18,"✅ Pago","Refeição"],["Novembro",46336,46336,"CB Citta","Alimentação",37.96,"✅ Pago","31,97 + 5,99"],["Novembro",46336,46336,"011.S. Barra - RJ","Lazer & Assinaturas",379.85,"✅ Pago","Consumo 011 Barra em 10/11"],["Novembro",46336,46336,"Combustível (Auto Posto Senna)","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46336,46336,"Travessia Barco (Claudio da Silva Souza)","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46336,46336,"Lavanderia E-Wash","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46337,46337,"Travessia Barco (Wallaf + Romário)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46337,46337,"Metrô RJ (2 passagens) + Jaé Transporte","Carro",25.8,"✅ Pago","7,90 + 7,90 + 10,00"],["Novembro",46337,46337,"Mundo das Delícias","Alimentação",13,"✅ Pago","Alimentação"],["Novembro",46337,46337,"MP *Miscelania","Aquisições Pessoais",21.9,"✅ Pago","Compras avulsas"],["Novembro",46337,46337,"Gigóia Frutti","Alimentação",13,"✅ Pago","Hortifruti"],["Novembro",46338,46338,"Ajuda Familiar (Tia via Douglas Paulo)","Família",100,"✅ Pago","Enviado via Douglas em 12/11"],["Novembro",46338,46338,"Travessia Barco (Kaio + Claudio)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46339,46339,"Combustível (Posto Mega Verão)","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46339,46339,"Travessia / Transporte (Wellington + Romeu + Carlos)","Carro",22,"✅ Pago","6,00 + 6,00 + 10,00"],["Novembro",46339,46339,"Árabe da Praia","Alimentação",53.65,"✅ Pago","Refeição"],["Novembro",46339,46339,"Good Food Natural Store","Alimentação",33.5,"✅ Pago","Produtos naturais"],["Novembro",46339,46339,"MP *MiniMarketGig","Alimentação",17.4,"✅ Pago","Mercado Ilha da Gigóia"],["Novembro",46339,46339,"63966411WanneDa (Consumo)","Alimentação",50,"✅ Pago","Consumo"],["Novembro",46340,46340,"Gigóia Frutti","Alimentação",31.18,"✅ Pago","Hortifruti"],["Novembro",46340,46340,"Travessia / Transporte (Wellington + Gabriel + Carlos)","Carro",22,"✅ Pago","6,00 + 6,00 + 10,00"],["Novembro",46340,46340,"Drogarias Carioca","Saúde",17.97,"✅ Pago","5,99 + 11,98"],["Novembro",46340,46340,"Árabe da Praia","Alimentação",119.73,"✅ Pago","Refeição"],["Novembro",46340,46340,"NLC Restaurante","Alimentação",89.6,"✅ Pago","Refeição"],["Novembro",46340,46340,"MP *DonutsCarioca","Alimentação",60,"✅ Pago","Lanche"],["Novembro",46341,46341,"Ajuda Familiar (Tia via Douglas Paulo)","Família",70,"✅ Pago","Enviado via Douglas em 15/11"],["Novembro",46341,46341,"Gigóia Frutti & Gigóia Bakery","Alimentação",96.8,"✅ Pago","44,80 + 42,00 + 10,00"],["Novembro",46341,46341,"011.S. Barra - RJ","Lazer & Assinaturas",200,"✅ Pago","Consumo 011 Barra em 15/11"],["Novembro",46341,46341,"Drogacap","Saúde",18.98,"✅ Pago","Farmácia"],["Novembro",46341,46341,"Travessia Barco (Caio + Julio Cesar)","Carro",8,"✅ Pago","2,00 + 6,00"],["Novembro",46341,46341,"Lavanderia E-Wash","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46342,46342,"Gigóia Frutti + Simone Baptista","Alimentação",38,"✅ Pago","18,00 + 20,00"],["Novembro",46342,46342,"RecargaPay *Nathalia Li","Serviços",20.15,"✅ Pago","Recarga / serviço"],["Novembro",46342,46342,"Combustível (Auto Posto Senna)","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46342,46342,"Travessia Barco (Gabriel + Julio Cesar)","Carro",10,"✅ Pago","6,00 + 4,00"],["Novembro",46343,46343,"Gigóia Frutti","Alimentação",15.5,"✅ Pago","Hortifruti"],["Novembro",46343,46343,"Assaí Atacadista","Alimentação",90.99,"✅ Pago","Compras supermercado"],["Novembro",46343,46343,"Combustível (Posto Mega Verão) + Uber + Barco","Carro",38.58,"✅ Pago","19,99 + 12,59 + 6,00"],["Novembro",46344,46344,"Ajuda Familiar (Tia via Douglas Paulo)","Família",80,"✅ Pago","Enviado via Douglas em 18/11"],["Novembro",46344,46344,"Assaí + Gigóia Frutti + Citta Doce","Alimentação",96.85,"✅ Pago","60,86 + 30,00 + 5,99"],["Novembro",46344,46344,"Travessia Barco (Julio + Tatiana + Anderson)","Carro",15,"✅ Pago","6,00 (PF) + 3,00 + 6,00"],["Novembro",46345,46345,"Farmácia (RD Saúde / Raia Drogasil)","Saúde",55.18,"✅ Pago","Medicamentos"],["Novembro",46345,46345,"Gigóia Frutti","Alimentação",9.23,"✅ Pago","Hortifruti"],["Novembro",46345,46345,"Travessia Barco (Wellington + Julio Cesar)","Carro",12,"✅ Pago","6,00 (PF) + 6,00 (PJ)"],["Novembro",46346,46346,"Assaí + Rogério Severino + Casa do Biscoito","Alimentação",145.09,"✅ Pago","93,02 + 47,08 + 4,99"],["Novembro",46346,46346,"Travessia Barco (Wellington + Marcelo)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46347,46347,"Assaí + Casa do Biscoito + Gigóia Frutti + João Bastos","Alimentação",90.51,"✅ Pago","51,62 + 15,99 + 13,00 + 9,90"],["Novembro",46347,46347,"Travessia Barco (Wellington + Thiago Venancio)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46348,46348,"Lavanderia E-Wash","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46348,46348,"Drogacap","Saúde",4.99,"✅ Pago","Farmácia"],["Novembro",46348,46348,"Travessia Barco (Kainã + Julio Cesar)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46349,46349,"Assaí + Gigóia Frutti + CB Citta","Alimentação",66.44,"✅ Pago","45,45 + 15,00 + 5,99"],["Novembro",46349,46349,"Travessia Barco (Kaua + Romeu)","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46350,46350,"Netflix","Lazer & Assinaturas",25.9,"✅ Pago","Assinatura Netflix"],["Novembro",46350,46350,"Clube iFood","Alimentação",5.95,"✅ Pago","Assinatura Clube iFood"],["Novembro",46350,46350,"Travessia Barco (Ícaro + Claudio)","Carro",12,"✅ Pago","6,00 (PF) + 6,00 (PJ)"],["Novembro",46356,46356,"Assaí + Gigóia Frutti","Alimentação",45.64,"✅ Pago","40,64 + 5,00"],["Novembro",46356,46356,"Travessia Barco (Guilherme + Laerte)","Carro",4,"✅ Pago","2,00 + 2,00"],["Dezembro",46357,46357,"Assaí Atacadista","Alimentação",97.42,"✅ Pago","Compras supermercado"],["Dezembro",46357,46357,"Citta Comércio de Doce","Alimentação",4.99,"✅ Pago","Lanche"],["Dezembro",46357,46357,"Lavanderia E-Wash","Moradia",22,"✅ Pago","Lavanderia"],["Dezembro",46357,46357,"Travessia Barco (Marcelo + José Francisco)","Carro",5,"✅ Pago","2,50 + 2,50"],["Dezembro",46358,46358,"Gigóia Frutti","Alimentação",37,"✅ Pago","Hortifruti"],["Dezembro",46358,46358,"Casa do Biscoito Downtown","Alimentação",15.98,"✅ Pago","Alimentação"],["Dezembro",46358,46358,"Travessia Barco (Raniere Pereira)","Carro",2.5,"✅ Pago","Pix via PJ"],["Dezembro",46359,46359,"Travessia Barco (Tatiana Bezerra)","Carro",3.5,"✅ Pago","Pix via PJ"]],"📅 Resumo Mensal":[["📅  RESUMO MENSAL — NOVEMBRO E DEZEMBRO / 2026","Valor (R$)"],["",""],["📅  NOVEMBRO / 2026 (01/11 a 30/11)",""],["🏢 EMPRESA — Custos Fixos",1504.8],["🏢 EMPRESA — Custos Variáveis",1919.5],["🏢 EMPRESA — TOTAL PJ",3424.3],["🏠 PESSOAL — Moradia",2498.5],["🛒 PESSOAL — Alimentação",1770.8],["🚙 PESSOAL — Transporte / Carro / Barco",655.08],["👨‍👩‍👧 PESSOAL — Família (Tia via Douglas)",350],["🎉 PESSOAL — Lazer & Assinaturas",753.59],["🧑‍🔧 PESSOAL — Serviços",150.15],["❤️ PESSOAL — Saúde",109.11],["🛍️ PESSOAL — Aquisições Pessoais",42.97],["👤 PESSOAL — TOTAL PF",6330.2],["📥 TOTAL ENTRADAS",9932.09],["🔢 TOTAL SAÍDAS (PJ + PF)",9754.5],["💰 SALDO LÍQUIDO",177.59],["",""],["📅  DEZEMBRO / 2026 (Parcial 01/12 a 03/12)",""],["🏢 EMPRESA — Custos Fixos",0],["🏢 EMPRESA — Custos Variáveis",133],["🏢 EMPRESA — TOTAL PJ",133],["🏠 PESSOAL — Moradia",22],["🛒 PESSOAL — Alimentação",155.39],["🚙 PESSOAL — Transporte / Carro / Barco",11],["👨‍👩‍👧 PESSOAL — Família (Tia via Douglas)",0],["🎉 PESSOAL — Lazer & Assinaturas",0],["🧑‍🔧 PESSOAL — Serviços",0],["❤️ PESSOAL — Saúde",0],["🛍️ PESSOAL — Aquisições Pessoais",0],["👤 PESSOAL — TOTAL PF",188.39],["📥 TOTAL ENTRADAS",400],["🔢 TOTAL SAÍDAS (PJ + PF)",321.39],["💰 SALDO LÍQUIDO",78.61],["",""]],"Clientes":[["Mês","Cliente","Origem","Etapa","Produto","Valor (R$)","Recebido (R$)","Próximo Contato","Observação"],["Dezembro","Edson Faria Açai Gourmet","Instagram","fechado","Vídeos de vendas + tráfego",675,0,"2026-12-05","Já pagou metade anteriormente (R$ 675). Falta receber R$ 675 neste mês."],["Dezembro","Rodrigo Soares","Indicação","proposta","Treinamento / curso",1800,0,"","Aguardar definição (temperatura fria · perspectiva baixa)"],["Dezembro","Juliana Isaías & Ricardo","Indicação","proposta","Cobertura de evento",9000,0,"2026-12-08","Fazer check no WhatsApp (mensagem enviada em 01/12)"],["Dezembro","Patrícia (Nortia)","Cliente antigo","proposta","Treinamento / curso",4800,0,"2026-12-07","Confirmar treinamento na semana de 14/12 e enviar novo link Nubank (12x sem juros)"],["Dezembro","Anderson (My Time)","Cliente antigo","negociacao","Gravação / vídeos de vendas",1000,0,"2026-12-07","Aguardar retorno da mensagem enviada no WhatsApp em 01/12 (até seg, 07/12)"],["Dezembro","Maycon","Indicação","negociacao","Pacote de Reels",3900,0,"2026-12-10","Confirmar fechamento e pagamento de R$ 3.900 no cartão em 10/12"],["Dezembro","Bruna Porcaro","Campanha promocional","fechado","Ensaio / foto",400,400,"2026-12-01","Sessão agendada para 02/12/2026 às 15h"]],"📋 Instruções":[["","📋  COMO USAR ESTA PLANILHA"],["",""],["","🔵 ABAS DISPONÍVEIS:"],["","  📊 Dashboard  →  Visão geral anual de todos os custos. LEIA AQUI primeiro."],["","  🏢 Empresa  →  Lançamentos detalhados de cada despesa da empresa."],["","  👤 Pessoal  →  Lançamentos detalhados de cada despesa pessoal."],["","  📅 Resumo Mensal  →  Consulta rápida mês a mês com totais consolidados."],["",""],["","🔵 COMO PREENCHER:"],["","  Passo 1  →  Na aba 🏢 Empresa, edite os valores da coluna 'Valor (R$)' com os seus custos reais."],["","  Passo 2  →  Altere o 'Status' para ✅ Pago quando o pagamento for realizado."],["","  Passo 3  →  Preencha a coluna 'Dt. Pagamento' com a data efetiva do pagamento."],["","  Passo 4  →  Faça o mesmo na aba 👤 Pessoal para as despesas pessoais."],["","  Passo 5  →  O Dashboard é atualizado automaticamente pelos totais das abas."],["","  Passo 6  →  Adicione novas linhas copiando o formato das linhas existentes."],["",""],["","🔵 STATUS DISPONÍVEIS:"],["","  ✅ Pago  →  Conta paga — fundo verde"],["","  ⏳ Pendente  →  Conta a pagar — fundo amarelo"],["","  ❌ Atrasado  →  Conta em atraso — fundo vermelho (adicione manualmente)"],["",""],["","🔵 CORES NA PLANILHA:"],["","  Texto azul  →  Valor que você deve editar (hardcode)"],["","  Texto preto  →  Fórmula automática — não editar"],["","  Fundo amarelo  →  Total / resumo calculado automaticamente"],["",""],["","🔵 DICA:"],["","  Filtros  →  Use Ctrl+Shift+L para ativar filtros e filtrar por Mês, Categoria ou Status."],["","  Novo ano  →  Para 2026, basta duplicar as abas e ajustar as datas."]]};
-    let activeSheet = 'Entradas';
+    const SHEETS_DATA = {"📊 Dashboard":[["💼  CONTROLE FINANCEIRO — NOVEMBRO E DEZEMBRO / 2026","","",""],["Visão Consolidada: Despesas Fixas (📌 Fixa) vs Despesas Eventuais (⚡ Eventual)","","",""],["","","",""],["Categoria","Novembro","Dezembro","TOTAL (Nov + Dez)"],["📌 Despesas Fixas — Empresa (PJ)",1504.8,0,1504.8],["⚡ Despesas Eventuais — Empresa (PJ)",1919.5,133,2052.5],["🏢 TOTAL EMPRESA (PJ)",3424.3,133,3557.3],["","","",""],["📌 Despesas Fixas — Pessoal (PF)",601.85,2500,3101.85],["⚡ Despesas Eventuais — Pessoal (PF)",6728.35,1188.39,7916.74],["👤 TOTAL PESSOAL (PF)",7330.2,3688.39,11018.59],["","","",""],["🎯 CUSTO FIXO MENSAL TOTAL (Fixas PJ + Fixas PF)",2106.65,2500,4606.65],["⚡ TOTAL EVENTUAIS (PJ + PF)",8647.85,1321.39,9969.24],["🔢 TOTAL GERAL DE SAÍDAS (PJ + PF)",10754.5,3821.39,14575.89],["","","",""],["🏠 Moradia (Fixas + Eventuais)",3498.5,3522,7020.5],["🛒 Alimentação",1770.8,155.39,1926.19],["🚙 Transporte / Carro / Barco",655.08,11,666.08],["👨‍👩‍👧 Família (Tia via Douglas)",350,0,350],["🎉 Lazer & Assinaturas",753.59,0,753.59],["🧑‍🔧 Serviços PF",150.15,0,150.15],["❤️ Saúde / Farmácia",109.11,0,109.11],["🛍️ Aquisições Pessoais",42.97,0,42.97],["","","",""],["📥 TOTAL ENTRADAS (PJ + PF)",9932.09,400,10332.09],["💰 SALDO DO PERÍODO",-822.41,-3421.39,-4243.8]],"Entradas":[["🏢  CONTROLE DE ENTRADAS DA EMPRESA — NOVEMBRO E DEZEMBRO / 2026","","","","","","",""],["Prestação de Serviços  ·  Receitas conciliadas dos extratos PF e PJ","","","","","","",""],["","","","","","","",""],["Mês","Dt. Pagamento","Descrição","Valor (R$)","Categoria","Status","Nota Fiscal","Observação"],["Novembro",46329,"Cleidiane Severiano do Carmo (Mentoria Clei 1/2)",300,"Treinamento","Entregue","Não emitida","Mentoria recorrente Clei — Parte 1/2 (Pix PJ)"],["Novembro",46331,"Recebimento via iFood Pago",350,"Filmagem","Entregue","Não emitida","Pix recebido via iFood Pago IP (PJ)"],["Novembro",46332,"Cleidiane Severiano do Carmo (Mentoria Clei 2/2)",900,"Treinamento","Entregue","Não emitida","Mentoria recorrente Clei — Parte 2/2 (Pix PJ)"],["Novembro",46332,"Fabiano Luis Manfron Moro (1/2)",600,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 1/2"],["Novembro",46332,"Paulo Sergio Flammia Scotellaro (1/2)",250,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 1/2"],["Novembro",46335,"Talles Teixeira Santos",200,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46336,"Quinto Andar (GRPQA LTDA)",1472.09,"Quinto Andar","Entregue","Não se aplica","Renda de aluguel recebida na PF"],["Novembro",46336,"Paulo Sergio Flammia Scotellaro (2/2)",250,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 2/2"],["Novembro",46336,"FML Serviços e Consultoria LTDA",1000,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46337,"Bianca Dihegma Cardoso dos Santos Aguiar",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Fabiano Luis Manfron Moro (2/2)",600,"Filmagem","Entregue","Não emitida","Pix recebido via PJ — Parcela 2/2"],["Novembro",46338,"Marcelo Barbosa Vianna Shad",500,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Karyne de Lira Belo",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Gabriela Maria Oliveira",500,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46338,"Bruno de Paula Coelho Sociedade Individual de Advocacia",400,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Aníbal Picanço Bentes (Arena do Direito)",50,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Rodrigo L S I Advocacia",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46339,"Keliny Aparecida Polesca de Freitas",350,"Filmagem","Entregue","Não emitida","Pix recebido via PJ (Asaas)"],["Novembro",46339,"Keliny Aparecida Polesca de Freitas (Adicional)",50,"Filmagem","Entregue","Não emitida","Pix recebido via PJ (Asaas)"],["Novembro",46339,"Raquel Fernandes Silva",700,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46340,"Kananda Borges Gonçalves",175,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46340,"Josely Alves de Paula Greco",175,"Filmagem","Entregue","Não emitida","Pix recebido via PJ"],["Novembro",46356,"Letras e Cia Assessoria (Amigo)",60,"Outros","Entregue","Não se aplica","Entrada Pessoal (transferência de amigo via PF)"],["Dezembro",46357,"Bruna Porcaro Amaral Ajuz (Campanha · 10 fotos)",400,"Fotografia","Não Entregue","Não emitida","1ª cliente da Campanha — Pacote 10 fotos (Pix PJ)"]],"🏢 Empresa":[["🏢  CONTROLE DE CUSTOS DA EMPRESA — NOVEMBRO E DEZEMBRO / 2026","","","","","","","",""],["Prestação de Serviços  ·  Classificação em Despesa Fixa (📌 Fixa) vs Eventual (⚡ Eventual)","","","","","","","",""],["","","","","","","","",""],["Mês","Vencimento","Dt. Pagamento","Descrição","Natureza","Categoria","Valor (R$)","Status","Observação"],["Novembro",46327,46327,"Canva Pro","📌 Fixa","Softwares",47,"✅ Pago","Assinatura mensal Canva (pago via NuPay PF)"],["Novembro",46330,46330,"Despesa Operacional (M4 Produtos e Serviços)","⚡ Eventual","Operacional",30,"✅ Pago","Insumos / Operacional PJ"],["Novembro",46336,46336,"Estacionamento (Multiplan Estacionamento)","⚡ Eventual","Transporte / Produção",19.5,"✅ Pago","Estacionamento Multiplan"],["Novembro",46337,46337,"Equipe / Produção - Marcelo Moraes dos Santos","⚡ Eventual","Equipe / Terceiros",240,"✅ Pago","Freelancer / Produção em 11/11"],["Novembro",46337,46337,"Amazon Digital","📌 Fixa","Serviços Digitais",24.9,"✅ Pago","Assinatura Amazon.com.br Digital"],["Novembro",46338,46338,"Equipe / Apoio - Tatiana Gonçalves da Silva Sales","⚡ Eventual","Equipe / Apoio",100,"✅ Pago","Apoio Produção (Tatiana Gonçalves)"],["Novembro",46338,46338,"Equipe / Apoio - José Paulo da Silva Cruz","⚡ Eventual","Equipe / Terceiros",100,"✅ Pago","Serviço / Apoio em 12/11"],["Novembro",46339,46339,"Equipe / Produção - Amanda Abou Dehn","⚡ Eventual","Equipe / Terceiros",500,"✅ Pago","Freelancer / Cobertura em 13/11"],["Novembro",46339,46339,"Contador / Honorários - Isabel Almeida","📌 Fixa","Contabilidade",400,"✅ Pago","Honorários Contábeis mensais PJ (Isabel Almeida)"],["Novembro",46340,46340,"Equipe / Produção - Maria Eduarda Soares Araújo","⚡ Eventual","Equipe / Terceiros",500,"✅ Pago","Freelancer / Cobertura em 14/11"],["Novembro",46341,46341,"Aluguel do Estúdio (Julio Cesar Paz)","📌 Fixa","Estrutura",1000,"✅ Pago","Locação mensal Estúdio / Espaço PJ em 15/11"],["Novembro",46341,46341,"Estacionamento Barra Shopping","⚡ Eventual","Transporte / Produção",30,"✅ Pago","Estacionamento Barra Shopping"],["Novembro",46343,46343,"Apoio Operacional - Andrea Fernandes","⚡ Eventual","Equipe / Apoio",400,"✅ Pago","Apoio Operacional PJ em 17/11"],["Novembro",46346,46346,"Tarifas Bancárias (Débito em Conta PJ)","📌 Fixa","Taxas Bancárias",32.9,"✅ Pago","Tarifa mensal débito em conta PJ"],["Dezembro",46357,46357,"Meta Ads (Facebook Serviços Online)","⚡ Eventual","Marketing / Ads",103,"✅ Pago","Anúncios Meta Ads via Pix EBANX"],["Dezembro",46358,46358,"Despesa Operacional (M4 Produtos e Serviços)","⚡ Eventual","Operacional",30,"✅ Pago","Insumos / Operacional PJ"]],"👤 Pessoal":[["👤  CONTROLE DE DESPESAS PESSOAIS — NOVEMBRO E DEZEMBRO / 2026","","","","","","","",""],["Finanças Pessoais  ·  Classificação em Despesa Fixa (📌 Fixa) vs Eventual (⚡ Eventual)","","","","","","","",""],["","","","","","","","",""],["Mês","Vencimento","Dt. Pagamento","Descrição","Natureza","Categoria","Valor (R$)","Status","Observação"],["Novembro",46327,46327,"Travessia Barco (Damião Batista)","⚡ Eventual","Carro",6,"✅ Pago","Pix via PF"],["Novembro",46327,46327,"Casa do Biscoito Downtown","⚡ Eventual","Alimentação",12.99,"✅ Pago","Débito PF"],["Novembro",46327,46327,"Travessia Barco (Romário Alves)","⚡ Eventual","Carro",6,"✅ Pago","Pix via PJ"],["Novembro",46328,46328,"Travessia Barco (Wellington + Romeu)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00 (Pix PJ)"],["Novembro",46329,46329,"Travessia Barco (Luiz Eduardo + Romeu)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00 (Pix PJ)"],["Novembro",46329,46329,"CB Citta","⚡ Eventual","Alimentação",8.48,"✅ Pago","Débito PJ"],["Novembro",46329,46329,"Assaí Atacadista","⚡ Eventual","Alimentação",141.9,"✅ Pago","Compras supermercado"],["Novembro",46329,46329,"Lavanderia E-Wash","⚡ Eventual","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46330,46330,"Travessia Barco (Wellington + Romário) + Metrô RJ","⚡ Eventual","Carro",19.9,"✅ Pago","6,00 + 6,00 + 7,90"],["Novembro",46330,46330,"Donna Farma","⚡ Eventual","Saúde",5,"✅ Pago","Farmácia"],["Novembro",46330,46330,"Big Sucos + MP *MDCarioca + CB Citta","⚡ Eventual","Alimentação",31.49,"✅ Pago","18,00 + 8,50 + 4,99"],["Novembro",46331,46331,"Travessia Barco (Caroline + Romário)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46331,46331,"Combustível (Auto Posto de Abastecimento)","⚡ Eventual","Carro",20,"✅ Pago","Abastecimento"],["Novembro",46331,46331,"Citta Comércio de Doce","⚡ Eventual","Alimentação",26.98,"✅ Pago","Alimentação"],["Novembro",46332,46332,"Travessia Barco (Gabriel + Romeu)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46332,46332,"Combustível (Posto Mega Verão)","⚡ Eventual","Carro",50,"✅ Pago","Abastecimento"],["Novembro",46332,46332,"PIX Marketplace (Mercado Pago)","⚡ Eventual","Aquisições Pessoais",21.07,"✅ Pago","Compra líquida (2ª tentativa estornada)"],["Novembro",46332,46332,"Ajuda Familiar (Tia via Douglas Paulo — 1/4)","📌 Fixa","Família",100,"✅ Pago","Ajuda mensal Tia via Douglas (06/11)"],["Novembro",46332,46332,"Assaí Atacadista + MiniMarketGig","⚡ Eventual","Alimentação",138.75,"✅ Pago","121,35 + 17,40"],["Novembro",46332,46332,"Adalberto Luiz Fiel da Silva (Pix)","⚡ Eventual","Serviços",130,"✅ Pago","Pix enviado em 06/11 (Caixa)"],["Novembro",46333,46333,"Gift Cards (NuPay)","⚡ Eventual","Lazer & Assinaturas",147.84,"✅ Pago","Gift Cards via NuPay PF"],["Novembro",46333,46333,"Gás (Alto Gás RJ — compra avulsa)","⚡ Eventual","Moradia",150,"✅ Pago","Compra pontual em 07/11 (Ilha da Gigóia não tem gás fixo)"],["Novembro",46333,46333,"Diarista / Limpeza - Maria Auxiliadora","📌 Fixa","Moradia",220,"✅ Pago","Diária quinzenal limpeza em 07/11"],["Novembro",46333,46333,"Travessia Barco (Caroline + Damião)","⚡ Eventual","Carro",12,"✅ Pago","6,00 (PF) + 6,00 (PJ)"],["Novembro",46333,46333,"Casa Nasi Materiais Elétricos","⚡ Eventual","Moradia",40.5,"✅ Pago","Materiais elétricos casa"],["Novembro",46333,46333,"Assaí Atacadista + Casa do Biscoito","⚡ Eventual","Alimentação",61.33,"✅ Pago","51,35 + 9,98"],["Novembro",46334,46334,"Travessia Barco (Damião + Julio Cesar)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46334,46334,"Rogério Severino (Consumo)","⚡ Eventual","Alimentação",31.79,"✅ Pago","Alimentação"],["Novembro",46335,46335,"Travessia Barco + Metrô RJ (2 passagens)","⚡ Eventual","Carro",27.8,"✅ Pago","6,00 + 6,00 + 7,90 + 7,90"],["Novembro",46335,46335,"Giraffas + Gigóia Frutti + Lanches","⚡ Eventual","Alimentação",79.07,"✅ Pago","41,90 + 20,17 + 14,00 + 3,00"],["Novembro",46335,46335,"Drogaria Venâncio","⚡ Eventual","Saúde",6.99,"✅ Pago","Farmácia"],["Novembro",46336,46336,"Aluguel Apartamento Recreio - Lucian Balin (1/2)","⚡ Eventual","Moradia",1450,"✅ Pago","Pagamento apto Recreio via PF (encerrado em novembro)"],["Novembro",46336,46336,"Aluguel Apartamento Recreio - Lucian Balin (2/2)","⚡ Eventual","Moradia",550,"✅ Pago","Complemento apto Recreio via PJ (encerrado em novembro)"],["Novembro",46336,46336,"Combustível (Mega Verão + Senna) + Barco","⚡ Eventual","Carro",112,"✅ Pago","50,00 + 50,00 + 6,00 + 6,00"],["Novembro",46336,46336,"Restaurante + CB Citta","⚡ Eventual","Alimentação",55.96,"✅ Pago","18,00 + 31,97 + 5,99"],["Novembro",46336,46336,"011.S. Barra - RJ","⚡ Eventual","Lazer & Assinaturas",379.85,"✅ Pago","Consumo 011 Barra em 10/11"],["Novembro",46336,46336,"Lavanderia E-Wash","⚡ Eventual","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46337,46337,"Travessia Barco + Metrô RJ + Jaé Transporte","⚡ Eventual","Carro",37.8,"✅ Pago","12,00 barco + 15,80 metrô + 10,00 Jaé"],["Novembro",46337,46337,"Mundo das Delícias + Gigóia Frutti","⚡ Eventual","Alimentação",26,"✅ Pago","13,00 + 13,00"],["Novembro",46337,46337,"MP *Miscelania","⚡ Eventual","Aquisições Pessoais",21.9,"✅ Pago","Compras avulsas"],["Novembro",46338,46338,"Ajuda Familiar (Tia via Douglas Paulo — 2/4)","📌 Fixa","Família",100,"✅ Pago","Ajuda mensal Tia via Douglas (12/11)"],["Novembro",46338,46338,"Travessia Barco (Kaio + Claudio)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46339,46339,"Combustível (Posto Mega Verão) + Barco/Transp.","⚡ Eventual","Carro",72,"✅ Pago","50,00 posto + 22,00 transporte"],["Novembro",46339,46339,"Árabe da Praia + Good Food + MiniMarketGig + WanneDa","⚡ Eventual","Alimentação",154.55,"✅ Pago","53,65 + 33,50 + 17,40 + 50,00"],["Novembro",46340,46340,"Árabe da Praia + NLC Rest. + Donuts + Gigóia Frutti","⚡ Eventual","Alimentação",300.51,"✅ Pago","119,73 + 89,60 + 60,00 + 31,18"],["Novembro",46340,46340,"Travessia / Transporte (Wellington + Gabriel + Carlos)","⚡ Eventual","Carro",22,"✅ Pago","6,00 + 6,00 + 10,00"],["Novembro",46340,46340,"Drogarias Carioca","⚡ Eventual","Saúde",17.97,"✅ Pago","5,99 + 11,98"],["Novembro",46341,46341,"Ajuda Familiar (Tia via Douglas Paulo — 3/4)","📌 Fixa","Família",70,"✅ Pago","Ajuda mensal Tia via Douglas (15/11)"],["Novembro",46341,46341,"Gigóia Frutti & Gigóia Bakery","⚡ Eventual","Alimentação",96.8,"✅ Pago","44,80 + 42,00 + 10,00"],["Novembro",46341,46341,"011.S. Barra - RJ","⚡ Eventual","Lazer & Assinaturas",200,"✅ Pago","Consumo 011 Barra em 15/11"],["Novembro",46341,46341,"Drogacap","⚡ Eventual","Saúde",18.98,"✅ Pago","Farmácia"],["Novembro",46341,46341,"Travessia Barco (Caio + Julio Cesar)","⚡ Eventual","Carro",8,"✅ Pago","2,00 + 6,00"],["Novembro",46341,46341,"Lavanderia E-Wash","⚡ Eventual","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46342,46342,"Gigóia Frutti + Simone Baptista","⚡ Eventual","Alimentação",38,"✅ Pago","18,00 + 20,00"],["Novembro",46342,46342,"RecargaPay *Nathalia Li","⚡ Eventual","Serviços",20.15,"✅ Pago","Recarga / serviço"],["Novembro",46342,46342,"Combustível (Auto Posto Senna) + Barco","⚡ Eventual","Carro",60,"✅ Pago","50,00 + 10,00"],["Novembro",46343,46343,"Assaí Atacadista + Gigóia Frutti","⚡ Eventual","Alimentação",106.49,"✅ Pago","90,99 + 15,50"],["Novembro",46343,46343,"Combustível (Posto Mega Verão) + Uber + Barco","⚡ Eventual","Carro",38.58,"✅ Pago","19,99 + 12,59 + 6,00"],["Novembro",46344,46344,"Ajuda Familiar (Tia via Douglas Paulo — 4/4)","📌 Fixa","Família",80,"✅ Pago","Ajuda mensal Tia via Douglas (18/11 — Total R$ 350)"],["Novembro",46344,46344,"Assaí + Gigóia Frutti + Citta Doce","⚡ Eventual","Alimentação",96.85,"✅ Pago","60,86 + 30,00 + 5,99"],["Novembro",46344,46344,"Travessia Barco (Julio + Tatiana + Anderson)","⚡ Eventual","Carro",15,"✅ Pago","6,00 (PF) + 3,00 + 6,00"],["Novembro",46345,46345,"Farmácia (RD Saúde / Raia Drogasil)","⚡ Eventual","Saúde",55.18,"✅ Pago","Medicamentos"],["Novembro",46345,46345,"Gigóia Frutti","⚡ Eventual","Alimentação",9.23,"✅ Pago","Hortifruti"],["Novembro",46345,46345,"Travessia Barco (Wellington + Julio Cesar)","⚡ Eventual","Carro",12,"✅ Pago","6,00 (PF) + 6,00 (PJ)"],["Novembro",46346,46346,"Assaí + Rogério Severino + Casa do Biscoito","⚡ Eventual","Alimentação",145.09,"✅ Pago","93,02 + 47,08 + 4,99"],["Novembro",46346,46346,"Travessia Barco (Wellington + Marcelo)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46347,46347,"Assaí + Casa do Biscoito + Gigóia Frutti + João Bastos","⚡ Eventual","Alimentação",90.51,"✅ Pago","51,62 + 15,99 + 13,00 + 9,90"],["Novembro",46347,46347,"Travessia Barco (Wellington + Thiago Venancio)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46348,46348,"Lavanderia E-Wash","⚡ Eventual","Moradia",22,"✅ Pago","Lavanderia"],["Novembro",46348,46348,"Drogacap","⚡ Eventual","Saúde",4.99,"✅ Pago","Farmácia"],["Novembro",46348,46348,"Travessia Barco (Kainã + Julio Cesar)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46349,46349,"Assaí + Gigóia Frutti + CB Citta","⚡ Eventual","Alimentação",66.44,"✅ Pago","45,45 + 15,00 + 5,99"],["Novembro",46349,46349,"Travessia Barco (Kaua + Romeu)","⚡ Eventual","Carro",12,"✅ Pago","6,00 + 6,00"],["Novembro",46350,46350,"Netflix","📌 Fixa","Lazer & Assinaturas",25.9,"✅ Pago","Assinatura mensal Netflix"],["Novembro",46350,46350,"Clube iFood","📌 Fixa","Alimentação",5.95,"✅ Pago","Assinatura mensal Clube iFood"],["Novembro",46350,46350,"Travessia Barco (Ícaro + Claudio)","⚡ Eventual","Carro",12,"✅ Pago","6,00 (PF) + 6,00 (PJ)"],["Novembro",46356,46356,"Assaí + Gigóia Frutti","⚡ Eventual","Alimentação",45.64,"✅ Pago","40,64 + 5,00"],["Novembro",46356,46356,"Travessia Barco (Guilherme + Laerte)","⚡ Eventual","Carro",4,"✅ Pago","2,00 + 2,00"],["Novembro",46341,"","Caução Moradia — Ilha da Gigóia (Parcela 1/3)","⚡ Eventual","Moradia",1000,"⏳ Conferir pgto","Caução de R$ 1.000 pago em Nov, Dez e Jan (não consta no extrato Nubank — confirmar conta/data)"],["Dezembro",46366,"","Aluguel Moradia — Ilha da Gigóia","📌 Fixa","Moradia",2500,"⏳ Pendente","Aluguel mensal Ilha da Gigóia (sem água e sem gás; luz inicia só em Jan/2027)"],["Dezembro",46366,"","Caução Moradia — Ilha da Gigóia (Parcela 2/3)","⚡ Eventual","Moradia",1000,"⏳ Pendente","2ª parcela do caução (Novembro, Dezembro e Janeiro)"],["Dezembro",46357,46357,"Assaí Atacadista","⚡ Eventual","Alimentação",97.42,"✅ Pago","Compras supermercado"],["Dezembro",46357,46357,"Citta Comércio de Doce","⚡ Eventual","Alimentação",4.99,"✅ Pago","Lanche"],["Dezembro",46357,46357,"Lavanderia E-Wash","⚡ Eventual","Moradia",22,"✅ Pago","Lavanderia"],["Dezembro",46357,46357,"Travessia Barco (Marcelo + José Francisco)","⚡ Eventual","Carro",5,"✅ Pago","2,50 + 2,50"],["Dezembro",46358,46358,"Gigóia Frutti","⚡ Eventual","Alimentação",37,"✅ Pago","Hortifruti"],["Dezembro",46358,46358,"Casa do Biscoito Downtown","⚡ Eventual","Alimentação",15.98,"✅ Pago","Alimentação"],["Dezembro",46358,46358,"Travessia Barco (Raniere Pereira)","⚡ Eventual","Carro",2.5,"✅ Pago","Pix via PJ"],["Dezembro",46359,46359,"Travessia Barco (Tatiana Bezerra)","⚡ Eventual","Carro",3.5,"✅ Pago","Pix via PJ"]],"📅 Resumo Mensal":[["📅  RESUMO MENSAL — FIXAS VS EVENTUAIS","Valor (R$)"],["",""],["📅  NOVEMBRO / 2026",""],["📌 EMPRESA — Despesas Fixas",1504.8],["⚡ EMPRESA — Despesas Eventuais",1919.5],["🏢 EMPRESA — TOTAL PJ",3424.3],["📌 PESSOAL — Despesas Fixas",601.85],["⚡ PESSOAL — Despesas Eventuais",6728.35],["👤 PESSOAL — TOTAL PF",7330.2],["🎯 CUSTO FIXO TOTAL (PJ + PF)",2106.65],["📥 TOTAL ENTRADAS",9932.09],["🔢 TOTAL GERAL SAÍDAS",10754.5],["",""],["📅  DEZEMBRO / 2026",""],["📌 EMPRESA — Despesas Fixas",0],["⚡ EMPRESA — Despesas Eventuais",133],["🏢 EMPRESA — TOTAL PJ",133],["📌 PESSOAL — Despesas Fixas",2500],["⚡ PESSOAL — Despesas Eventuais",1188.39],["👤 PESSOAL — TOTAL PF",3688.39],["🎯 CUSTO FIXO TOTAL (PJ + PF)",2500],["📥 TOTAL ENTRADAS",400],["🔢 TOTAL GERAL SAÍDAS",3821.39],["",""]],"Clientes":[["Mês","Cliente","Origem","Etapa","Produto","Valor (R$)","Recebido (R$)","Próximo Contato","Observação"],["Dezembro","Edson Faria Açai Gourmet","Instagram","fechado","Vídeos de vendas + tráfego",675,0,"2026-12-05","Já pagou metade anteriormente (R$ 675). Falta receber R$ 675 neste mês."],["Dezembro","Rodrigo Soares","Indicação","proposta","Treinamento / curso",1800,0,"","Aguardar definição (temperatura fria · perspectiva baixa)"],["Dezembro","Juliana Isaías & Ricardo","Indicação","proposta","Cobertura de evento",9000,0,"2026-12-08","Fazer check no WhatsApp (mensagem enviada em 01/12)"],["Dezembro","Patrícia (Nortia)","Cliente antigo","proposta","Treinamento / curso",4800,0,"2026-12-07","Confirmar treinamento na semana de 14/12 e enviar novo link Nubank (12x sem juros)"],["Dezembro","Anderson (My Time)","Cliente antigo","negociacao","Gravação / vídeos de vendas",1000,0,"2026-12-07","Aguardar retorno da mensagem enviada no WhatsApp em 01/12 (até seg, 07/12)"],["Dezembro","Maycon","Indicação","negociacao","Pacote de Reels",3900,0,"2026-12-10","Confirmar fechamento e pagamento de R$ 3.900 no cartão em 10/12"],["Dezembro","Bruna Porcaro","Campanha promocional","fechado","Ensaio / foto",400,400,"2026-12-01","Sessão agendada para 02/12/2026 às 15h"]],"📋 Instruções":[["","📋  COMO USAR ESTA PLANILHA"],["",""],["","🔵 ABAS DISPONÍVEIS:"],["","  📊 Dashboard  →  Visão geral anual de todos os custos. LEIA AQUI primeiro."],["","  🏢 Empresa  →  Lançamentos detalhados de cada despesa da empresa."],["","  👤 Pessoal  →  Lançamentos detalhados de cada despesa pessoal."],["","  📅 Resumo Mensal  →  Consulta rápida mês a mês com totais consolidados."],["",""],["","🔵 COMO PREENCHER:"],["","  Passo 1  →  Na aba 🏢 Empresa, edite os valores da coluna 'Valor (R$)' com os seus custos reais."],["","  Passo 2  →  Altere o 'Status' para ✅ Pago quando o pagamento for realizado."],["","  Passo 3  →  Preencha a coluna 'Dt. Pagamento' com a data efetiva do pagamento."],["","  Passo 4  →  Faça o mesmo na aba 👤 Pessoal para as despesas pessoais."],["","  Passo 5  →  O Dashboard é atualizado automaticamente pelos totais das abas."],["","  Passo 6  →  Adicione novas linhas copiando o formato das linhas existentes."],["",""],["","🔵 STATUS DISPONÍVEIS:"],["","  ✅ Pago  →  Conta paga — fundo verde"],["","  ⏳ Pendente  →  Conta a pagar — fundo amarelo"],["","  ❌ Atrasado  →  Conta em atraso — fundo vermelho (adicione manualmente)"],["",""],["","🔵 CORES NA PLANILHA:"],["","  Texto azul  →  Valor que você deve editar (hardcode)"],["","  Texto preto  →  Fórmula automática — não editar"],["","  Fundo amarelo  →  Total / resumo calculado automaticamente"],["",""],["","🔵 DICA:"],["","  Filtros  →  Use Ctrl+Shift+L para ativar filtros e filtrar por Mês, Categoria ou Status."],["","  Novo ano  →  Para 2026, basta duplicar as abas e ajustar as datas."]]};
+    let activeSheet = '👤 Pessoal';
     let selectedMonth = 'Novembro';
+    let selectedNatureza = 'Todas';
+
+    // Ajusta aba ativa visual inicial
+    document.addEventListener('DOMContentLoaded', () => {
+      switchMainTab('👤 Pessoal');
+    });
 
     function formatExcelDate(val) {
       if (typeof val === 'number' && val > 40000 && val < 55000) {
         const utc_days = Math.floor(val - 25569);
-        const utc_value = utc_days * 86400;
-        const date_info = new Date(utc_value * 1000);
+        const date_info = new Date(utc_days * 86400 * 1000);
         return date_info.toLocaleDateString('pt-BR', { timeZone: 'UTC' });
       }
       return val;
     }
 
-    function formatCell(val, colIdx) {
+    function formatCell(val) {
       if (val === null || val === undefined || val === '') return '';
-      
       if (typeof val === 'number' && val > 40000 && val < 55000) {
         return '<span style="color:#93c5fd;font-family:JetBrains Mono,monospace;">' + formatExcelDate(val) + '</span>';
       }
-
       if (typeof val === 'number') {
         const formatted = val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         return '<span class="num-val ' + (val < 0 ? 'currency-neg' : 'currency') + '">R$ ' + formatted + '</span>';
       }
-
       const s = String(val).trim();
-
+      if (s.includes('📌 Fixa') || s === 'Fixa') return '<span class="badge badge-fixa">' + s + '</span>';
+      if (s.includes('⚡ Eventual') || s === 'Eventual') return '<span class="badge badge-eventual">' + s + '</span>';
       if (s.includes('✅') || s === 'Pago') return '<span class="badge badge-pago">' + s + '</span>';
       if (s.includes('⏳') || s === 'Pendente') return '<span class="badge badge-pendente">' + s + '</span>';
       if (s.includes('🛑') || s.includes('❌') || s === 'Atrasado') return '<span class="badge badge-atrasado">' + s + '</span>';
       if (s === 'Entregue') return '<span class="badge badge-entregue">' + s + '</span>';
       if (s === 'Não Entregue') return '<span class="badge badge-nao-entregue">' + s + '</span>';
-
       return s;
     }
 
@@ -478,70 +304,111 @@
       renderContent();
     }
 
+    function switchNatureza(nat) {
+      selectedNatureza = nat;
+      document.querySelectorAll('.nat-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nat === nat);
+      });
+      document.getElementById('searchInput').value = '';
+      renderContent();
+    }
+
     function renderContent() {
       renderKPIs();
       renderTable();
     }
 
+    function fmtBRL(n) {
+      return 'R$ ' + n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     function renderKPIs() {
       const kpiContainer = document.getElementById('kpiCardsGrid');
-      kpiContainer.innerHTML = '';
-
       const rawEntradas = SHEETS_DATA['Entradas'] || [];
       const rawEmpresa = SHEETS_DATA['🏢 Empresa'] || [];
       const rawPessoal = SHEETS_DATA['👤 Pessoal'] || [];
 
-      function sumMonth(rows, headerIdx, valColIdx, monthColIdx) {
-        let total = 0;
-        let count = 0;
+      function sumRows(rows, headerIdx, valColIdx, natColIdx) {
+        let total = 0, fixa = 0, eventual = 0, count = 0;
         for (let i = headerIdx + 1; i < rows.length; i++) {
           const r = rows[i];
           if (!r || r.length === 0) continue;
-          const m = String(r[monthColIdx] || '').trim();
-          if (selectedMonth !== 'Todos') {
-            if (m.toLowerCase() !== selectedMonth.toLowerCase()) continue;
+          const m = String(r[0] || '').trim();
+          if (selectedMonth !== 'Todos' && m.toLowerCase() !== selectedMonth.toLowerCase()) continue;
+          const nat = natColIdx !== null ? String(r[natColIdx] || '') : '';
+          const isFixa = nat.includes('Fixa');
+          if (natColIdx !== null && selectedNatureza !== 'Todas') {
+            if (selectedNatureza === 'Fixa' && !isFixa) continue;
+            if (selectedNatureza === 'Eventual' && isFixa) continue;
           }
           const val = Number(r[valColIdx]) || 0;
           total += val;
+          if (isFixa) fixa += val; else eventual += val;
           if (val > 0) count++;
         }
-        return { total, count };
+        return { total, fixa, eventual, count };
       }
 
-      const kpiEntradas = sumMonth(rawEntradas, 3, 3, 0);
-      const kpiEmpresa = sumMonth(rawEmpresa, 3, 6, 0);
-      const kpiPessoal = sumMonth(rawPessoal, 3, 5, 0);
+      const ent = sumRows(rawEntradas, 3, 3, null);
+      const emp = sumRows(rawEmpresa, 3, 6, 4);
+      const pes = sumRows(rawPessoal, 3, 6, 4);
+      const monthLabel = selectedMonth === 'Todos' ? 'Nov + Dez' : selectedMonth;
 
-      const lucroPJ = kpiEntradas.total - kpiEmpresa.total;
-      const saldoFinal = lucroPJ - kpiPessoal.total;
+      if (selectedNatureza !== 'Todas') {
+        const tag = selectedNatureza === 'Fixa' ? '📌 Fixas' : '⚡ Eventuais';
+        kpiContainer.innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-title">🏢 ${tag} Empresa PJ (${monthLabel})</div>
+            <div class="kpi-value val-amber">${fmtBRL(emp.total)}</div>
+            <div class="kpi-sub">${emp.count} lançamentos PJ</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">👤 ${tag} Pessoais PF (${monthLabel})</div>
+            <div class="kpi-value val-red">${fmtBRL(pes.total)}</div>
+            <div class="kpi-sub">${pes.count} lançamentos PF</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">🎯 Total ${tag} (PJ + PF)</div>
+            <div class="kpi-value val-purple">${fmtBRL(emp.total + pes.total)}</div>
+            <div class="kpi-sub">${emp.count + pes.count} itens filtrados em ${monthLabel}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-title">📥 Entradas Totais (${monthLabel})</div>
+            <div class="kpi-value val-green">${fmtBRL(ent.total)}</div>
+            <div class="kpi-sub">Cobertura sobre ${tag.toLowerCase()}: ${fmtBRL(ent.total - emp.total - pes.total)}</div>
+          </div>
+        `;
+        return;
+      }
 
-      const monthLabel = selectedMonth === 'Todos' ? 'Todos os Meses' : selectedMonth;
+      const custoFixoTotal = emp.fixa + pes.fixa;
+      const saldoFinal = ent.total - emp.total - pes.total;
 
       kpiContainer.innerHTML = `
         <div class="kpi-card">
           <div class="kpi-title">📥 Entradas (${monthLabel})</div>
-          <div class="kpi-value val-green">R$ ${kpiEntradas.total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
-          <div class="kpi-sub">${kpiEntradas.count} lançamentos</div>
+          <div class="kpi-value val-green">${fmtBRL(ent.total)}</div>
+          <div class="kpi-sub">${ent.count} recebimentos</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-title">🏢 Despesas PJ (${monthLabel})</div>
-          <div class="kpi-value val-amber">R$ ${kpiEmpresa.total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
-          <div class="kpi-sub">${kpiEmpresa.count} contas da empresa</div>
+          <div class="kpi-value val-amber">${fmtBRL(emp.total)}</div>
+          <div class="kpi-sub">📌 Fixas: ${fmtBRL(emp.fixa)} · ⚡ Event.: ${fmtBRL(emp.eventual)}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">💼 Lucro Operacional PJ</div>
-          <div class="kpi-value ${lucroPJ >= 0 ? 'val-blue' : 'val-red'}">R$ ${lucroPJ.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
-          <div class="kpi-sub">Receitas - Custos PJ</div>
+          <div class="kpi-title">👤 Despesas PF (${monthLabel})</div>
+          <div class="kpi-value val-red">${fmtBRL(pes.total)}</div>
+          <div class="kpi-sub">📌 Fixas: ${fmtBRL(pes.fixa)} · ⚡ Event.: ${fmtBRL(pes.eventual)}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">👤 Despesas Pessoais PF</div>
-          <div class="kpi-value val-red">R$ ${kpiPessoal.total.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
-          <div class="kpi-sub">${kpiPessoal.count} despesas pessoais</div>
+          <div class="kpi-title">📌 Custo Fixo Total (PJ + PF)</div>
+          <div class="kpi-value val-purple">${fmtBRL(custoFixoTotal)}</div>
+          <div class="kpi-sub">Compromisso fixo mensal</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">💰 Saldo Líquido Final</div>
-          <div class="kpi-value ${saldoFinal >= 0 ? 'val-green' : 'val-red'}">R$ ${saldoFinal.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</div>
-          <div class="kpi-sub">Sobra Real (PJ - PF)</div>
+          <div class="kpi-title">💰 Saldo Líquido (${monthLabel})</div>
+          <div class="kpi-value ${saldoFinal >= 0 ? 'val-green' : 'val-red'}">${fmtBRL(saldoFinal)}</div>
+          <div class="kpi-sub">Entradas − (PJ + PF)</div>
         </div>
       `;
     }
@@ -553,17 +420,18 @@
 
       let headerRow = null;
       let headerRowIdx = -1;
-
       for (let i = 0; i < Math.min(6, rows.length); i++) {
         const r = rows[i];
         if (!r) continue;
         const first = String(r[0] || '').trim();
-        if (first === 'Mês' || first === 'Categoria' || first === 'Mês de Entrada' || first === 'Cliente') {
+        if (first === 'Mês' || first === 'Categoria' || first.includes('RESUMO MENSAL')) {
           headerRow = r;
           headerRowIdx = i;
           break;
         }
       }
+
+      const natColIdx = headerRow ? headerRow.findIndex(h => String(h || '').trim() === 'Natureza') : -1;
 
       if (headerRowIdx !== -1) {
         const trHdr = document.createElement('tr');
@@ -581,7 +449,6 @@
       }
 
       let displayedCount = 0;
-
       const isSpecialSheet = activeSheet.includes('Dashboard') || activeSheet.includes('Resumo');
 
       rows.forEach((row, rowIdx) => {
@@ -590,18 +457,19 @@
         if (row.every(c => c === null || c === undefined || c === '')) return;
 
         const firstCol = String(row[0] || '').trim();
-        const isSummary = firstCol.startsWith('📊') || firstCol.startsWith('📌') || firstCol.startsWith('🔢') || firstCol.toLowerCase().includes('total');
+        const isSummary = firstCol.startsWith('📊') || firstCol.startsWith('📌 TOTAL') || firstCol.startsWith('🏢 TOTAL') || firstCol.startsWith('👤 TOTAL') || firstCol.startsWith('🎯') || firstCol.startsWith('🔢') || firstCol.startsWith('💰');
 
-        // Filtro estrito de mês para abas de lançamentos (Entradas, Empresa, Pessoal, Clientes)
         if (!isSpecialSheet && selectedMonth !== 'Todos') {
-          const rowMonth = firstCol.toLowerCase();
-          if (rowMonth !== selectedMonth.toLowerCase()) {
-            return; // Se o mês da linha for diferente do mês selecionado, NÃO EXIBIR!
-          }
+          if (firstCol.toLowerCase() !== selectedMonth.toLowerCase()) return;
+        }
+
+        if (!isSpecialSheet && natColIdx !== -1 && selectedNatureza !== 'Todas') {
+          const natVal = String(row[natColIdx] || '');
+          if (selectedNatureza === 'Fixa' && !natVal.includes('Fixa')) return;
+          if (selectedNatureza === 'Eventual' && natVal.includes('Fixa')) return;
         }
 
         displayedCount++;
-
         const tr = document.createElement('tr');
         tr.className = isSummary ? 'total-row' : 'data-row';
 
@@ -610,12 +478,11 @@
         tdIdx.innerText = displayedCount;
         tr.appendChild(tdIdx);
 
-        row.forEach((cellVal, colIdx) => {
+        row.forEach(cellVal => {
           const td = document.createElement('td');
-          td.innerHTML = formatCell(cellVal, colIdx);
+          td.innerHTML = formatCell(cellVal);
           tr.appendChild(td);
         });
-
         tbody.appendChild(tr);
       });
 
@@ -626,22 +493,20 @@
         tdEmpty.innerHTML = `
           <div class="empty-state">
             <div class="empty-state-icon">📂</div>
-            <div class="empty-state-text">Nenhum lançamento cadastrado para o mês de <strong>${selectedMonth}</strong> nesta aba.</div>
+            <div class="empty-state-text">Nenhum lançamento encontrado para <strong>${selectedMonth}</strong> com filtro <strong>${selectedNatureza}</strong>.</div>
           </div>
         `;
         trEmpty.appendChild(tdEmpty);
         tbody.appendChild(trEmpty);
       }
 
-      document.getElementById('footerStatus').innerHTML = `Aba: <strong>${activeSheet}</strong> | Mês: <strong>${selectedMonth}</strong> | Lançamentos exibidos: <strong>${displayedCount}</strong>`;
+      document.getElementById('footerStatus').innerHTML = `Aba: <strong>${activeSheet}</strong> | Mês: <strong>${selectedMonth}</strong> | Natureza: <strong>${selectedNatureza}</strong> | Lançamentos: <strong>${displayedCount}</strong>`;
     }
 
     function filterTable() {
       const query = document.getElementById('searchInput').value.toLowerCase();
-      const rows = document.querySelectorAll('#sheetBody tr.data-row');
-      rows.forEach(tr => {
-        const text = tr.innerText.toLowerCase();
-        tr.style.display = text.includes(query) ? '' : 'none';
+      document.querySelectorAll('#sheetBody tr.data-row').forEach(tr => {
+        tr.style.display = tr.innerText.toLowerCase().includes(query) ? '' : 'none';
       });
     }
 
