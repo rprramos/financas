@@ -280,12 +280,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-11",
             "data": "2026-11-11",
-            "descricao": "Equipe / Produção - Marcelo Moraes dos Santos",
+            "descricao": "⚠️ Marcelo Moraes dos Santos (VERIFICAR — Não lembrado)",
             "natureza": "⚡ Eventual",
-            "categoria": "Equipe / Terceiros",
+            "categoria": "⚠️ A Identificar",
             "valor": 240,
-            "status": "✅ Pago",
-            "observacao": "Freelancer / Produção em 11/11"
+            "status": "⚠️ Verificar",
+            "observacao": "Pix enviado em 11/11 (Itaú) — Destacado em amarelo para lembrar o que foi"
         },
         {
             "mes": "Novembro",
@@ -302,34 +302,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-12",
             "data": "2026-11-12",
-            "descricao": "Equipe / Apoio - Tatiana Gonçalves da Silva Sales",
+            "descricao": "Fornecedora — Tatiana Gonçalves (Funko)",
             "natureza": "⚡ Eventual",
-            "categoria": "Equipe / Apoio",
+            "categoria": "Fornecedores / Produto",
             "valor": 100,
             "status": "✅ Pago",
-            "observacao": "Apoio Produção (Tatiana Gonçalves)"
-        },
-        {
-            "mes": "Novembro",
-            "vencimento": "2026-11-12",
-            "data": "2026-11-12",
-            "descricao": "Equipe / Apoio - José Paulo da Silva Cruz",
-            "natureza": "⚡ Eventual",
-            "categoria": "Equipe / Terceiros",
-            "valor": 100,
-            "status": "✅ Pago",
-            "observacao": "Serviço / Apoio em 12/11"
+            "observacao": "Fornecedora produto Funko em 12/11"
         },
         {
             "mes": "Novembro",
             "vencimento": "2026-11-13",
             "data": "2026-11-13",
-            "descricao": "Equipe / Produção - Amanda Abou Dehn",
+            "descricao": "Reembolso Cliente — Amanda Abou Dehn (Serviço Cancelado)",
             "natureza": "⚡ Eventual",
-            "categoria": "Equipe / Terceiros",
+            "categoria": "Reembolso / Devolução",
             "valor": 500,
             "status": "✅ Pago",
-            "observacao": "Freelancer / Cobertura em 13/11"
+            "observacao": "Devolução de valor de serviço cancelado que já havia sido pago"
         },
         {
             "mes": "Novembro",
@@ -346,12 +335,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-14",
             "data": "2026-11-14",
-            "descricao": "Equipe / Produção - Maria Eduarda Soares Araújo",
+            "descricao": "Freelancer PJ (Arena do Direito) — Maria Eduarda Soares Araújo",
             "natureza": "⚡ Eventual",
-            "categoria": "Equipe / Terceiros",
+            "categoria": "Equipe / Freelancers",
             "valor": 500,
             "status": "✅ Pago",
-            "observacao": "Freelancer / Cobertura em 14/11"
+            "observacao": "Prestadora freela PJ — projeto Arena do Direito em 14/11"
         },
         {
             "mes": "Novembro",
@@ -634,12 +623,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-06",
             "data": "2026-11-06",
-            "descricao": "Adalberto Luiz Fiel da Silva (Pix)",
+            "descricao": "Estacionamento — Adalberto Luiz Fiel da Silva",
             "natureza": "⚡ Eventual",
-            "categoria": "Serviços",
+            "categoria": "Carro",
             "valor": 130,
             "status": "✅ Pago",
-            "observacao": "Pix enviado em 06/11 (Caixa)"
+            "observacao": "Estacionamento PF pago via Pix em 06/11 (Caixa)"
         },
         {
             "mes": "Novembro",
@@ -871,6 +860,17 @@ const INITIAL_DATA = {
             "valor": 100,
             "status": "✅ Pago",
             "observacao": "Ajuda mensal Tia via Douglas (12/11)"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-12",
+            "data": "2026-11-12",
+            "descricao": "Mudança Residencial — José Paulo da Silva Cruz",
+            "natureza": "⚡ Eventual",
+            "categoria": "Moradia",
+            "valor": 100,
+            "status": "✅ Pago",
+            "observacao": "Prestação de serviço PF para a mudança residencial (12/11)"
         },
         {
             "mes": "Novembro",
