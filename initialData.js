@@ -256,6 +256,17 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Novembro",
+            "vencimento": "2026-11-07",
+            "data": "2026-11-07",
+            "descricao": "Adobe Creative Cloud",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 99,
+            "status": "✅ Pago",
+            "observacao": "Assinatura mensal Adobe PJ (paga via repasse R$ 255 de 07/11)"
+        },
+        {
+            "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
             "descricao": "Estacionamento (Multiplan Estacionamento)",
@@ -374,6 +385,17 @@ const INITIAL_DATA = {
             "valor": 32.9,
             "status": "✅ Pago",
             "observacao": "Tarifa mensal débito em conta PJ"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-07",
+            "data": "2026-12-07",
+            "descricao": "Adobe Creative Cloud",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 99,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa da PJ"
         },
         {
             "mes": "Dezembro",
@@ -700,6 +722,28 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-08",
             "data": "2026-11-08",
+            "descricao": "Pedágio (InterTag — Banco Inter)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Carro",
+            "valor": 10,
+            "status": "✅ Pago",
+            "observacao": "Recarga / uso InterTag em 08/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-08",
+            "data": "2026-11-08",
+            "descricao": "⚠️ Transferência CloudWalk / InfinitePay (VERIFICAR)",
+            "natureza": "⚡ Eventual",
+            "categoria": "⚠️ A Identificar",
+            "valor": 27,
+            "status": "⚠️ Verificar",
+            "observacao": "Pix de R$ 27 enviado p/ CloudWalk em 08/11 — verificar uso"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-08",
+            "data": "2026-11-08",
             "descricao": "⚠️ RogerioSeverinoDo (VERIFICAR — Não lembrado)",
             "natureza": "⚡ Eventual",
             "categoria": "⚠️ A Identificar",
@@ -783,6 +827,17 @@ const INITIAL_DATA = {
             "valor": 100,
             "status": "✅ Pago",
             "observacao": "50,00 + 50,00"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-10",
+            "data": "2026-11-10",
+            "descricao": "Pedágio (InterTag — Banco Inter)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Carro",
+            "valor": 10,
+            "status": "✅ Pago",
+            "observacao": "Recarga / uso InterTag em 10/11"
         },
         {
             "mes": "Novembro",
@@ -893,6 +948,28 @@ const INITIAL_DATA = {
             "valor": 100,
             "status": "✅ Pago",
             "observacao": "Prestação de serviço PF para a mudança residencial (12/11)"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-12",
+            "data": "2026-11-12",
+            "descricao": "Pedágio (InterTag — Banco Inter)",
+            "natureza": "⚡ Eventual",
+            "categoria": "Carro",
+            "valor": 10,
+            "status": "✅ Pago",
+            "observacao": "Recarga / uso InterTag em 12/11"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-12",
+            "data": "2026-11-12",
+            "descricao": "⚠️ Saída Banco Inter PF (VERIFICAR — Não lembrado)",
+            "natureza": "⚡ Eventual",
+            "categoria": "⚠️ A Identificar",
+            "valor": 100,
+            "status": "⚠️ Verificar",
+            "observacao": "Transferido para Banco Inter em 12/11 — destacado em amarelo"
         },
         {
             "mes": "Novembro",
@@ -1355,6 +1432,17 @@ const INITIAL_DATA = {
             "valor": 12,
             "status": "✅ Pago",
             "observacao": "6,00 (PF) + 6,00 (PJ)"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-27",
+            "data": "2026-11-27",
+            "descricao": "⚠️ Saída Banco Inter PF (VERIFICAR — Não lembrado)",
+            "natureza": "⚡ Eventual",
+            "categoria": "⚠️ A Identificar",
+            "valor": 2.29,
+            "status": "⚠️ Verificar",
+            "observacao": "Transferido para Banco Inter em 27/11 — destacado em amarelo"
         },
         {
             "mes": "Novembro",
