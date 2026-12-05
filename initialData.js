@@ -302,12 +302,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-11",
             "data": "2026-11-11",
-            "descricao": "⚠️ Amazon Digital (CANCELAR)",
+            "descricao": "Amazon Digital (Cancelado em 05/12)",
             "natureza": "⚡ Eventual",
             "categoria": "Serviços Digitais",
             "valor": 24.9,
-            "status": "⚠️ Cancelar",
-            "observacao": "Assinatura Amazon — marcada para cancelar"
+            "status": "✅ Pago (Cancelado)",
+            "observacao": "Assinatura cancelada em 05/12/2026 — não recorre em dezembro"
         },
         {
             "mes": "Novembro",
@@ -1481,23 +1481,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-24",
             "data": "2026-11-24",
-            "descricao": "Netflix",
-            "natureza": "📌 Fixa",
+            "descricao": "Netflix (Cancelado em 05/12)",
+            "natureza": "⚡ Eventual",
             "categoria": "Lazer & Assinaturas",
             "valor": 25.9,
-            "status": "✅ Pago",
-            "observacao": "Assinatura mensal fixa Netflix"
+            "status": "✅ Pago (Cancelado)",
+            "observacao": "Assinatura cancelada em 05/12/2026 — não recorre em dezembro"
         },
         {
             "mes": "Novembro",
             "vencimento": "2026-11-24",
             "data": "2026-11-24",
-            "descricao": "⚠️ Clube iFood (CANCELAR)",
+            "descricao": "Clube iFood (Cancelado em 05/12)",
             "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
             "valor": 5.95,
-            "status": "⚠️ Cancelar",
-            "observacao": "Assinatura Clube iFood — marcada para cancelar"
+            "status": "✅ Pago (Cancelado)",
+            "observacao": "Assinatura cancelada em 05/12/2026 — não recorre em dezembro"
         },
         {
             "mes": "Novembro",
@@ -1652,17 +1652,6 @@ const INITIAL_DATA = {
             "valor": 350,
             "status": "⏳ Pendente",
             "observacao": "Ajuda mensal fixa para Tina / Tia via Douglas"
-        },
-        {
-            "mes": "Dezembro",
-            "vencimento": "2026-12-24",
-            "data": "2026-12-24",
-            "descricao": "Netflix",
-            "natureza": "📌 Fixa",
-            "categoria": "Lazer & Assinaturas",
-            "valor": 25.9,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal fixa Netflix"
         },
         {
             "mes": "Dezembro",
