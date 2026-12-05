@@ -395,7 +395,73 @@ const INITIAL_DATA = {
             "categoria": "Marketing / Ads",
             "valor": 103,
             "status": "✅ Pago",
-            "observacao": "Anúncios Meta Ads via Pix EBANX"
+            "observacao": "Anúncios Meta / Facebook Ads via Pix EBANX"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-02",
+            "data": "2026-12-02",
+            "descricao": "Google One",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 96.22,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa PJ (vencimento dia 02)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-13",
+            "data": "2026-12-13",
+            "descricao": "Contador / Honorários - Isabel Almeida",
+            "natureza": "📌 Fixa",
+            "categoria": "Contabilidade",
+            "valor": 400,
+            "status": "⏳ Pendente",
+            "observacao": "Honorários Contábeis mensais fixos PJ"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-15",
+            "data": "2026-12-15",
+            "descricao": "Aluguel do Estúdio (Julio Cesar Paz)",
+            "natureza": "📌 Fixa",
+            "categoria": "Estrutura",
+            "valor": 1000,
+            "status": "⏳ Pendente",
+            "observacao": "Locação mensal fixa Estúdio PJ (a princípio R$ 1.000)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-22",
+            "data": "2026-12-22",
+            "descricao": "Adobe Creative Cloud",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 99,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa PJ (vencimento dia 22)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-27",
+            "data": "2026-12-27",
+            "descricao": "CapCut",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 32.9,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa PJ (vencimento dia 27)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-28",
+            "data": "2026-12-28",
+            "descricao": "Canva",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 35,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa PJ (vencimento dia 28)"
         }
     ],
     "pessoal": [
@@ -1468,17 +1534,6 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Dezembro",
-            "vencimento": "2026-12-02",
-            "data": "2026-12-02",
-            "descricao": "Google One",
-            "natureza": "📌 Fixa",
-            "categoria": "Serviços",
-            "valor": 96.22,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal fixa PF (vencimento dia 02)"
-        },
-        {
-            "mes": "Dezembro",
             "vencimento": "2026-12-10",
             "data": "2026-12-10",
             "descricao": "Gás",
@@ -1519,18 +1574,7 @@ const INITIAL_DATA = {
             "categoria": "Lazer & Assinaturas",
             "valor": 26.9,
             "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal YouTube (vencimento dia 14)"
-        },
-        {
-            "mes": "Dezembro",
-            "vencimento": "2026-12-22",
-            "data": "2026-12-22",
-            "descricao": "Adobe Creative Cloud",
-            "natureza": "📌 Fixa",
-            "categoria": "Serviços",
-            "valor": 99,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal Adobe (vencimento dia 22 — cadastrada na PF)"
+            "observacao": "Assinatura mensal YouTube — Lazer & Assinaturas PF (vencimento dia 14)"
         },
         {
             "mes": "Dezembro",
@@ -1553,28 +1597,6 @@ const INITIAL_DATA = {
             "valor": 1000,
             "status": "⏳ Pendente",
             "observacao": "2ª parcela do caução (Nov/Dez/Jan) — vence dia 25 junto com o aluguel (Total R$ 3.500)"
-        },
-        {
-            "mes": "Dezembro",
-            "vencimento": "2026-12-27",
-            "data": "2026-12-27",
-            "descricao": "CapCut",
-            "natureza": "📌 Fixa",
-            "categoria": "Serviços",
-            "valor": 32.9,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal CapCut (vencimento dia 27)"
-        },
-        {
-            "mes": "Dezembro",
-            "vencimento": "2026-12-28",
-            "data": "2026-12-28",
-            "descricao": "Canva",
-            "natureza": "📌 Fixa",
-            "categoria": "Serviços",
-            "valor": 35,
-            "status": "⏳ Pendente",
-            "observacao": "Assinatura mensal Canva (vencimento dia 28)"
         },
         {
             "mes": "Dezembro",
