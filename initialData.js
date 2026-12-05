@@ -256,6 +256,17 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Novembro",
+            "vencimento": "2026-11-02",
+            "data": "2026-11-02",
+            "descricao": "Google One",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 96.22,
+            "status": "⏳ Conferir pgto",
+            "observacao": "Assinatura mensal fixa PJ (conferir se já foi paga fora do Nubank)"
+        },
+        {
+            "mes": "Novembro",
             "vencimento": "2026-11-07",
             "data": "2026-11-07",
             "descricao": "Adobe Creative Cloud",
@@ -291,12 +302,12 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-11",
             "data": "2026-11-11",
-            "descricao": "Amazon Digital",
-            "natureza": "📌 Fixa",
+            "descricao": "⚠️ Amazon Digital (CANCELAR)",
+            "natureza": "⚡ Eventual",
             "categoria": "Serviços Digitais",
             "valor": 24.9,
-            "status": "✅ Pago",
-            "observacao": "Assinatura Amazon.com.br Digital"
+            "status": "⚠️ Cancelar",
+            "observacao": "Assinatura Amazon — marcada para cancelar"
         },
         {
             "mes": "Novembro",
@@ -379,12 +390,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-20",
             "data": "2026-11-20",
-            "descricao": "Tarifas Bancárias (Débito em Conta PJ)",
-            "natureza": "📌 Fixa",
-            "categoria": "Taxas Bancárias",
+            "descricao": "⚠️ Débito em Conta PJ (VERIFICAR o que é)",
+            "natureza": "⚡ Eventual",
+            "categoria": "⚠️ A Identificar",
             "valor": 32.9,
-            "status": "✅ Pago",
-            "observacao": "Tarifa mensal débito em conta PJ"
+            "status": "⚠️ Verificar",
+            "observacao": "Débito em conta em 20/11 — não é tarifa fixa, verificar origem"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-27",
+            "data": "2026-11-27",
+            "descricao": "CapCut",
+            "natureza": "📌 Fixa",
+            "categoria": "Softwares",
+            "valor": 32.9,
+            "status": "⏳ Conferir pgto",
+            "observacao": "Assinatura mensal fixa PJ (conferir se já foi paga fora do Nubank)"
         },
         {
             "mes": "Dezembro",
@@ -854,23 +876,23 @@ const INITIAL_DATA = {
             "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
-            "descricao": "Aluguel Apartamento Recreio - Lucian Balin (1/2)",
+            "descricao": "Aluguel Proporcional Recreio - Lucian Balin (1/2)",
             "natureza": "⚡ Eventual",
             "categoria": "Moradia",
             "valor": 1450,
             "status": "✅ Pago",
-            "observacao": "Pagamento apto Recreio via PF (encerrado em novembro)"
+            "observacao": "Proporcional dias extras apto Recreio via PF (10/11)"
         },
         {
             "mes": "Novembro",
             "vencimento": "2026-11-10",
             "data": "2026-11-10",
-            "descricao": "Aluguel Apartamento Recreio - Lucian Balin (2/2)",
+            "descricao": "Aluguel Proporcional Recreio - Lucian Balin (2/2)",
             "natureza": "⚡ Eventual",
             "categoria": "Moradia",
             "valor": 550,
             "status": "✅ Pago",
-            "observacao": "Complemento apto Recreio via PJ (encerrado em novembro)"
+            "observacao": "Proporcional dias extras apto Recreio via PJ (10/11 — conferir valor exato)"
         },
         {
             "mes": "Novembro",
@@ -1464,18 +1486,18 @@ const INITIAL_DATA = {
             "categoria": "Lazer & Assinaturas",
             "valor": 25.9,
             "status": "✅ Pago",
-            "observacao": "Assinatura mensal Netflix"
+            "observacao": "Assinatura mensal fixa Netflix"
         },
         {
             "mes": "Novembro",
             "vencimento": "2026-11-24",
             "data": "2026-11-24",
-            "descricao": "Clube iFood",
-            "natureza": "📌 Fixa",
+            "descricao": "⚠️ Clube iFood (CANCELAR)",
+            "natureza": "⚡ Eventual",
             "categoria": "Alimentação",
             "valor": 5.95,
-            "status": "✅ Pago",
-            "observacao": "Assinatura mensal Clube iFood"
+            "status": "⚠️ Cancelar",
+            "observacao": "Assinatura Clube iFood — marcada para cancelar"
         },
         {
             "mes": "Novembro",
@@ -1523,14 +1545,58 @@ const INITIAL_DATA = {
         },
         {
             "mes": "Novembro",
-            "vencimento": "2026-11-15",
-            "data": "2026-11-15",
+            "vencimento": "2026-11-10",
+            "data": "2026-11-10",
+            "descricao": "Vivo (Telefonia & Internet)",
+            "natureza": "📌 Fixa",
+            "categoria": "Serviços",
+            "valor": 276,
+            "status": "⏳ Conferir pgto",
+            "observacao": "Fixa PF — conferir pagamento fora do Nubank"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-14",
+            "data": "2026-11-14",
+            "descricao": "YouTube Premium",
+            "natureza": "📌 Fixa",
+            "categoria": "Lazer & Assinaturas",
+            "valor": 26.9,
+            "status": "⏳ Conferir pgto",
+            "observacao": "Fixa PF — conferir pagamento fora do Nubank"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-25",
+            "data": "2026-11-25",
+            "descricao": "Aluguel Moradia — Ilha da Gigóia",
+            "natureza": "📌 Fixa",
+            "categoria": "Moradia",
+            "valor": 2500,
+            "status": "⏳ Conferir pgto",
+            "observacao": "Aluguel mensal fixo Ilha da Gigóia (conferir conta/data de pagamento em novembro)"
+        },
+        {
+            "mes": "Novembro",
+            "vencimento": "2026-11-25",
+            "data": "2026-11-25",
             "descricao": "Caução Moradia — Ilha da Gigóia (Parcela 1/3)",
             "natureza": "⚡ Eventual",
             "categoria": "Moradia",
             "valor": 1000,
             "status": "⏳ Conferir pgto",
-            "observacao": "Caução de R$ 1.000 pago em Nov, Dez e Jan (não consta no extrato Nubank — confirmar conta/data)"
+            "observacao": "1ª parcela do caução (Nov/Dez/Jan) — soma R$ 3.500 com o aluguel"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-07",
+            "data": "2026-12-07",
+            "descricao": "Diarista / Limpeza - Maria Auxiliadora",
+            "natureza": "📌 Fixa",
+            "categoria": "Moradia",
+            "valor": 220,
+            "status": "⏳ Pendente",
+            "observacao": "Diária limpeza mensal/quinzenal PF"
         },
         {
             "mes": "Dezembro",
@@ -1575,6 +1641,28 @@ const INITIAL_DATA = {
             "valor": 26.9,
             "status": "⏳ Pendente",
             "observacao": "Assinatura mensal YouTube — Lazer & Assinaturas PF (vencimento dia 14)"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-15",
+            "data": "2026-12-15",
+            "descricao": "Ajuda Familiar (Tina / Tia via Douglas Paulo)",
+            "natureza": "📌 Fixa",
+            "categoria": "Família",
+            "valor": 350,
+            "status": "⏳ Pendente",
+            "observacao": "Ajuda mensal fixa para Tina / Tia via Douglas"
+        },
+        {
+            "mes": "Dezembro",
+            "vencimento": "2026-12-24",
+            "data": "2026-12-24",
+            "descricao": "Netflix",
+            "natureza": "📌 Fixa",
+            "categoria": "Lazer & Assinaturas",
+            "valor": 25.9,
+            "status": "⏳ Pendente",
+            "observacao": "Assinatura mensal fixa Netflix"
         },
         {
             "mes": "Dezembro",
