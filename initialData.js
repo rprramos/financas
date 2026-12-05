@@ -1550,9 +1550,9 @@ const INITIAL_DATA = {
             "descricao": "Luz",
             "natureza": "📌 Fixa",
             "categoria": "Moradia",
-            "valor": 76,
-            "status": "⏳ Pendente",
-            "observacao": "Conta de energia elétrica (vencimento dia 10)"
+            "valor": 0,
+            "status": "Não se aplica",
+            "observacao": "Sem luz em dezembro — inicia em janeiro/2027 no valor de R$ 186,00"
         },
         {
             "mes": "Dezembro",
