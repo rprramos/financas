@@ -194,7 +194,7 @@ table.fc tr.wk.late td{color:var(--accent)}
       <button class="btn ghost" id="importar" type="button" title="Restaurar de um backup JSON">⬆ Importar</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <button class="btn" id="novaEntrega" type="button">+ Entrega</button>
-      <button class="btn campanha-btn" data-new="campanha" type="button">+ Campanha</button>
+      <button class="btn campanha-btn" data-new="campanha" type="button">+ Prospecção</button>
       <button class="btn primary" id="novoLead" type="button">+ Lead</button>
     </div>
   </header>
@@ -231,7 +231,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 <script src="dados_prospeccao.js?v=20261202b"></script>
 <script>
 const STAGES=[
-  {id:'campanha',label:'Campanha',p:15},
+  {id:'campanha',label:'Prospecção',p:15},
   {id:'novo',label:'Novo lead',p:10},
   {id:'contato',label:'Contato feito',p:20},
   {id:'reuniao',label:'Reunião marcada',p:40},
@@ -247,7 +247,7 @@ const STATUS=[
   {id:'ajustes',label:'Ajustes',c:'amber'},
   {id:'entregue',label:'Entregue',c:'green'}];
 const PRODUTOS=['Gravação / vídeos de vendas','Vídeos de vendas + tráfego','Treinamento / curso','Gravação de curso','Mentoria','Cobertura de evento','Pacote de Reels','Ensaio / foto','Roteiros','Outro'];
-const SEGMENTOS=['Estética facial e dermatológica','Estética corporal','Arquitetura','Odontologia','Nutrição','Advocacia','Corretor de imóvel de luxo','Educação / professor','Beleza / varejo','Eventos','Relojoaria','Outro'];
+const SEGMENTOS=['Fotografia','Estética facial e dermatológica','Estética corporal','Arquitetura','Odontologia','Nutrição','Advocacia','Corretor de imóvel de luxo','Educação / professor','Beleza / varejo','Eventos','Relojoaria','Outro'];
 const ORIGENS=['Campanha promocional','Prospecção ativa (Google)','Indicação','Instagram','WhatsApp','Evento','Cliente antigo','Outro'];
 
 const ENTREGA_FIELDS=[
@@ -267,7 +267,7 @@ const LEAD_FIELDS=[
   {row:[{k:'empresa',l:'Empresa / perfil',t:'text'},{k:'segmento',l:'Segmento',t:'select',o:SEGMENTOS}]},
   {row:[{k:'contato',l:'WhatsApp / e-mail',t:'text'},{k:'origem',l:'Origem',t:'select',o:ORIGENS}]},
   {row:[{k:'produto',l:'Produto de interesse',t:'select',o:PRODUTOS},{k:'etapa',l:'Etapa do funil',t:'select',o:STAGES.map(s=>[s.id,s.label])}]},
-  {k:'campanha',l:'Campanha promocional (fundo preto com letras brancas)',t:'checkbox'},
+  {k:'campanha',l:'Prospecção ativa (fundo preto com letras brancas)',t:'checkbox'},
   {row:[{k:'valor',l:'Valor em aberto (R$)',t:'number'},{k:'valorFechado',l:'Já fechado (R$)',t:'number'}]},
   {row:[{k:'valorRecebido',l:'Já recebido (R$)',t:'number'},{k:'previsaoFechamento',l:'Previsão de fechamento',t:'date'}]},
   {k:'recorrente',l:'Valor mensal recorrente (o valor acima é por mês)',t:'checkbox'},
@@ -377,7 +377,7 @@ function renderPrevisao(){
   if(!open.length&&!fech)return html+emptyBox('Sem valores neste mês','Coloque o valor e a previsão de fechamento em cada lead para ver aqui quanto deve entrar em cada semana.');
   const thisWk=weekStart(TODAY);const groups={};const sem=[];
   open.forEach(l=>{if(!l.previsaoFechamento)return sem.push(l);const w=weekStart(l.previsaoFechamento);(groups[w]=groups[w]||[]).push(l)});
-  const row=l=>{const v=Number(l.valor)||0,p=stage(l.etapa).p;return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Campanha</span>':''}<div class="muted" style="font-size:12px">${esc(l.produto||'')}${l.valorFechado?' · já fechado '+brl(l.valorFechado):''}</div></td><td>${esc(stage(l.etapa).label)}</td><td>${l.previsaoFechamento?esc(fmtD(l.previsaoFechamento)):'—'}</td><td class="n">${brl(v)}</td><td class="n">${p}%</td><td class="n">${brl(v*p/100)}</td></tr>`};
+  const row=l=>{const v=Number(l.valor)||0,p=stage(l.etapa).p;return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Prospecção</span>':''}<div class="muted" style="font-size:12px">${esc(l.produto||'')}${l.valorFechado?' · já fechado '+brl(l.valorFechado):''}</div></td><td>${esc(stage(l.etapa).label)}</td><td>${l.previsaoFechamento?esc(fmtD(l.previsaoFechamento)):'—'}</td><td class="n">${brl(v)}</td><td class="n">${p}%</td><td class="n">${brl(v*p/100)}</td></tr>`};
   const head='<tr><th>Lead</th><th>Etapa</th><th>Previsão</th><th class="n">Em aberto</th><th class="n">Chance</th><th class="n">Ponderado</th></tr>';
   const wkRow=(label,list,late)=>{const t=list.reduce((a,l)=>a+(Number(l.valor)||0),0),tp=list.reduce((a,l)=>a+(Number(l.valor)||0)*stage(l.etapa).p/100,0);return `<tr class="wk ${late?'late':''}"><td colspan="3">${label}</td><td class="n">${brl(t)}</td><td></td><td class="n">${brl(tp)}</td></tr>`+list.sort((a,b)=>a.previsaoFechamento.localeCompare(b.previsaoFechamento)).map(row).join('')};
   let body='';
@@ -388,7 +388,7 @@ function renderPrevisao(){
   if(sem.length)body+=`<tr class="wk"><td colspan="3">Sem previsão de fechamento</td><td class="n">${brl(sem.reduce((a,l)=>a+(Number(l.valor)||0),0))}</td><td></td><td class="n">—</td></tr>`+sem.map(row).join('');
   html+=`<div class="group" style="margin-top:16px"><span class="label">Entrada prevista por semana</span><div class="tablewrap"><table class="fc"><thead>${head}</thead><tbody>${body||'<tr><td colspan="6" class="muted">Nenhum lead em aberto.</td></tr>'}</tbody></table></div></div>`;
   const closed=L.filter(l=>fechadoVal(l)>0);
-  if(closed.length)html+=`<div class="group" style="margin-top:16px"><div class="row"><span class="label">Fechados / a receber neste mês</span>${Lhist.length?`<button class="btn small ghost" type="button" data-go="historico">Ver histórico anterior (${Lhist.length}) →</button>`:''}</div><div class="tablewrap"><table class="fc"><thead><tr><th>Lead</th><th>Produto</th><th>Fechamento</th><th class="n">Valor</th><th class="n">Recebido</th><th class="n">A receber</th></tr></thead><tbody>${closed.map(l=>{const f=fechadoVal(l),r=Number(l.valorRecebido)||0,ar=Math.max(0,f-r);return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Campanha</span>':''}</td><td>${esc(l.produto||'')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):(l.etapa==='fechado'?'—':'venda parcial')}</td><td class="n">${brl(f)}</td><td class="n" style="color:var(--ok)">${brl(r)}</td><td class="n" ${ar?'style="color:var(--warn)"':''}>${brl(ar)}</td></tr>`}).join('')}</tbody></table></div></div>`;
+  if(closed.length)html+=`<div class="group" style="margin-top:16px"><div class="row"><span class="label">Fechados / a receber neste mês</span>${Lhist.length?`<button class="btn small ghost" type="button" data-go="historico">Ver histórico anterior (${Lhist.length}) →</button>`:''}</div><div class="tablewrap"><table class="fc"><thead><tr><th>Lead</th><th>Produto</th><th>Fechamento</th><th class="n">Valor</th><th class="n">Recebido</th><th class="n">A receber</th></tr></thead><tbody>${closed.map(l=>{const f=fechadoVal(l),r=Number(l.valorRecebido)||0,ar=Math.max(0,f-r);return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${isCampanha(l)?' <span class="pill camp" style="font-size:10.5px;padding:1px 6px">Prospecção</span>':''}</td><td>${esc(l.produto||'')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):(l.etapa==='fechado'?'—':'venda parcial')}</td><td class="n">${brl(f)}</td><td class="n" style="color:var(--ok)">${brl(r)}</td><td class="n" ${ar?'style="color:var(--warn)"':''}>${brl(ar)}</td></tr>`}).join('')}</tbody></table></div></div>`;
   else if(Lhist.length)html+=`<div style="margin-top:14px"><button class="btn small" type="button" data-go="historico">Ver histórico de fechados anteriores (${Lhist.length}) →</button></div>`;
   return html;
 }
@@ -408,7 +408,7 @@ function renderHistorico(){
   if(!H.length)return bar+sums+'<div style="margin-top:12px">'+emptyBox('Nenhum fechado no histórico','Os clientes fechados em meses anteriores aparecem organizados aqui.')+'</div>';
   return bar+sums+`<div class="group" style="margin-top:16px"><span class="label">Vendas fechadas anteriores</span><div class="tablewrap"><table class="fc"><thead><tr><th>Cliente</th><th>Produto</th><th>Fechamento</th><th class="n">Valor</th><th class="n">Recebido</th><th>Ações</th></tr></thead><tbody>${H.map(l=>{
     const f=fechadoVal(l),r=Number(l.valorRecebido)||0;
-    return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${l.recorrente?' <span class="pill blue">Recorrente</span>':''}${isCampanha(l)?' <span class="pill camp">Campanha</span>':''}${l.empresa?`<div class="muted" style="font-size:12px">${esc(l.empresa)}</div>`:''}</td><td>${esc(l.produto||'—')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):'—'}</td><td class="n">${f?brl(f)+(l.recorrente?'/mês':''):'—'}</td><td class="n" style="color:var(--ok)">${r?brl(r):'—'}</td><td><div class="cardbtns"><button class="btn small" type="button" data-unarch="${l.id}">Voltar p/ mês</button><button class="btn small" type="button" data-edit="leads:${l.id}">Abrir</button></div></td></tr>`;
+    return `<tr><td><button class="linkbtn" data-edit="leads:${l.id}">${esc(l.nome)}</button>${l.recorrente?' <span class="pill blue">Recorrente</span>':''}${isCampanha(l)?' <span class="pill camp">Prospecção</span>':''}${l.empresa?`<div class="muted" style="font-size:12px">${esc(l.empresa)}</div>`:''}</td><td>${esc(l.produto||'—')}</td><td>${l.dataFechamento?esc(fmtD(l.dataFechamento)):'—'}</td><td class="n">${f?brl(f)+(l.recorrente?'/mês':''):'—'}</td><td class="n" style="color:var(--ok)">${r?brl(r):'—'}</td><td><div class="cardbtns"><button class="btn small" type="button" data-unarch="${l.id}">Voltar p/ mês</button><button class="btn small" type="button" data-edit="leads:${l.id}">Abrir</button></div></td></tr>`;
   }).join('')}</tbody></table></div></div>`;
 }
 function emptyBox(t,p,btn){return `<div class="empty"><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn||''}</div>`}
@@ -435,7 +435,7 @@ function renderSemana(){
 function weekItem(i){
   const x=i.x;
   if(i.kind==='lead'){
-    return `<div class="card ${i.late?'late':''} ${isCampanha(x)?'campanha-card':''}"><div class="row"><div><span class="kind">Contato · ${esc(stage(x.etapa).label)}${isCampanha(x)&&x.etapa!=='campanha'?' · Campanha':''}</span><h3>${esc(x.nome)}${x.empresa?` <span class="muted" style="font-weight:400">· ${esc(x.empresa)}</span>`:''}</h3></div>${followPill(x)}</div>${x.proximaAcao?`<div class="desc">${esc(x.proximaAcao)}</div>`:''}<div class="row"><div class="meta">${x.contato?`<span>${esc(x.contato)}</span>`:''}${x.valor?`<span><b>${brl(x.valor)}</b></span>`:''}</div><div class="cardbtns">${calBtn('lead',x)}<button class="btn small" data-edit="leads:${x.id}">Abrir</button></div></div></div>`;
+    return `<div class="card ${i.late?'late':''} ${isCampanha(x)?'campanha-card':''}"><div class="row"><div><span class="kind">Contato · ${esc(stage(x.etapa).label)}${isCampanha(x)&&x.etapa!=='campanha'?' · Prospecção':''}</span><h3>${esc(x.nome)}${x.empresa?` <span class="muted" style="font-weight:400">· ${esc(x.empresa)}</span>`:''}</h3></div>${followPill(x)}</div>${x.proximaAcao?`<div class="desc">${esc(x.proximaAcao)}</div>`:''}<div class="row"><div class="meta">${x.contato?`<span>${esc(x.contato)}</span>`:''}${x.valor?`<span><b>${brl(x.valor)}</b></span>`:''}</div><div class="cardbtns">${calBtn('lead',x)}<button class="btn small" data-edit="leads:${x.id}">Abrir</button></div></div></div>`;
   }
   const grav=i.kind==='gravacao';
   return `<div class="card ${i.late?'late':''}"><div class="row"><div><span class="kind">${grav?'Gravação':'Entrega'} · ${esc(status(x.status).label)}</span><h3>${esc(x.cliente)}${x.projeto?` <span class="muted" style="font-weight:400">· ${esc(x.projeto)}</span>`:''}</h3></div>${grav?'<span class="pill blue">Gravar '+rel(x.dataGravacao)+'</span>':prazoPill(x)}</div>${x.entregaveis?`<div class="desc">${esc(x.entregaveis)}</div>`:''}<div class="row"><div class="meta">${x.dataGravacao?`<span>Gravado em <b>${esc(fmtD(x.dataGravacao))}</b></span>`:''}</div><div class="cardbtns">${calBtn('entrega',x)}<button class="btn small" data-edit="entregas:${x.id}">Abrir</button></div></div></div>`;
@@ -475,7 +475,7 @@ function renderLeads(){
     const tot=items.reduce((a,l)=>a+(Number(l.valor)||0),0);
     return `<section class="col ${s.id} ${!items.length?'is-empty':''}"><div class="colhead"><div class="row"><h3>${s.label}</h3><div class="cardbtns" style="align-items:center">${s.id==='campanha'?'<button class="btn small campanha-btn" data-new="campanha" type="button" style="padding:2px 8px;min-height:24px">+ Adicionar</button>':''}<span class="mono muted">${items.length}</span></div></div><small>${brl(tot)}${s.id!=='fechado'&&s.id!=='perdido'?' · '+s.p+'% de chance':''}</small></div>
     ${items.length?items.map(l=>`<div class="card ${followDue(l)&&l.proximoContato<TODAY?'late':''} ${isCampanha(l)?'campanha-card':''}">
-      <div style="min-width:0"><div class="row" style="gap:6px"><h3>${esc(l.nome)}</h3>${isCampanha(l)&&l.etapa!=='campanha'?'<span class="pill camp">Campanha</span>':''}</div><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.segmento?`<span>${esc(l.segmento)}</span>`:''}</div></div>
+      <div style="min-width:0"><div class="row" style="gap:6px"><h3>${esc(l.nome)}</h3>${isCampanha(l)&&l.etapa!=='campanha'?'<span class="pill camp">Prospecção</span>':''}</div><div class="meta">${l.empresa?`<span>${esc(l.empresa)}</span>`:''}${l.segmento?`<span>${esc(l.segmento)}</span>`:''}</div></div>
       <div class="meta">${l.produto?`<span><b>${esc(l.produto)}</b></span>`:''}</div>
       <div class="row"><span class="money">${l.valor?brl(l.valor):'<span class="muted" style="font-size:13px;font-weight:500">Sem valor</span>'}${l.valor&&l.recorrente?'<small class="muted" style="font-size:12px;font-weight:500"> /mês</small>':''}</span>${l.valorFechado?`<span class="pill green">+ ${brl(l.valorFechado)} fechado</span>`:''}</div>
       ${fechadoVal(l)-(Number(l.valorRecebido)||0)>0&&(l.valorRecebido||l.etapa==='fechado'||l.valorFechado)?`<div><span class="pill amber">A receber ${brl(fechadoVal(l)-(Number(l.valorRecebido)||0))}</span></div>`:''}
@@ -556,7 +556,7 @@ document.addEventListener('click',async ev=>{
   if(b.dataset.go){S.tab=b.dataset.go;try{sessionStorage.setItem('prosp_tab',S.tab)}catch(e){}if(b.id==='stAtras')S.fEnt='aberto';render();return}
   if(b.dataset.fent){S.fEnt=b.dataset.fent;render();return}
   if(b.id==='novaEntrega'||b.dataset.new==='entregas'){openForm('entregas');return}
-  if(b.dataset.new==='campanha'){openForm('leads',null,{etapa:'campanha',campanha:true,origem:'Campanha promocional'});return}
+  if(b.dataset.new==='campanha'){openForm('leads',null,{etapa:'campanha',campanha:true,origem:'Prospecção ativa (Google)'});return}
   if(b.id==='novoLead'||b.dataset.new==='leads'){openForm('leads');return}
   if(b.dataset.edit){const [c,id]=b.dataset.edit.split(':');openForm(c,id);return}
   if(b.dataset.cal){const [k,id]=b.dataset.cal.split(':');agendar(k,id,b);return}
