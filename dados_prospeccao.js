@@ -2695,6 +2695,25 @@ window.PROSPECCAO_INITIAL_DATA = {
       "seedRev": 1,
       "criadoEm": "2026-12-03T01:01:17.105Z",
       "atualizadoEm": "2026-12-03T01:01:17.105Z"
+    },
+    {
+      "id": "ent_033",
+      "cliente": "Rio Açaí Gourmet",
+      "projeto": "Entrega da refação",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "ajustes",
+      "atrasada": false,
+      "dataGravacao": "",
+      "prazo": "2026-12-10",
+      "material": "Refação do material do Rio Açaí Gourmet.",
+      "entregaveis": "Entrega da refação do Rio Açaí Gourmet.",
+      "valor": null,
+      "pago": false,
+      "agendadoPara": "2026-12-10",
+      "obs": "Entrega da refação incluída para a agenda de hoje (10/12/2026).",
+      "seedRev": 1,
+      "criadoEm": "2026-12-10T15:30:00.000Z",
+      "atualizadoEm": "2026-12-10T15:30:00.000Z"
     }
   ],
   "deleted": {
@@ -2709,5 +2728,5 @@ window.PROSPECCAO_INITIAL_DATA = {
     "tat_04": "2026-12-01T15:40:00.000Z",
     "tat_05": "2026-12-01T15:40:00.000Z"
   },
-  "seedRev": 3
+  "seedRev": 4
 };
