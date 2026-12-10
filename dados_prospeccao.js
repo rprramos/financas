@@ -2714,6 +2714,25 @@ window.PROSPECCAO_INITIAL_DATA = {
       "seedRev": 1,
       "criadoEm": "2026-12-10T15:30:00.000Z",
       "atualizadoEm": "2026-12-10T15:30:00.000Z"
+    },
+    {
+      "id": "ent_034",
+      "cliente": "Tatiana (Volcana)",
+      "projeto": "Enviar fotos para serem escolhidas",
+      "produto": "Ensaio / foto",
+      "status": "a_editar",
+      "atrasada": false,
+      "dataGravacao": "",
+      "prazo": "2026-12-11",
+      "material": "Fotos da Tatiana da Volcana.",
+      "entregaveis": "Enviar fotos da Tatiana da Volcana para serem escolhidas.",
+      "valor": null,
+      "pago": false,
+      "agendadoPara": "2026-12-11",
+      "obs": "Atividade agendada para sexta-feira (11/12/2026): enviar fotos da Tatiana da Volcana para serem escolhidas.",
+      "seedRev": 1,
+      "criadoEm": "2026-12-10T16:34:00.000Z",
+      "atualizadoEm": "2026-12-10T16:34:00.000Z"
     }
   ],
   "deleted": {
@@ -2728,5 +2747,5 @@ window.PROSPECCAO_INITIAL_DATA = {
     "tat_04": "2026-12-01T15:40:00.000Z",
     "tat_05": "2026-12-01T15:40:00.000Z"
   },
-  "seedRev": 4
+  "seedRev": 5
 };
