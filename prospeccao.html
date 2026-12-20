@@ -425,16 +425,14 @@ function renderSemana(){
     if(e.status!=='entregue'&&(entLate(e)||(e.prazo&&e.prazo<=end)))items.push({d:entLate(e)?TODAY:e.prazo,late:entLate(e),kind:'entrega',x:e});
     if(e.status==='a_gravar'&&e.dataGravacao&&e.dataGravacao>=TODAY&&e.dataGravacao<=end)items.push({d:e.dataGravacao,kind:'gravacao',x:e});
   });
-  S.leads.forEach(l=>{if(isOpenLead(l)&&l.proximoContato&&l.proximoContato<=end)items.push({d:l.proximoContato<TODAY?TODAY:l.proximoContato,late:l.proximoContato<TODAY,kind:'lead',x:l})});
   const byDay={};items.forEach(i=>(byDay[i.d]=byDay[i.d]||[]).push(i));
   let html='';
   const days=Object.keys(byDay).sort();
-  if(!days.length)html+=emptyBox('Semana livre','Nenhum prazo de entrega, gravação ou contato marcado para os próximos 7 dias.');
+  if(!days.length)html+=emptyBox('Semana livre','Nenhum prazo de entrega ou gravação marcado para os próximos 7 dias.');
   else html+='<div class="card" style="gap:12px">'+days.map(d=>`<div class="day"><div class="daylabel ${d===TODAY?'today':''}">${d===TODAY?'Hoje':esc(fmtD(d).split(',')[0])}<small>${esc(fmtD(d).split(', ')[1])}</small></div><div class="list">${byDay[d].sort((a,b)=>(b.late?1:0)-(a.late?1:0)).map(weekItem).join('')}</div></div>`).join('')+'</div>';
   const semPrazo=S.entregas.filter(e=>e.status!=='entregue'&&!e.prazo&&!entLate(e));
-  const semContato=S.leads.filter(l=>isOpenLead(l)&&!l.proximoContato);
-  if(semPrazo.length||semContato.length){
-    html+=`<div class="group" style="margin-top:18px"><span class="label">Sem data definida · defina para entrar na agenda</span><div class="list">${semPrazo.map(e=>weekItem({kind:'entrega',x:e})).join('')}${semContato.map(l=>weekItem({kind:'lead',x:l})).join('')}</div></div>`;
+  if(semPrazo.length){
+    html+=`<div class="group" style="margin-top:18px"><span class="label">Sem data definida · defina para entrar na agenda</span><div class="list">${semPrazo.map(e=>weekItem({kind:'entrega',x:e})).join('')}</div></div>`;
   }
   return html;
 }
