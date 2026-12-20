@@ -228,7 +228,7 @@ table.fc tr.wk.late td{color:var(--accent)}
 </div>
 <div class="toast" id="toast" hidden></div>
 
-<script src="dados_prospeccao.js?v=20261207a"></script>
+<script src="dados_prospeccao.js?v=20261219a"></script>
 <script>
 const STAGES=[
   {id:'campanha',label:'Prospecção',p:15},
@@ -630,7 +630,7 @@ function loadStore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){}
   if(!st||typeof st!=='object')st={};
   COLLS.forEach(c=>{st[c]=st[c]||{}});st.deleted=st.deleted||{};
-  applySeed(st,window.DADOS_PROSPECCAO||{});
+  applySeed(st,window.DADOS_PROSPECCAO||window.PROSPECCAO_INITIAL_DATA||{});
   sanitizeStore(st);
   return st;
 }

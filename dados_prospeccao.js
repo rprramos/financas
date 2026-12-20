@@ -2733,6 +2733,25 @@ window.PROSPECCAO_INITIAL_DATA = {
       "seedRev": 1,
       "criadoEm": "2026-12-10T16:34:00.000Z",
       "atualizadoEm": "2026-12-10T16:34:00.000Z"
+    },
+    {
+      "id": "ent_035",
+      "cliente": "Silvia (LA Comunicação)",
+      "projeto": "Vídeo do prato vazio (encaminhar para Lilian)",
+      "produto": "Gravação / vídeos de vendas",
+      "status": "a_editar",
+      "atrasada": false,
+      "dataGravacao": "",
+      "prazo": "2026-12-16",
+      "material": "Vídeo do prato vazio da Silvia.",
+      "entregaveis": "Finalizar vídeo do prato vazio da Silvia para encaminhar para a Lilian da LA Comunicação.",
+      "valor": null,
+      "pago": false,
+      "agendadoPara": "2026-12-16",
+      "obs": "Atividade agendada para quarta-feira (16/12/2026): vídeo do prato vazio da Silvia para encaminhar para a Lilian da LA Comunicação.",
+      "seedRev": 1,
+      "criadoEm": "2026-12-15T21:40:00.000Z",
+      "atualizadoEm": "2026-12-15T21:40:00.000Z"
     }
   ],
   "deleted": {
@@ -2747,5 +2766,5 @@ window.PROSPECCAO_INITIAL_DATA = {
     "tat_04": "2026-12-01T15:40:00.000Z",
     "tat_05": "2026-12-01T15:40:00.000Z"
   },
-  "seedRev": 5
+  "seedRev": 6
 };
