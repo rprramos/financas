@@ -419,6 +419,12 @@ function renderHistorico(){
 }
 function emptyBox(t,p,btn){return `<div class="empty"><h3>${esc(t)}</h3><p>${esc(p)}</p>${btn||''}</div>`}
 
+function cmpEntregas(a,b){
+  const la=entLate(a),lb=entLate(b);
+  if(la!==lb)return lb?1:-1;
+  if(la)return (b.prazo||'').localeCompare(a.prazo||'');
+  return (a.prazo||'9999').localeCompare(b.prazo||'9999');
+}
 function renderSemana(){
   const end=addDays(TODAY,7);const items=[];
   S.entregas.forEach(e=>{
@@ -429,7 +435,7 @@ function renderSemana(){
   let html='';
   const days=Object.keys(byDay).sort();
   if(!days.length)html+=emptyBox('Semana livre','Nenhum prazo de entrega ou gravação marcado para os próximos 7 dias.');
-  else html+='<div class="card" style="gap:12px">'+days.map(d=>`<div class="day"><div class="daylabel ${d===TODAY?'today':''}">${d===TODAY?'Hoje':esc(fmtD(d).split(',')[0])}<small>${esc(fmtD(d).split(', ')[1])}</small></div><div class="list">${byDay[d].sort((a,b)=>(b.late?1:0)-(a.late?1:0)).map(weekItem).join('')}</div></div>`).join('')+'</div>';
+  else html+='<div class="card" style="gap:12px">'+days.map(d=>`<div class="day"><div class="daylabel ${d===TODAY?'today':''}">${d===TODAY?'Hoje':esc(fmtD(d).split(',')[0])}<small>${esc(fmtD(d).split(', ')[1])}</small></div><div class="list">${byDay[d].sort((a,b)=>cmpEntregas(a.x,b.x)).map(weekItem).join('')}</div></div>`).join('')+'</div>';
   const semPrazo=S.entregas.filter(e=>e.status!=='entregue'&&!e.prazo&&!entLate(e));
   if(semPrazo.length){
     html+=`<div class="group" style="margin-top:18px"><span class="label">Sem data definida · defina para entrar na agenda</span><div class="list">${semPrazo.map(e=>weekItem({kind:'entrega',x:e})).join('')}</div></div>`;
@@ -455,7 +461,7 @@ function renderEntregas(){
   const q=S.q.toLowerCase();
   let E=S.entregas.filter(e=>S.fEnt==='todas'||(S.fEnt==='aberto'?e.status!=='entregue':e.status==='entregue'));
   if(q)E=E.filter(e=>[e.cliente,e.projeto,e.entregaveis,e.material].join(' ').toLowerCase().includes(q));
-  E.sort((a,b)=>(entLate(b)?1:0)-(entLate(a)?1:0)||(a.prazo||'9999').localeCompare(b.prazo||'9999'));
+  E.sort(cmpEntregas);
   const bar=`<div class="toolbar"><div class="chips">${[['aberto','Em aberto'],['entregue','Entregues'],['todas','Todas']].map(([k,l])=>`<button class="chip" data-fent="${k}" aria-pressed="${S.fEnt===k}">${l}</button>`).join('')}</div><input class="search" id="q" type="search" placeholder="Buscar cliente ou projeto" value="${esc(S.q)}"></div>`;
   if(!S.entregas.length)return bar+emptyBox('Nenhuma entrega cadastrada','Toda vez que fechar e gravar com um cliente, registre aqui o que foi gravado, o que precisa entregar e o prazo.','<button class="btn primary" data-new="entregas">+ Primeira entrega</button>');
   if(!E.length)return bar+emptyBox('Nada neste filtro','Troque o filtro ou a busca para ver outras entregas.');
